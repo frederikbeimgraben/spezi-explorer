@@ -42,7 +42,7 @@ specs/
 | --- | --- | --- |
 | [000116](/specs/requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | approved |
 | [000019](/specs/requirements/functional/references/code/000019_section-references.md) | The detail lists the code references | approved |
-| [000020](/specs/requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | draft |
+| [000020](/specs/requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | approved |
 | [000021](/specs/requirements/functional/references/code/000021_references-page.md) | The page Verweise lists every reference and filters by spec | draft |
 | [000071](/specs/requirements/functional/references/code/000071_reference-context.md) | A broken reference shows its lines | approved |
 | [000072](/specs/requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | approved |
