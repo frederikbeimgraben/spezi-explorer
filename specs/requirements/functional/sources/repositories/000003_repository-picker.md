@@ -23,7 +23,7 @@ After the login, the repository picker must list the repositories in this order:
 2. The repositories of each installation of the GitHub App.
 3. The public repositories of each organization of the user.
 
-Each group must be sorted by name. A repository must show only once, in its first group. The picker must list every repository, also without `spezi.toml`. Without a login, the picker must offer only the field `owner/repo`.
+Each group must be sorted by name. A repository must show only once, in its first group. The picker must list every repository, also without `spezi.toml`. Without a login, the start page must offer only the field for a repository (spec 000008).
 
 Reason: A user opens the own repositories most often.
 
