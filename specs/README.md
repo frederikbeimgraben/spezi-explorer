@@ -121,7 +121,7 @@ specs/
 | [000119](/specs/requirements/non-functional/security/content/000119_csp.md) | The page has a strict Content-Security-Policy | approved |
 | [000111](/specs/requirements/non-functional/security/login/000111_github-app.md) | The login is a GitHub App that only reads | approved |
 | [000112](/specs/requirements/non-functional/security/login/000112_token-expiry.md) | A user token expires after 8 hours | approved |
-| [000113](/specs/requirements/non-functional/security/login/000113_session-storage.md) | The user token stays in sessionStorage | draft |
+| [000113](/specs/requirements/non-functional/security/login/000113_session-storage.md) | The user token stays in sessionStorage | approved |
 | [000114](/specs/requirements/non-functional/security/login/000114_token-exchange.md) | The server only adds the secret to the token exchange | draft |
 | [000029](/specs/requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | draft |
 | [000030](/specs/requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | draft |
