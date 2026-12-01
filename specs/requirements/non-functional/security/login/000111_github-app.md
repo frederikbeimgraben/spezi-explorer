@@ -2,7 +2,7 @@
 id: "000111"
 title: The login is a GitHub App that only reads
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
