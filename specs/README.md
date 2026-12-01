@@ -58,7 +58,7 @@ specs/
 | [000004](/specs/requirements/functional/sources/refs/000004_ref-kinds.md) | A source is a repository and a ref | approved |
 | [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | approved |
 | [000006](/specs/requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | approved |
-| [000007](/specs/requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | draft |
+| [000007](/specs/requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | approved |
 | [000008](/specs/requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the start page | draft |
 | [000009](/specs/requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source, the page and the open object | approved |
 | [000120](/specs/requirements/functional/sources/refs/000120_current-state.md) | The button Aktueller Stand opens the newest commit | approved |
