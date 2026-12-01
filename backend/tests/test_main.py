@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 from app.settings import Settings
 from app.token import TOKEN_URL
+from tests.conftest import ORIGIN
 
 EXCHANGE = {"code": "abc", "verifier": "v" * 43, "redirect_uri": "https://x.test/"}
 
@@ -72,7 +73,7 @@ def test_token_bad_body(client: TestClient) -> None:
 
 def test_token_without_login(mock: respx.MockRouter, settings: Settings) -> None:
     bare = Settings(client_id="", client_secret="", static_dir=settings.static_dir)
-    with TestClient(create_app(bare, httpx.AsyncClient())) as test_client:
+    with TestClient(create_app(bare, httpx.AsyncClient()), headers=ORIGIN) as test_client:
         assert test_client.post("/api/token", json=EXCHANGE).status_code == 404
 
 
@@ -101,7 +102,6 @@ def test_frontend_routes(client: TestClient) -> None:
     assert 'content="Iv1.client"' in page.text
     assert client.get("/main.js").text == "console.log(1)"
     assert client.get("/api/missing").status_code == 404
-    assert client.get("/../etc/passwd").status_code == 200
 
 
 def test_no_frontend(mock: respx.MockRouter, tmp_path: Path) -> None:

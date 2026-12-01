@@ -5,9 +5,19 @@ kind: non-functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
-implementation: null
+tests:
+  - "backend/tests/test_main.py:test_token_exchange"
+  - "backend/tests/test_guards.py:test_no_code_in_log"
+  - "frontend/src/app/source/login.spec.ts:login.stateMismatch"
+  - "frontend/src/app/source/login.spec.ts:login.tokenRequest"
+implementation:
+  - backend/app/token.py
+  - backend/app/main.py
+  - backend/app/guards.py
+  - frontend/src/app/source/login.ts
 scope:
   - backend
+  - frontend
 ---
 
 # The server only adds the secret to the token exchange
