@@ -118,7 +118,7 @@ specs/
 | [000027](/specs/requirements/non-functional/security/access/000027_read-only.md) | The server only reads, except the token exchange | approved |
 | [000028](/specs/requirements/non-functional/security/access/000028_no-own-login.md) | The server keeps no session | approved |
 | [000031](/specs/requirements/non-functional/security/content/000031_no-raw-html.md) | Spec Markdown renders without raw HTML | approved |
-| [000119](/specs/requirements/non-functional/security/content/000119_csp.md) | The page has a strict Content-Security-Policy | draft |
+| [000119](/specs/requirements/non-functional/security/content/000119_csp.md) | The page has a strict Content-Security-Policy | approved |
 | [000111](/specs/requirements/non-functional/security/login/000111_github-app.md) | The login is a GitHub App that only reads | draft |
 | [000112](/specs/requirements/non-functional/security/login/000112_token-expiry.md) | A user token expires after 8 hours | draft |
 | [000113](/specs/requirements/non-functional/security/login/000113_session-storage.md) | The user token stays in sessionStorage | draft |
