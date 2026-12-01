@@ -2,7 +2,7 @@
 id: "000116"
 title: The page Issues lists the errors and warnings of the check
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
