@@ -84,7 +84,7 @@ specs/
 | [000098](/specs/requirements/functional/uml/links/000098_uml-element-detail.md) | An element opens a detail with its path and its specs | approved |
 | [000099](/specs/requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its structure elements | approved |
 | [000095](/specs/requirements/functional/uml/views/000095_uml-page.md) | The page Structures shows the structure specs | approved |
-| [000096](/specs/requirements/functional/uml/views/000096_uml-drawing.md) | A structure spec is drawn from its Mermaid block | draft |
+| [000096](/specs/requirements/functional/uml/views/000096_uml-drawing.md) | A structure spec is drawn from its Mermaid block | approved |
 | [000097](/specs/requirements/functional/uml/views/000097_uml-text-alternative.md) | Each structure has a list with the same content | draft |
 | [000073](/specs/requirements/non-functional/accessibility/conformance/000073_wcag-22-aa.md) | Every view meets WCAG 2.2 level AA | draft |
 | [000074](/specs/requirements/non-functional/accessibility/conformance/000074_axe-every-route.md) | Every route passes an axe check in both themes | approved |

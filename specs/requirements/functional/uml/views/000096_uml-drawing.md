@@ -2,7 +2,7 @@
 id: "000096"
 title: A structure spec is drawn from its Mermaid block
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
