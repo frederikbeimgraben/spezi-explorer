@@ -18,7 +18,7 @@ describe('config', () => {
     const router = TestBed.inject(Router);
     const nav = explorerConfig().nav;
     const paths = () => Object.fromEntries(nav().map((n) => [n.key, n.path]));
-    expect(nav().map((n) => n.key)).toEqual(['specs', 'issues', 'structures']);
+    expect(nav().map((n) => n.key)).toEqual(['specs', 'issues', 'structures', 'graph']);
     expect(Object.values(paths()).every((p) => p !== '/')).toBe(true);
     CURRENT.set({ host: 'github.com', owner: 'o', repo: 'r', ref: 'abc', page: 'specs', id: '000001', item: null });
     expect(router.serializeUrl(router.createUrlTree([paths()['issues']]))).toBe('/github.com/o/r@abc/issues');

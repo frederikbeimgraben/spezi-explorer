@@ -42,6 +42,11 @@ describe('SpecDetailComponent', () => {
     }
   });
 
+  it('ruleText: the text of the rule stands in its frame (spec 000126)', async () => {
+    await show('000004');
+    expect(document.querySelector('app-rule-text')?.textContent).toContain('A source must have a ref');
+  });
+
   it('body: renders the body; Reason and Test stay as text (spec 000016)', async () => {
     await show('000004');
     expect(screen.getByText(/^Reason:/)).toBeTruthy();

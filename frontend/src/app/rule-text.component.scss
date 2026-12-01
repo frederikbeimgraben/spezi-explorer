@@ -1,0 +1,8 @@
+// The frame of the rule text (spec 000126): only tokens of the ui-kit (spec 000107).
+:host {
+  display: block;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-lg);
+}

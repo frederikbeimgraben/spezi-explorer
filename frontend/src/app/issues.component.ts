@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NoteComponent, type FilterDef, type ListGroup, type ListQuery, type ListRow, type LoadState } from '@stupa-makers/ui-kit';
-import { ListDetailScreenComponent } from '@stupa-makers/ui-kit/screens';
+import { ListDetailScreenComponent, ScreenListHeadDirective } from '@stupa-makers/ui-kit/screens';
 import { issues } from './catalog';
 import { CurrentVersionComponent } from './current.component';
 import { DataService } from './data.service';
@@ -16,24 +16,25 @@ export function findingPlace(f: Finding): string {
 }
 
 /** The path of a finding without the quotes of a path with a space. */
-function plainFile(file: string): string {
+export function plainFile(file: string): string {
   return /^'.*'$/.test(file) ? file.slice(1, -1).replace(/\\(.)/g, '$1') : file;
+}
+
+/** The ID of an issue in the URL: its position in the list, from 000001 (spec 000009). */
+export function issueId(index: number): string {
+  return String(index + 1).padStart(6, '0');
 }
 
 /**
  * The page `Issues`: each error and each warning of `spezi check` at the source, the errors
- * first, each with a link to its line on the forge. A note tells when the forge could not run
+ * first; an entry opens its detail. A note tells when the forge could not run
  * the check of the base branch (spec 000116).
  */
 @Component({
   selector: 'app-issues',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ListDetailScreenComponent, CurrentVersionComponent, NoteComponent],
+  imports: [ListDetailScreenComponent, ScreenListHeadDirective, CurrentVersionComponent, NoteComponent],
   template: `
-    <app-current-version />
-    @if (data.snapshot()?.baseUnchecked) {
-      <app-note icon="info">{{ t('baseUnchecked') }}</app-note>
-    }
     <app-list-detail-screen
       [head]="{ title: t('issues') }"
       [scope]="source.scope()"
@@ -41,11 +42,18 @@ function plainFile(file: string): string {
       [filters]="filters()"
       [filtersLabel]="t('filter')"
       [rows]="rows()"
-      [none]="{ heading: t('issues'), icon: 'alert' }"
-      [config]="{ reset: true, listWidth: 'fill' }"
+      [none]="{ heading: t('pickIssue'), icon: 'alert' }"
+      [config]="{ reset: true }"
       (scopeChange)="source.change('issues', $event)"
       (query)="onQuery($event)"
-    />
+    >
+      <ng-template screenListHead>
+        <app-current-version />
+        @if (data.snapshot()?.baseUnchecked) {
+          <app-note icon="info">{{ t('baseUnchecked') }}</app-note>
+        }
+      </ng-template>
+    </app-list-detail-screen>
   `,
 })
 export class IssuesComponent {
@@ -86,7 +94,7 @@ export class IssuesComponent {
         : { state: 'empty', heading: this.t('noIssues'), icon: 'circleok' };
     }
     const group = (level: 'error' | 'warning'): ListGroup | null => {
-      const rows = shown.filter((f) => f.level === level).map((f, i) => this.row(f, `${level}${i}`));
+      const rows = shown.filter((f) => f.level === level).map((f) => this.row(f, issueId(all.indexOf(f))));
       return rows.length
         ? { key: level, label: this.t(level === 'error' ? 'errors' : 'warnings'), ...(level === 'error' ? { tone: 'warn' as const } : {}), rows }
         : null;
@@ -102,7 +110,7 @@ export class IssuesComponent {
       id,
       title: f.message,
       meta: [findingPlace(f), ...(f.rule ? [`${this.t('checkRule')} ${f.rule}`] : [])].filter(Boolean),
-      ...(f.file === null ? {} : { href: this.data.blob(plainFile(f.file), f.line) }),
+      link: { commands: this.data.link('issues', id) },
     };
   }
 

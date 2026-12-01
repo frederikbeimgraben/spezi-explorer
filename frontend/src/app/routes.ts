@@ -12,12 +12,15 @@ import {
 import { FOCUS_H1, ListNoneComponent } from '@stupa-makers/ui-kit/shell';
 import { ExplorerComponent } from './explorer.component';
 import { translate } from './i18n';
+import { GraphComponent } from './graph.component';
+import { IssueDetailComponent } from './issue-detail.component';
 import { IssuesComponent } from './issues.component';
 import { PLACE, parsePlace, placeSegments, placeUrl, segmentsPlace } from './place';
 import { lastUrl } from './last-repo';
 import { LOG_IN } from './shell-state';
 import { AuthService } from './source/auth.service';
 import { SpecDetailComponent } from './spec-detail.component';
+import { StructureDetailComponent } from './structure-detail.component';
 import { UmlComponent } from './uml.component';
 import { UmlElementComponent } from './uml-element.component';
 
@@ -100,24 +103,27 @@ export const routes: Routes = [
     title: title('issues'),
     component: IssuesComponent,
     data: PAGE,
-    children: [{ path: '', component: ListNoneComponent }],
+    children: [
+      { path: '', component: ListNoneComponent },
+      { path: ':id', component: IssueDetailComponent, data: FOCUS },
+    ],
   },
   {
     path: `${SOURCE}/structures`,
     title: title('uml'),
     component: UmlComponent,
     data: PAGE,
-    children: [{ path: '', component: ListNoneComponent }],
-  },
-  {
-    path: `${SOURCE}/structures/:id`,
-    title: title('uml'),
-    component: UmlComponent,
-    data: PAGE,
     children: [
       { path: '', component: ListNoneComponent },
-      { path: ':item', component: UmlElementComponent, data: FOCUS },
+      { path: ':id', component: StructureDetailComponent, data: FOCUS },
+      { path: ':id/:item', component: UmlElementComponent, data: FOCUS },
     ],
+  },
+  {
+    path: `${SOURCE}/graph`,
+    title: title('graph'),
+    component: GraphComponent,
+    data: PAGE,
   },
   {
     // `Log in` at the foot of the rail (spec 000106): the login starts from the current page and

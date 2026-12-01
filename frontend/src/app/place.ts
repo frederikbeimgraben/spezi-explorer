@@ -5,10 +5,10 @@
 import { knownHost, type Host, type RepoId } from './source/forge';
 
 /** A page of the explorer. */
-export type Page = 'specs' | 'issues' | 'structures';
+export type Page = 'specs' | 'issues' | 'structures' | 'graph';
 
 /** The pages, in the order of the rail (spec 000106). */
-export const PAGES: readonly Page[] = ['specs', 'issues', 'structures'];
+export const PAGES: readonly Page[] = ['specs', 'issues', 'structures', 'graph'];
 
 /** One place of the explorer: a repository, a ref, a page and an open object. */
 export interface Place extends RepoId {

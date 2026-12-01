@@ -13,12 +13,14 @@ const ICONS: Record<Page, ShellNavItem['icon']> = {
   specs: 'document',
   issues: 'alert',
   structures: 'shapes',
+  graph: 'network',
 };
 
 const LABELS: Record<Page, string> = {
   specs: 'specs',
   issues: 'issues',
   structures: 'uml',
+  graph: 'graph',
 };
 
 /**

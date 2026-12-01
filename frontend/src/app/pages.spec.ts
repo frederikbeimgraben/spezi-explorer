@@ -139,11 +139,15 @@ describe('pages', () => {
     expect(screen.getAllByText('Host not supported').length).toBeGreaterThan(0);
   });
 
-  it('issues: the errors first, each with a link to its line (spec 000116)', async () => {
-    await open(`${BASE}/issues`);
+  it('issues: the errors first, each opens its detail with its line on the forge (spec 000116)', async () => {
+    const harness = await open(`${BASE}/issues`);
     expect(screen.getAllByText('Fehler').length).toBeGreaterThan(0);
     const link = screen.getByText('no front matter').closest('a');
-    expect(link?.getAttribute('href')).toBe(
+    expect(link?.getAttribute('href')).toBe(`${BASE}/issues:000002`);
+    await open(`${BASE}/issues:000002`, harness);
+    expect(screen.getAllByText('no front matter').length).toBeGreaterThan(1);
+    const file = screen.getAllByText('specs/requirements/functional/sources/refs/000008_broken.md').at(-1)?.closest('a');
+    expect(file?.getAttribute('href')).toBe(
       `https://github.com/o/demo/blob/${DEMO_COMMIT}/specs/requirements/functional/sources/refs/000008_broken.md#L1`,
     );
   });
@@ -167,6 +171,12 @@ describe('pages', () => {
     await open(`${BASE}/structures:000020/Project`, harness);
     expect(screen.getAllByText('The project.').length).toBeGreaterThan(0);
     expect(screen.getAllByText('A source is a repository and a ref').length).toBeGreaterThan(0);
+  });
+
+  it('graph: the rules and their links on the graph view (spec 000127)', async () => {
+    await open(`${BASE}/graph`);
+    expect(document.querySelector('app-graph-canvas-view')).toBeTruthy();
+    expect(document.querySelectorAll('app-graph-canvas-view [data-kind]').length).toBeGreaterThan(0);
   });
 
   it('umlNone: a ref without structure specs shows No structures (spec 000095)', async () => {
@@ -197,7 +207,8 @@ describe('pages', () => {
     const harness = await open(BASE);
     const source = TestBed.inject(SourceService);
     expect(source.refText()).toBe(DEMO_COMMIT.slice(0, 7));
-    expect(source.scope().chips[1]!.options.map((o) => o.value)).toEqual(['main', 'v1', OTHER]);
+    expect(source.scope().chips[1]!.options.map((o) => o.value)).toEqual(['main', DEMO_COMMIT, 'v1', OTHER]);
+    expect(source.scope().chips[1]!.value).toBe(DEMO_COMMIT);
     source.change('specs', { key: 'ref', value: OTHER });
     expect(source.sheet()).toBe('specs');
     const sheet = TestBed.createComponent(SourceSheetComponent).componentInstance;

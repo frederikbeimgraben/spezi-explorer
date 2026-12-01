@@ -23,7 +23,9 @@ import {
 } from '@stupa-makers/ui-kit/screens';
 import { withBadges } from './badges';
 import { shownStatus, structureOf, type Mention, type PathRef, type Rule } from './catalog';
+import { CURRENT_KEY, CurrentVersion } from './current.component';
 import { DataService } from './data.service';
+import { RuleTextComponent } from './rule-text.component';
 import { STATUS_KIND } from './explorer.component';
 import { I18n } from './i18n';
 import { schemaFields } from './model';
@@ -63,6 +65,7 @@ export function splitDiagram(body: string, draw: boolean): { before: string; aft
   selector: 'app-spec-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    RuleTextComponent,
     RouterLink,
     ColumnsComponent,
     DetailScreenComponent,
@@ -105,6 +108,7 @@ export function splitDiagram(body: string, draw: boolean): { before: string; aft
           <app-columns>
             <ng-container ngProjectAs="[main]">
               <app-section [heading]="t('rule')" [hideHeading]="true">
+                <app-rule-text>
                 <app-markdown-view
                   [src]="parts().before"
                   [headingOffset]="2"
@@ -122,6 +126,7 @@ export function splitDiagram(body: string, draw: boolean): { before: string; aft
                     />
                   }
                 }
+                </app-rule-text>
               </app-section>
               @if (s.schema != null) {
                 <app-record-section [heading]="t('schema')" [level]="3" [rows]="schemaFile()" />
@@ -176,6 +181,7 @@ export function splitDiagram(body: string, draw: boolean): { before: string; aft
 })
 export class SpecDetailComponent {
   readonly data = inject(DataService);
+  private readonly current = inject(CurrentVersion);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18n);
   readonly t = this.i18n.t;
@@ -241,6 +247,7 @@ export class SpecDetailComponent {
   /** (spec 000017): the spec file on GitHub. */
   readonly actions = computed<readonly Action[]>(() => [
     { key: 'open', label: this.t('openFile'), icon: 'ext', priority: 'head' },
+    ...this.current.actions(),
   ]);
 
   /** (spec 000103): the raw schema of a protocol spec in a side sheet. */
@@ -396,6 +403,7 @@ export class SpecDetailComponent {
   onAction(key: string): void {
     const s = this.spec();
     if (key === 'open' && s) window.open(this.data.blob(s.file), '_blank', 'noopener');
+    if (key === CURRENT_KEY) this.current.open();
   }
 
   /** A click on a box opens the element on the page `Structures` (spec 000098). */

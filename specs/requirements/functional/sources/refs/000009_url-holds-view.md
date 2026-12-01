@@ -19,7 +19,7 @@ scope:
 
 # The URL holds the source, the page and the open object
 
-The URL must have the form `/<host>/<path>/<repo>[@<ref>][/<page>][:<id>][/<item>]`. `<path>` is the owner, or the group path with each subgroup on GitLab. `<ref>` is a branch, a tag or a commit SHA. `<page>` is `specs`, `issues` or `structures`, and the app must read a page only after `@<ref>`. `<id>` is the number of a spec of the source, or the long ID of an upstream rule. `<item>` is the name of a structure element.
+The URL must have the form `/<host>/<path>/<repo>[@<ref>][/<page>][:<id>][/<item>]`. `<path>` is the owner, or the group path with each subgroup on GitLab. `<ref>` is a branch, a tag or a commit SHA. `<page>` is `specs`, `issues`, `structures` or `graph`, and the app must read a page only after `@<ref>`. `<id>` is the number of a spec of the source, the long ID of an upstream rule, or the position of an issue in the list of the page `issues` with six digits, from `000001`. `<item>` is the name of a structure element.
 
 Without `@<ref>`, the URL must open the default branch. Without `<page>`, the URL must open the page `specs`. Without `:<id>`, the URL must open the list of the page. After the source loads, the app must write its full commit SHA as `@<ref>` into the URL. While an object is open, the URL must hold its page, its ID and its item. A `/` in the ref or in an element name must be encoded as `%2F`.
 

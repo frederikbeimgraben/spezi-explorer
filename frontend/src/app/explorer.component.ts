@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import type { FilterDef, ListGroup, ListQuery, LoadState, StatusKind } from '@stupa-makers/ui-kit';
-import { ListDetailScreenComponent } from '@stupa-makers/ui-kit/screens';
+import { ListDetailScreenComponent, ScreenListHeadDirective } from '@stupa-makers/ui-kit/screens';
 import { shownStatus, type Rule } from './catalog';
 import { CurrentVersionComponent } from './current.component';
 import { DataService } from './data.service';
@@ -30,9 +30,8 @@ export function queryValue(q: ListQuery, key: string): string {
 @Component({
   selector: 'app-explorer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ListDetailScreenComponent, CurrentVersionComponent],
+  imports: [ListDetailScreenComponent, ScreenListHeadDirective, CurrentVersionComponent],
   template: `
-    <app-current-version />
     <app-list-detail-screen
       [head]="{ title: t('specs') }"
       [scope]="source.scope()"
@@ -44,7 +43,11 @@ export function queryValue(q: ListQuery, key: string): string {
       [config]="{ reset: true }"
       (scopeChange)="source.change('specs', $event)"
       (query)="onQuery($event)"
-    />
+    >
+      <ng-template screenListHead>
+        <app-current-version />
+      </ng-template>
+    </app-list-detail-screen>
   `,
 })
 export class ExplorerComponent {

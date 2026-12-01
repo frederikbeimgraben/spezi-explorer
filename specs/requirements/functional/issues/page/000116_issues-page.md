@@ -19,7 +19,7 @@ scope:
 
 # The page Issues lists the errors and warnings of the check
 
-The navigation must have the entry `Issues`. The page must list each error and each warning that `spezi check` gives at the source, with file, line, message and the rule of the check. Errors must come first. Each entry must link to its line on the forge at the commit SHA.
+The navigation must have the entry `Issues`. The page must list each error and each warning that `spezi check` gives at the source, with file, line, message and the rule of the check. Errors must come first. A click on an entry must open its detail in the right column with the level, the message, the file, the line and the rule of the check. The detail must have the action `Open the line on the forge`, which opens the line at the commit SHA.
 
 Some forges have no API for the merge base, for example Codeberg. On such a forge, the app cannot check the numbers that the base branch gave to a different spec (spec github.com/frederikbeimgraben/spezi:000123). Then the page must show a note above the list that this check did not run.
 
