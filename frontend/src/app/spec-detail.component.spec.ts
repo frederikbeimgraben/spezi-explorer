@@ -6,7 +6,7 @@ import { provideUiKit } from '@stupa-makers/ui-kit';
 import { DEMO_COMMIT, demoPlace, showDemo } from '../testing/demo';
 import { ExplorerComponent } from './explorer.component';
 import { I18n } from './i18n';
-import { SpecDetailComponent } from './spec-detail.component';
+import { SpecDetailComponent, splitDiagram } from './spec-detail.component';
 
 async function show(id: string, lang: 'de' | 'en' = 'de'): Promise<void> {
   await render(SpecDetailComponent, {
@@ -20,6 +20,13 @@ async function show(id: string, lang: 'de' | 'en' = 'de'): Promise<void> {
 }
 
 describe('SpecDetailComponent', () => {
+  it('specDiagram: the page of a structure spec draws its Mermaid block in place of the code (spec 000096)', () => {
+    const body = 'Text.\n\n## Diagram\n\n```mermaid\nstateDiagram-v2\n  [*] --> a\n```\n\n## Elements\n';
+    expect(splitDiagram(body, true)).toEqual({ before: 'Text.\n\n## Diagram\n\n', after: '\n## Elements\n' });
+    expect(splitDiagram(body, false)).toEqual({ before: body, after: null });
+    expect(splitDiagram('No block.', true)).toEqual({ before: 'No block.', after: null });
+  });
+
   it('protocolHead: shows version, media type and the schema table (spec 000102, 000103)', async () => {
     await show('000010');
     for (const text of ['Protocol', 'v2', 'application/json', 'token', 'The token.']) {

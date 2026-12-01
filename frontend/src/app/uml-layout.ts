@@ -80,11 +80,11 @@ export function umlGraph(kind: UmlKind, data: UmlData): ElkNode {
   };
   for (const el of data.elements) {
     const lines = elementLines(kind, el);
-    const size = boxSize(kind, el.name, lines);
+    const size = el.point ? { width: 18, height: 18 } : boxSize(kind, el.name, lines);
     const node: ElkNode = {
       id: el.id,
       ...size,
-      labels: [{ text: el.name }],
+      labels: el.point ? [] : [{ text: el.name }],
       layoutOptions: kind === 'components' ? { 'elk.partitioning.partition': String(el.layer ?? 0) } : {},
     };
     const frame = frameOf(kind, el);
@@ -135,7 +135,8 @@ function collect(node: ElkNode, kind: UmlKind, data: UmlData, boxes: Box[]): voi
       collect(child, kind, data, boxes);
     } else {
       const el = data.elements.find((e) => e.id === child.id);
-      if (el) boxes.push({ id: el.id, role: 'element', name: el.name, lines: elementLines(kind, el), x, y, w, h });
+      if (el?.point) boxes.push({ id: el.id, role: 'start', name: '', lines: [], x, y, w, h });
+      else if (el) boxes.push({ id: el.id, role: 'element', name: el.name, lines: elementLines(kind, el), x, y, w, h });
     }
   }
 }
