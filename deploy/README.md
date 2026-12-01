@@ -14,6 +14,7 @@ docker run --rm -p 8000:8000 -e GITHUB_CLIENT_ID=<id> -e GITHUB_CLIENT_SECRET=<s
 | --- | --- | --- |
 | `GITHUB_CLIENT_ID` | none | Optional. The client ID of the read-only GitHub App. Without it, the app has no login and opens only public repositories. |
 | `GITHUB_CLIENT_SECRET` | none | The client secret of the GitHub App. The server sends it only to the token endpoint of GitHub and never to the browser. |
+| `GITHUB_APP_SLUG` | none | The slug of the GitHub App, the last part of `https://github.com/apps/<slug>`. With it, the message for a repository without access links to the installation of the app (spec 000125). |
 | `STATIC_DIR` | `/app/static` | The folder of the built app. |
 | `FORWARDED_ALLOW_IPS` | `127.0.0.1` | The addresses of the reverse proxy. uvicorn takes the client address from `X-Forwarded-For` only from these addresses. The rate limit of the login counts by this address. |
 

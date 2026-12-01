@@ -100,6 +100,7 @@ def test_frontend_routes(client: TestClient) -> None:
     page = client.get("/github.com/o/r@abc/specs:000001")
     assert page.status_code == 200
     assert 'content="Iv1.client"' in page.text
+    assert 'content="spezi-explorer"' in page.text
     assert client.get("/main.js").text == "console.log(1)"
     assert client.get("/api/missing").status_code == 404
 

@@ -167,7 +167,9 @@ def create_app(
             case _:
                 nonce = new_nonce()
                 return HTMLResponse(
-                    page(index.read_text(encoding="utf-8"), nonce, config.client_id),
+                    page(
+                        index.read_text(encoding="utf-8"), nonce, config.client_id, config.app_slug
+                    ),
                     headers={"Content-Security-Policy": policy(nonce)},
                 )
 

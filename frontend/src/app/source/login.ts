@@ -62,6 +62,15 @@ export function clientId(doc: Document): string | null {
   return content ? content : null;
 }
 
+/**
+ * The slug of the GitHub App from the page, or null without it (spec 000125). The server
+ * writes only a slug of letters, digits and `-`.
+ */
+export function appSlug(doc: Document): string | null {
+  const content = doc.querySelector('meta[name="github-app-slug"]')?.getAttribute('content') ?? '';
+  return /^[a-z0-9][a-z0-9-]*$/.test(content) ? content : null;
+}
+
 /** Bytes as base64url without padding. */
 export function base64Url(data: Uint8Array): string {
   let text = '';

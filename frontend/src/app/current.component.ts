@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
 import { ButtonComponent, NoteComponent } from '@stupa-makers/ui-kit';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
 import { placeLink, type Place } from './place';
+import { appSlug } from './source/login';
 import { SourceService } from './source/source.service';
 
 /**
@@ -20,7 +22,8 @@ export function ownNumber(id: string | null): string | null {
 }
 
 /**
- * The button `Current version`: it shows when the open commit is not the newest commit of the
+ * The note with the link to the installation of the GitHub App (spec 000125), and the button
+ * `Current version`: it shows when the open commit is not the newest commit of the
  * default branch, and opens the same page and object there. It is disabled when the spec ID
  * does not exist at that commit (spec 000120).
  */
@@ -29,6 +32,12 @@ export function ownNumber(id: string | null): string | null {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NoteComponent, ButtonComponent],
   template: `
+    @if (installUrl(); as url) {
+      <app-note icon="lock">
+        {{ t('noAccess') }}
+        <a noteAction [href]="url" target="_blank" rel="noopener">{{ t('installApp') }}</a>
+      </app-note>
+    }
     @if (head(); as h) {
       <app-note icon="clock">
         {{ t('oldVersion') }}
@@ -45,6 +54,14 @@ export class CurrentVersionComponent {
   private readonly router = inject(Router);
   readonly t = inject(I18n).t;
   readonly exists = signal(true);
+  private readonly slug = appSlug(inject(DOCUMENT));
+
+  /** The link to the installation of the GitHub App when it has no access (spec 000125). */
+  readonly installUrl = computed(() =>
+    this.slug !== null && this.data.failure()?.state === 'no-access'
+      ? `https://github.com/apps/${this.slug}/installations/new`
+      : null,
+  );
 
   /** The newest commit of the default branch when the page shows a different commit. */
   readonly head = computed(() => {

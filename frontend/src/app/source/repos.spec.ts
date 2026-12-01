@@ -1,5 +1,5 @@
 import { GITHUB_API } from './github';
-import { pickerOrder, pickerRepos } from './repos';
+import { filterRepos, pickerOrder, pickerRepos } from './repos';
 import { fakeFetch, headersOf, reply } from './testing';
 
 const repo = (full_name: string, isPrivate = false) => ({ full_name, private: isPrivate });
@@ -33,5 +33,16 @@ describe('repository picker', () => {
       'b/b',
       'c/c',
     ]);
+  });
+
+  it('filter: typing keeps the repositories whose owner/repo holds the text, without case', () => {
+    const list = [
+      { fullName: 'me/Alpha', private: false, group: 1 as const },
+      { fullName: 'org/tool', private: true, group: 2 as const },
+    ];
+    expect(filterRepos(list, 'ALP').map((r) => r.fullName)).toEqual(['me/Alpha']);
+    expect(filterRepos(list, 'org/').map((r) => r.fullName)).toEqual(['org/tool']);
+    expect(filterRepos(list, '  ')).toBe(list);
+    expect(filterRepos(list, 'none')).toEqual([]);
   });
 });

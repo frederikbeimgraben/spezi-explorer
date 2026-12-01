@@ -3,7 +3,7 @@ import type { DataService } from './data.service';
 
 /**
  * The state of a page before its data: loading, or the state of a failed load
- * (spec 000005, 000034, 000108, 000109, 000110).
+ * (spec 000005, 000034, 000108, 000109, 000110, 000125).
  */
 export function sourceState<T>(data: DataService, t: (key: string) => string): LoadState<T> | null {
   const failure = data.failure();
@@ -13,6 +13,8 @@ export function sourceState<T>(data: DataService, t: (key: string) => string): L
       return { state: 'empty', heading: t('noProject'), icon: 'package' };
     case 'host-not-supported':
       return { state: 'empty', heading: t('hostNotSupported'), icon: 'alert' };
+    case 'no-access':
+      return { state: 'empty', heading: t('noAccess'), icon: 'lock' };
     case 'not-found':
       return { state: 'empty', heading: t('notFound'), icon: 'searchOff' };
     case 'too-large':

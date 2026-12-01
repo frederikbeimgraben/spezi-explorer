@@ -1,7 +1,7 @@
 import { SnapshotCache } from './cache';
 import { clientFor } from './clients';
 import { CODEBERG_API } from './codeberg';
-import { MAX_FILE_BYTES, type ForgeClient, type RepoId } from './forge';
+import { ForgeError, MAX_FILE_BYTES, type ForgeClient, type RepoId } from './forge';
 import { GITHUB_API, GITHUB_RAW } from './github';
 import { GITLAB_API } from './gitlab';
 import { StatusCache } from './gitview';
@@ -123,6 +123,17 @@ describe('source loader', () => {
     const client = project();
     client.trees.set(SHA, 'too-large');
     expect(await loadSource({ ...ID, ref: 'v1' }, deps(client))).toEqual({ state: 'too-large' });
+  });
+
+  it('noAccess: a 404 for the repository with a token on GitHub names the access, not the version (spec 000125)', async () => {
+    const hidden = (id: RepoId) => {
+      const client = project();
+      Object.assign(client, { id, info: () => Promise.reject(new ForgeError('not-found', 404)) });
+      return client;
+    };
+    expect(await loadSource({ ...ID, ref: SHA }, deps(hidden(ID)))).toEqual({ state: 'no-access' });
+    const lab = { host: 'gitlab.com', owner: 'o', repo: 'r' } as const;
+    expect(await loadSource({ ...lab, ref: SHA }, deps(hidden(lab)))).toEqual({ state: 'not-found' });
   });
 
   it('shows Not found for a ref that the forge does not know', async () => {

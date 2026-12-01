@@ -7,6 +7,7 @@ from typing import Final
 
 NONCE_MARK: Final = "CSP_NONCE"
 CLIENT_ID_MARK: Final = "GITHUB_CLIENT_ID"
+APP_SLUG_MARK: Final = "GITHUB_APP_SLUG"
 CONNECT_HOSTS: Final = (
     "https://api.github.com",
     "https://raw.githubusercontent.com",
@@ -49,15 +50,20 @@ def policy(nonce: str) -> str:
     )
 
 
-def page(template: str, nonce: str, client_id: str) -> str:
-    """Return `index.html` with the nonce and the client ID of the GitHub App.
+def page(template: str, nonce: str, client_id: str, app_slug: str = "") -> str:
+    """Return `index.html` with the nonce, the client ID and the slug of the GitHub App.
 
     Args:
         template: The built `index.html`.
         nonce: The nonce of the response.
         client_id: The client ID, or an empty text without a login.
+        app_slug: The slug of the GitHub App, or an empty text (spec 000125).
 
     Returns:
         The page.
     """
-    return template.replace(NONCE_MARK, nonce).replace(CLIENT_ID_MARK, client_id)
+    return (
+        template.replace(NONCE_MARK, nonce)
+        .replace(CLIENT_ID_MARK, client_id)
+        .replace(APP_SLUG_MARK, app_slug)
+    )
