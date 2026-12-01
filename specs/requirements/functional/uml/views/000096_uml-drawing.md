@@ -2,9 +2,9 @@
 id: "000096"
 title: A view is drawn as a diagram with the colours of the kit
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-24
+updated: 2026-12-01
 tests:
   - "frontend/src/app/uml-layout.spec.ts:umlLayout.layoutComponents"
   - "frontend/src/app/uml-layout.spec.ts:umlLayout.umlGraph"
@@ -13,7 +13,6 @@ tests:
   - "frontend/src/app/uml.spec.ts:uml.filterClasses"
 implementation:
   - frontend/src/app/uml-layout.ts
-  - frontend/vendor/ui-kit/views/uml/src/uml-diagram-view.component.ts
   - frontend/src/app/uml.ts
   - frontend/src/styles.scss
 scope:
