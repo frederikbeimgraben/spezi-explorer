@@ -123,7 +123,7 @@ specs/
 | [000030](requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | draft |
 | [000037](requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and References use list and detail | approved |
 | [000038](requirements/non-functional/usability/layout/000038_system-theme.md) | The theme follows the system | approved |
-| [000043](style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | draft |
+| [000043](style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |
 | [000041](style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | approved |
 | [000042](style/frontend/angular/000042_ui-kit-submodule.md) | The ui-kit is a git submodule | approved |
 | [000106](style/frontend/angular/000106_kit-framework.md) | The frontend frame is the app-shell of the ui-kit | approved |
