@@ -13,7 +13,7 @@ scope:
 
 # A view uses the shared parts of the ui-kit as STUPA-Workflow does
 
-A view must build a part from the ui-kit component that exists for it: a button, an empty state, a note, a skeleton, a section heading, a list of facts, a row list, a sheet and a dialog. It must use the component in the same way as STUPA-Workflow uses it for the same purpose, with the same variant, icon place and text form.
+A view must build a part from the ui-kit component for that part. This applies to buttons, empty states, notes, skeletons, section headings, lists of facts, row lists, sheets and dialogs. A view must use the component as STUPA-Workflow uses it for the same purpose. The variant, the place of the icon and the form of the text must be the same.
 
 Reason: The two apps look the same, and one change of the kit reaches every copy.
 
