@@ -20,15 +20,15 @@ import httpx
 ORG = "STUPA-MAKERS"
 API = "https://api.github.com"
 CODELOAD = "https://codeload.github.com"
-# §NF/security/network/000029: the only hosts the server sends requests to.
+# (spec 000029): the only hosts the server sends requests to.
 ALLOWED_HOSTS = frozenset({"api.github.com", "codeload.github.com"})
-# §F/sources/refs/000005: a commit SHA has 7 to 40 hexadecimal characters.
+# (spec 000005): a commit SHA has 7 to 40 hexadecimal characters.
 SHA = re.compile(r"^[0-9a-fA-F]{7,40}$")
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
 REPO_NAME = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
-# §F/sources/refs/000007: a branch or a tag resolves again after 60 seconds.
+# (spec 000007): a branch or a tag resolves again after 60 seconds.
 REF_TTL = 60.0
-# §NF/performance/loading/000034: the largest tarball the server reads.
+# (spec 000034): the largest tarball the server reads.
 MAX_TARBALL_BYTES = 200 * 1024 * 1024
 MAX_FILE_BYTES = 1_000_000
 PAGE_SIZE = 100
@@ -72,7 +72,7 @@ class GitHub:
     """A small GitHub client with the caches of the ref resolver.
 
     The token comes only from the environment. It goes only into the header of a request to
-    `api.github.com`, never into an answer of the server (§NF/security/network/000030).
+    `api.github.com`, never into an answer of the server (spec 000030).
     """
 
     def __init__(
@@ -123,7 +123,7 @@ class GitHub:
     async def repos(self) -> list[str]:
         """Return the public repositories of the organization, sorted by name.
 
-        §F/sources/repositories/000003
+        (spec 000003)
         """
         items = await self._pages(f"{API}/orgs/{ORG}/repos?type=public")
         names = [
@@ -136,7 +136,7 @@ class GitHub:
     async def repo(self, name: str) -> Repo:
         """Return a repository of the organization, or raise NotFoundError.
 
-        §F/sources/repositories/000001 and §F/sources/repositories/000002: a different owner, a
+        (spec 000001) and (spec 000002): a different owner, a
         private or an internal repository gives NotFoundError, also when the token can read it.
         """
         if not REPO_NAME.match(name):
@@ -160,7 +160,7 @@ class GitHub:
         return repo
 
     async def refs(self, repo: Repo) -> Refs:
-        """Return the branches and the tags of a repository. §F/sources/refs/000004."""
+        """Return the branches and the tags of a repository. (spec 000004)."""
         cached = self._refs.get(repo.name)
         if cached and self._clock() - cached[1] < REF_TTL:
             return cached[0]
@@ -174,9 +174,9 @@ class GitHub:
     async def resolve(self, repo: Repo, ref: str) -> str:
         """Return the full commit SHA of a branch, a tag or a commit SHA.
 
-        A branch or a tag resolves again after `REF_TTL` seconds (§F/sources/refs/000007). A
+        A branch or a tag resolves again after `REF_TTL` seconds (spec 000007). A
         ref that is no branch, no tag and no SHA of 7 to 40 characters, and a short SHA that
-        matches more than one commit, give NotFoundError (§F/sources/refs/000005).
+        matches more than one commit, give NotFoundError (spec 000005).
         """
         key = (repo.name, ref)
         cached = self._resolved.get(key)
@@ -202,7 +202,7 @@ class GitHub:
 
         A larger file is in the result with no content, so that its path still exists. A
         tarball larger than `MAX_TARBALL_BYTES` gives TooLargeError
-        (§NF/performance/loading/000034).
+        (spec 000034).
         """
         if not FULL_SHA.match(sha):
             raise NotFoundError(sha)

@@ -19,7 +19,7 @@ const COMPONENTS: UmlData = {
 };
 
 describe('umlLayout', () => {
-  it('layoutComponents: one row per layer, layer 1 at the top (§F/uml/views/000096)', () => {
+  it('layoutComponents: one row per layer, layer 1 at the top (spec 000096)', () => {
     const l = layoutComponents(COMPONENTS, (n) => `Schicht ${n}`);
     const frames = l.boxes.filter((b) => b.role === 'frame');
     expect(frames.map((f) => f.name)).toEqual(['Schicht 1', 'Schicht 3', 'Schicht 6']);

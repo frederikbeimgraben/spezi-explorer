@@ -37,7 +37,7 @@ import { layoutUml } from './uml-layout';
 /**
  * The page `UML`: the views of `specs/uml/` at the source, as a diagram or as a list, and the
  * detail of one element, on the list/detail screen of the kit with the UML view of the kit.
- * §F/uml/views/000095, §F/uml/views/000096, §F/uml/views/000097
+ * (spec 000095), (spec 000096), (spec 000097)
  */
 @Component({
   selector: 'app-uml',
@@ -160,7 +160,7 @@ export class UmlComponent {
     return this.kind() === 'classes' ? filterClasses(data, this.module()) : data;
   });
 
-  /** §F/uml/views/000097: the list holds the same content as the drawing. */
+  /** (spec 000097): the list holds the same content as the drawing. */
   readonly rows = computed<LoadState<readonly ListGroup[]>>(() => {
     const failed = this.data.error();
     if (failed) {
@@ -205,7 +205,7 @@ export class UmlComponent {
     effect(() => {
       if (this.repo() && this.ref()) this.data.select(this.repo(), this.ref());
     });
-    // §F/uml/views/000095: a URL without a view opens the first view.
+    // (spec 000095): a URL without a view opens the first view.
     effect(() => {
       const all = this.views();
       if (all.length && !this.view()) {

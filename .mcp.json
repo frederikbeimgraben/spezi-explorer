@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "spezi": {
+      "command": "nix",
+      "args": [
+        "run",
+        "github:frederikbeimgraben/spezi/0e3ca75b022e2b4bfbbfe3aa064b398c5ecbcb87",
+        "--",
+        "mcp"
+      ]
+    }
+  }
+}

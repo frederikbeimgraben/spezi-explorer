@@ -18,14 +18,14 @@ import { SpecDetailComponent } from './spec-detail.component';
 import { UmlComponent } from './uml.component';
 import { UmlElementComponent } from './uml-element.component';
 
-/** §F/sources/refs/000009: the rule ID keeps its `/` in the URL, so it spans segments. */
+/** (spec 000009): the rule ID keeps its `/` in the URL, so it spans segments. */
 export function ruleIdMatcher(segments: UrlSegment[]): UrlMatchResult | null {
   const id = segments.map((s) => s.path).join('/');
   return RULE_ID_RE.test(id) ? { consumed: segments, posParams: { id: new UrlSegment(id, {}) } } : null;
 }
 
 /**
- * §F/sources/refs/000008: a URL without a ref opens the default branch of the repository;
+ * (spec 000008): a URL without a ref opens the default branch of the repository;
  * a URL without a repository opens `STUPA-Workflow`.
  */
 export const toDefaultBranch: CanActivateFn = (route) => {
@@ -44,7 +44,7 @@ const FOCUS = { [FOCUS_H1]: true };
 /** A list page takes the whole width, as before (the route flag `wide` of the kit shell). */
 const PAGE = { ...FOCUS, wide: true };
 
-/** The title of a page in the UI language. §NF/accessibility/interaction/000087 */
+/** The title of a page in the UI language. (spec 000087) */
 const title = (key: string): string => `${translate(key)} · Spec-Explorer`;
 
 export const routes: Routes = [
@@ -60,7 +60,7 @@ export const routes: Routes = [
     ],
   },
   { path: ':repo', pathMatch: 'full', canActivate: [toDefaultBranch], children: [] },
-  // §F/uml/views/000095: the URL holds the repository, the ref and the view.
+  // (spec 000095): the URL holds the repository, the ref and the view.
   {
     path: ':repo/:ref/uml',
     title: title('uml'),

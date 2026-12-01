@@ -1,0 +1,19 @@
+name: spezi
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  spezi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v31
+      - run: nix run github:frederikbeimgraben/spezi/0e3ca75b022e2b4bfbbfe3aa064b398c5ecbcb87 -- check

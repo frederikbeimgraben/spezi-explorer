@@ -1,0 +1,18 @@
+forge = "github"
+base_ref = "origin/main"
+code_dirs = ["backend", "frontend/src", "scripts"]
+code_suffixes = [".html", ".js", ".json", ".py", ".scss", ".svg", ".toml", ".ts"]
+max_elements = 25
+ste = true
+own = []
+repo = "github.com/frederikbeimgraben/spezi-explorer"
+
+[features]
+mcp = true
+agents = true
+claude = true
+ci = true
+skills = true
+
+[upstream."github.com/frederikbeimgraben/spezi"]
+ref = "main"

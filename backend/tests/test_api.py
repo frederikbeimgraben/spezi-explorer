@@ -76,7 +76,7 @@ def client(static: Path, mock: respx.MockRouter):
 
 
 def test_read_only(client: TestClient) -> None:
-    """§NF/security/access/000027: only GET and HEAD; other methods give 405."""
+    """(spec 000027): only GET and HEAD; other methods give 405."""
     for method in ("POST", "PUT", "PATCH", "DELETE", "OPTIONS"):
         assert client.request(method, "/api/repos").status_code == 405
         assert client.request(method, "/").status_code == 405
@@ -84,7 +84,7 @@ def test_read_only(client: TestClient) -> None:
 
 
 def test_default_source(client: TestClient) -> None:
-    """§F/sources/refs/000008: without a ref, the index is the default branch."""
+    """(spec 000008): without a ref, the index is the default branch."""
     data = client.get("/api/repos/STUPA-Workflow/index").json()
     assert data["ref"] == "main"
     assert data["sha"] == SHA
@@ -104,7 +104,7 @@ def test_default_source(client: TestClient) -> None:
 
 
 def test_token_not_in_responses(client: TestClient) -> None:
-    """§NF/security/network/000030: no answer of the server holds the token."""
+    """(spec 000030): no answer of the server holds the token."""
     for path in ("/api/repos", "/api/repos/STUPA-Workflow/refs", "/api/repos/STUPA-Workflow/index"):
         response = client.get(path)
         assert "top-secret" not in response.text
@@ -142,6 +142,6 @@ def test_no_frontend(mock: respx.MockRouter, tmp_path: Path) -> None:
 
 
 def test_no_cookie(client: TestClient) -> None:
-    """§NF/security/access/000028: the server sets no cookie."""
+    """(spec 000028): the server sets no cookie."""
     for path in ("/", "/api/repos", "/api/repos/STUPA-Workflow/index"):
         assert "set-cookie" not in client.get(path).headers

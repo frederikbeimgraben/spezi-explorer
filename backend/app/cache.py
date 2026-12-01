@@ -1,8 +1,8 @@
 """The index cache: one built index per commit, at most `LIMIT` commits.
 
 The files at a commit never change, so the server loads a commit once and serves every later
-request from the cache (§NF/performance/loading/000032). When the cache is full, it drops the
-commit with the oldest use (§NF/performance/loading/000033).
+request from the cache (spec 000032). When the cache is full, it drops the
+commit with the oldest use (spec 000033).
 """
 
 from __future__ import annotations

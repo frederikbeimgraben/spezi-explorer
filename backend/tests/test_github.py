@@ -62,7 +62,7 @@ async def client():
 
 @respx.mock
 async def test_org_allow_list(client: httpx.AsyncClient) -> None:
-    """§F/sources/repositories/000001: a repository of a different owner gives 404."""
+    """(spec 000001): a repository of a different owner gives 404."""
     respx.get(BASE).respond(json=_repo_json(owner={"login": "someone"}))
     with pytest.raises(NotFoundError):
         await GitHub(client).repo("Demo")
@@ -72,7 +72,7 @@ async def test_org_allow_list(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_public_only(client: httpx.AsyncClient) -> None:
-    """§F/sources/repositories/000002: private, internal and unknown repositories give 404."""
+    """(spec 000002): private, internal and unknown repositories give 404."""
     gh = GitHub(client, token="t")
     respx.get(BASE).respond(json=_repo_json(private=True, visibility="private"))
     with pytest.raises(NotFoundError):
@@ -89,7 +89,7 @@ async def test_public_only(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_repository_list(client: httpx.AsyncClient) -> None:
-    """§F/sources/repositories/000003: the public repositories, sorted by name."""
+    """(spec 000003): the public repositories, sorted by name."""
     page1 = [{"name": f"r{i:03}", "visibility": "public"} for i in range(100)]
     page2 = [
         {"name": "ui-kit", "visibility": "public"},
@@ -106,7 +106,7 @@ async def test_repository_list(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_ref_kinds(client: httpx.AsyncClient) -> None:
-    """§F/sources/refs/000004: a branch, a tag or a SHA; other refs give 404."""
+    """(spec 000004): a branch, a tag or a SHA; other refs give 404."""
     _refs(respx.mock, ["main", "claude/x"], ["v2026.11.9", "v2026.11.10"])
     respx.get(f"{BASE}/commits/claude%2Fx").respond(text=SHA)
     respx.get(f"{BASE}/commits/v2026.11.10").respond(text=SHA)
@@ -122,7 +122,7 @@ async def test_ref_kinds(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_commit_sha(client: httpx.AsyncClient) -> None:
-    """§F/sources/refs/000005: 7 to 40 hex characters; an ambiguous SHA gives 404."""
+    """(spec 000005): 7 to 40 hex characters; an ambiguous SHA gives 404."""
     _refs(respx.mock, ["main"], [])
     respx.get(f"{BASE}/commits/abcdef1").respond(text=SHA)
     respx.get(f"{BASE}/commits/abcdef2").respond(422)
@@ -138,7 +138,7 @@ async def test_commit_sha(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_resolved_commit(client: httpx.AsyncClient) -> None:
-    """§F/sources/refs/000006: a branch resolves to one full SHA; a bad answer is an error."""
+    """(spec 000006): a branch resolves to one full SHA; a bad answer is an error."""
     _refs(respx.mock, ["main", "odd"], [])
     respx.get(f"{BASE}/commits/main").respond(text=SHA + "\n")
     respx.get(f"{BASE}/commits/odd").respond(text="not a sha")
@@ -150,7 +150,7 @@ async def test_resolved_commit(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_branch_refresh(client: httpx.AsyncClient) -> None:
-    """§F/sources/refs/000007: a branch resolves again after 60 seconds, a full SHA never."""
+    """(spec 000007): a branch resolves again after 60 seconds, a full SHA never."""
     _refs(respx.mock, ["main"], [])
     route = respx.get(f"{BASE}/commits/main")
     route.side_effect = [httpx.Response(200, text=SHA), httpx.Response(200, text="b" * 40)]
@@ -170,7 +170,7 @@ async def test_branch_refresh(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_github_hosts(client: httpx.AsyncClient) -> None:
-    """§NF/security/network/000029: only api.github.com and codeload.github.com."""
+    """(spec 000029): only api.github.com and codeload.github.com."""
     gh = GitHub(client)
     with pytest.raises(UpstreamError):
         await gh._get(  # pyright: ignore[reportPrivateUsage]
@@ -187,7 +187,7 @@ async def test_github_hosts(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_token_server_only(client: httpx.AsyncClient) -> None:
-    """§NF/security/network/000030: the token goes only to api.github.com."""
+    """(spec 000030): the token goes only to api.github.com."""
     api = respx.get(BASE).respond(json=_repo_json())
     load = respx.get(f"https://codeload.github.com/STUPA-MAKERS/Demo/tar.gz/{SHA}").respond(
         content=_tarball({"a.txt": b"a"})
@@ -218,7 +218,7 @@ def _tarball(files: dict[str, bytes]) -> bytes:
 
 @respx.mock
 async def test_tarball_index(client: httpx.AsyncClient) -> None:
-    """§NF/performance/loading/000032: one tarball gives every file without the top folder."""
+    """(spec 000032): one tarball gives every file without the top folder."""
     big = b"x" * (MAX_FILE_BYTES + 1)
     respx.get(f"https://codeload.github.com/STUPA-MAKERS/Demo/tar.gz/{SHA}").respond(
         content=_tarball({"specs/a.md": b"a", "big.bin": big})
@@ -231,7 +231,7 @@ async def test_tarball_index(client: httpx.AsyncClient) -> None:
 
 @respx.mock
 async def test_size_limits(client: httpx.AsyncClient) -> None:
-    """§NF/performance/loading/000034: a tarball above 200 MB gives TooLargeError."""
+    """(spec 000034): a tarball above 200 MB gives TooLargeError."""
     url = f"https://codeload.github.com/STUPA-MAKERS/Demo/tar.gz/{SHA}"
     respx.get(url).respond(headers={"Content-Length": str(MAX_TARBALL_BYTES + 1)}, content=b"")
     with pytest.raises(TooLargeError):
@@ -242,7 +242,7 @@ async def test_size_limits(client: httpx.AsyncClient) -> None:
 async def test_size_limit_streamed(
     client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """§NF/performance/loading/000034: the limit holds also without Content-Length."""
+    """(spec 000034): the limit holds also without Content-Length."""
     monkeypatch.setattr("app.github.MAX_TARBALL_BYTES", 10)
 
     class Chunks(httpx.AsyncByteStream):

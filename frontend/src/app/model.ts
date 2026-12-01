@@ -20,7 +20,7 @@ export interface TestRef {
 
 export interface CodeRef {
   ref: string;
-  /** §F/references/specs/000105: the repository of a reference with a repository name. */
+  /** (spec 000105): the repository of a reference with a repository name. */
   repo?: string | null;
   path: string;
   line: number;
@@ -46,17 +46,17 @@ export interface Spec {
   errors: string[];
   codeRefs: CodeRef[];
   mentions: string[];
-  /** §F/references/specs/000105: the rule IDs of other repositories that the body names. */
+  /** (spec 000105): the rule IDs of other repositories that the body names. */
   external?: ExternalId[];
   mentionedBy: string[];
   replaces: string[];
-  /** §F/specs/detail/000102: `version` and `media_type` of a protocol spec, else null. */
+  /** (spec 000102): `version` and `media_type` of a protocol spec, else null. */
   version: string | null;
   mediaType: string | null;
-  /** §F/specs/detail/000103: the parsed schema file of a protocol spec, else null. */
+  /** (spec 000103): the parsed schema file of a protocol spec, else null. */
   schema: unknown;
   schemaFile: string | null;
-  /** §F/references/specs/000104: the protocol specs of `protocols`, and the reverse. */
+  /** (spec 000104): the protocol specs of `protocols`, and the reverse. */
   protocols: string[];
   usedBy: string[];
 }
@@ -67,9 +67,9 @@ export interface SourceIndex {
   sha: string;
   specs: Spec[];
   broken: CodeRef[];
-  /** §F/references/specs/000105: the references to a spec of another repository. */
+  /** (spec 000105): the references to a spec of another repository. */
   external?: CodeRef[];
-  /** §F/uml/views/000095: the views of `specs/uml/`; empty when the source has none. */
+  /** (spec 000095): the views of `specs/uml/`; empty when the source has none. */
   uml: UmlView[];
 }
 
@@ -96,12 +96,12 @@ export const STATUSES = ['approved', 'draft', 'replaced', 'removed', 'error'] as
 export const ORG = 'STUPA-MAKERS';
 export const DEFAULT_REPO = 'STUPA-Workflow';
 
-/** §F/sources/refs/000005: a commit SHA has 7 to 40 hexadecimal characters. */
+/** (spec 000005): a commit SHA has 7 to 40 hexadecimal characters. */
 export const SHA_RE = /^[0-9a-fA-F]{7,40}$/;
 /** The form of a rule ID. */
 export const RULE_ID_RE = /^(F|NF|S|P)(\/[a-z0-9-]+)+\/[0-9]{6}$/;
 
-/** §F/specs/list/000014: a spec with a format violation has the status `error`. */
+/** (spec 000014): a spec with a format violation has the status `error`. */
 export function statusOf(spec: Spec): string {
   return spec.errors.length ? 'error' : spec.status;
 }
@@ -113,7 +113,7 @@ export interface SpecFilter {
 }
 
 /**
- * §F/specs/list/000012 and §F/specs/list/000013: the search matches the number, the rule ID
+ * (spec 000012) and (spec 000013): the search matches the number, the rule ID
  * and the title, without case. An empty filter shows every status and every kind.
  */
 export function filterSpecs(specs: readonly Spec[], f: SpecFilter): Spec[] {
@@ -137,7 +137,7 @@ export interface SpecGroup {
 }
 
 /**
- * §F/specs/list/000011: groups by kind, area and topic in the order of the index of
+ * (spec 000011): groups by kind, area and topic in the order of the index of
  * `specs/README.md`, which sorts by rule ID. Inside a topic, the specs sort by number.
  */
 export function groupSpecs(specs: readonly Spec[]): SpecGroup[] {
@@ -160,7 +160,7 @@ function cmp(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-/** §F/references/code/000021: every reference; the ones without a spec come first. */
+/** (spec 000021): every reference; the ones without a spec come first. */
 export function refRows(index: SourceIndex | null): RefRow[] {
   if (!index) return [];
   const ok = index.specs.flatMap((s) => s.codeRefs.map((r) => ({ ...r, ok: true })));
@@ -175,7 +175,7 @@ export interface RefFilter {
 }
 
 /**
- * §F/references/code/000021 and §F/references/code/000072: the filter `Spec` limits the list
+ * (spec 000021) and (spec 000072): the filter `Spec` limits the list
  * to one group; the search matches the rule ID and the path, without case.
  */
 export function filterRefs(rows: readonly RefRow[], f: RefFilter): { row: RefRow; i: number }[] {
@@ -190,7 +190,7 @@ export function filterRefs(rows: readonly RefRow[], f: RefFilter): { row: RefRow
 }
 
 /**
- * §F/references/code/000071: the lines around a reference as a fenced code block, with line
+ * (spec 000071): the lines around a reference as a fenced code block, with line
  * numbers. The common indent goes, so a deep line still fits. Each line starts with its number,
  * so no line of the code can close the fence.
  */
@@ -207,7 +207,7 @@ export function codeExcerpt(ref: Pick<CodeRef, 'from' | 'context'>): string {
 }
 
 /**
- * §F/references/code/000020, §F/specs/detail/000017: a link to GitHub at the commit SHA of
+ * (spec 000020), (spec 000017): a link to GitHub at the commit SHA of
  * the source, with the line when one is given.
  */
 export function blobUrl(repo: string, sha: string, path: string, line?: number | null): string {
@@ -245,7 +245,7 @@ function typeOf(node: SchemaNode): string {
 }
 
 /**
- * §F/specs/detail/000103: one row for each field of a JSON Schema. A nested field has the path
+ * (spec 000103): one row for each field of a JSON Schema. A nested field has the path
  * of its parent, a `.` and its name; an array item has `[]` after the path of the array.
  */
 export function schemaFields(schema: unknown): SchemaField[] {
@@ -288,7 +288,7 @@ export function schemaFields(schema: unknown): SchemaField[] {
 }
 
 /**
- * §F/references/specs/000105: the ref to open in another repository: the same branch or tag
+ * (spec 000105): the ref to open in another repository: the same branch or tag
  * when it has it, else its default branch. Without its refs yet, the same name.
  */
 export function externalRef(ref: string, other: RepoRefs | undefined): string {

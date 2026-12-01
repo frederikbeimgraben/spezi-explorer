@@ -65,7 +65,7 @@ async function show(s: Spec): Promise<void> {
 }
 
 describe('SpecDetailComponent', () => {
-  it('protocolHead: shows version, media type and the schema table (§F/specs/detail/000102)', async () => {
+  it('protocolHead: shows version, media type and the schema table (spec 000102)', async () => {
     await show(
       spec({
         id: 'P/integrations/webhooks/000963',
@@ -81,7 +81,7 @@ describe('SpecDetailComponent', () => {
     }
   });
 
-  it('frontMatter: shows rule ID, title, kind, status, owner and date (§F/specs/detail/000015)', async () => {
+  it('frontMatter: shows rule ID, title, kind, status, owner and date (spec 000015)', async () => {
     await show(spec());
     expect(screen.getByRole('heading', { name: 'A commit SHA has 7 to 40 characters' })).toBeTruthy();
     for (const text of ['F/sources/refs/000005', 'Funktional', 'Freigegeben', 'frederikbeimgraben', '06.11.2026']) {
@@ -89,14 +89,14 @@ describe('SpecDetailComponent', () => {
     }
   });
 
-  it('body: renders the body; Reason and Test stay as text (§F/specs/detail/000016)', async () => {
+  it('body: renders the body; Reason and Test stay as text (spec 000016)', async () => {
     await show(spec());
     expect(screen.getByText('A commit SHA must have 7 to 40 characters.')).toBeTruthy();
     expect(screen.getByText(/^Reason:/)).toBeTruthy();
     expect(screen.getByText(/^Test:/)).toBeTruthy();
   });
 
-  it('fileLink: opens the spec file at the commit SHA (§F/specs/detail/000017)', async () => {
+  it('fileLink: opens the spec file at the commit SHA (spec 000017)', async () => {
     const open = jest.spyOn(window, 'open').mockImplementation(() => null);
     await show(spec());
     screen.getByRole('button', { name: 'Datei auf GitHub öffnen' }).click();
@@ -108,13 +108,13 @@ describe('SpecDetailComponent', () => {
     open.mockRestore();
   });
 
-  it('notImplemented: implementation null shows Nicht umgesetzt (§F/references/paths/000023)', async () => {
+  it('notImplemented: implementation null shows Nicht umgesetzt (spec 000023)', async () => {
     await show(spec());
     expect(screen.getByText('Nicht umgesetzt')).toBeTruthy();
     expect(screen.getByText('fehlt')).toBeTruthy();
   });
 
-  it('formatError: shows each violation (§F/specs/list/000014)', async () => {
+  it('formatError: shows each violation (spec 000014)', async () => {
     await show(spec({ errors: ['no front matter', 'scope must be a list of paths'] }));
     expect(screen.getByText('Fehler')).toBeTruthy();
     expect(screen.getByText('no front matter')).toBeTruthy();

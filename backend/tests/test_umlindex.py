@@ -25,7 +25,7 @@ def _view(key: str, **extra: object) -> bytes:
 
 
 def test_views_in_order(tree: dict[str, bytes]) -> None:
-    """§F/uml/views/000095: Komponenten, Klassen, Verteilung, then the state views by name."""
+    """(spec 000095): Komponenten, Klassen, Verteilung, then the state views by name."""
     tree["specs/uml/states/vote-status.json"] = _view("state")
     tree["specs/uml/deployment.json"] = _view("deployment")
     tree["specs/uml/states/backup-status.json"] = _view("state")
@@ -44,12 +44,12 @@ def test_views_in_order(tree: dict[str, bytes]) -> None:
 
 
 def test_no_uml_folder(tree: dict[str, bytes]) -> None:
-    """§F/uml/views/000095: a ref without specs/uml has no views."""
+    """(spec 000095): a ref without specs/uml has no views."""
     assert build_index(tree)["uml"] == []
 
 
 def test_format_error_keeps_the_file() -> None:
-    """§F/uml/views/000095: a broken file stays with its errors and without data."""
+    """(spec 000095): a broken file stays with its errors and without data."""
     tree = {
         "specs/uml/components.json": b"{",
         "specs/uml/classes.json": json.dumps(

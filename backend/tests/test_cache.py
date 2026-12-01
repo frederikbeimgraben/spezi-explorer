@@ -11,7 +11,7 @@ from app.cache import IndexCache
 
 
 async def test_index_cache() -> None:
-    """§NF/performance/loading/000032: one build per commit, also for parallel requests."""
+    """(spec 000032): one build per commit, also for parallel requests."""
     cache = IndexCache()
     builds = 0
 
@@ -29,7 +29,7 @@ async def test_index_cache() -> None:
 
 
 async def test_cache_limit() -> None:
-    """§NF/performance/loading/000033: at most 20 commits; the oldest use goes first."""
+    """(spec 000033): at most 20 commits; the oldest use goes first."""
     cache = IndexCache()
 
     async def build() -> dict[str, Any]:

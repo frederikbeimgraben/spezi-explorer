@@ -27,8 +27,8 @@ export function queryValue(q: ListQuery, key: string): string {
 
 /**
  * The page `Specs`: the list of every spec at the source and the detail of one, on the
- * list/detail screen of the kit. §F/specs/list/000010, §F/specs/list/000011,
- * §F/specs/list/000012, §F/specs/list/000013, §NF/usability/layout/000037
+ * list/detail screen of the kit. (spec 000010), (spec 000011),
+ * (spec 000012), (spec 000013), (spec 000037)
  */
 @Component({
   selector: 'app-explorer',

@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { I18n, TEXTS, pickLang } from './i18n';
 
 describe('language', () => {
-  it('pickLang: follows the browser and falls back to German (§NF/accessibility/language/000039)', () => {
+  it('pickLang: follows the browser and falls back to German (spec 000039)', () => {
     expect(pickLang(['en-US', 'de'])).toBe('en');
     expect(pickLang(['fr-FR', 'de-AT'])).toBe('de');
     expect(pickLang(['fr-FR'])).toBe('de');

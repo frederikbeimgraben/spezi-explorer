@@ -18,7 +18,7 @@ import { codeExcerpt, type RefRow } from './model';
 
 /**
  * The detail of one reference: the lines around it, its spec and its file.
- * §F/references/code/000071
+ * (spec 000071)
  */
 @Component({
   selector: 'app-ref-detail',
@@ -108,7 +108,7 @@ export class RefDetailComponent {
     return null;
   });
 
-  /** §F/references/code/000020: the file at the line, on GitHub. */
+  /** (spec 000020): the file at the line, on GitHub. */
   readonly fileRows = computed<LoadState<readonly ListRow[]>>(() => {
     const r = this.ref();
     return r

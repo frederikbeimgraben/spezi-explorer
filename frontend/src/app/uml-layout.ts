@@ -1,5 +1,5 @@
 /**
- * The layout of a UML view with ELK (elkjs). §F/uml/views/000096
+ * The layout of a UML view with ELK (elkjs). (spec 000096)
  *
  * The page stores no positions: each view is laid out from its data each time. `umlGraph` is
  * pure and builds the ELK input for one kind of view; `layoutUml` loads elkjs on first use, so
@@ -146,7 +146,7 @@ const ROW_MAX = 1500;
 const COMP_H = 34;
 
 /**
- * §F/uml/views/000096: the component view in one row per layer, layer 1 at the top. A row
+ * (spec 000096): the component view in one row per layer, layer 1 at the top. A row
  * wraps when it is wider than `ROW_MAX`. An import is a curve from the bottom of the importer to
  * the top of the imported module; an import in the same row is a curve below the row.
  */

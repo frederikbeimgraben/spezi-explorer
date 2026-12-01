@@ -12,7 +12,7 @@ The rules of the app are in [specs/](specs/README.md).
 | `backend/` | The server: Python 3.13, FastAPI. It reads GitHub, builds the index of a commit and serves the API and the frontend. |
 | `frontend/` | The Angular 22 app. It includes the ui-kit as the submodule `frontend/vendor/ui-kit`. |
 | `deploy/` | The container and how to run it. |
-| `scripts/check_specs.py` | The format check of `specs/`. |
+| `scripts/check_styles.py` | The check that the frontend has no styles of its own. |
 
 ## Develop
 
@@ -30,7 +30,8 @@ npm start            # http://localhost:4200, /api goes to port 8000
 
 ## Checks
 
-- `python3 scripts/check_specs.py` (`--write` updates the index of `specs/README.md`)
+- `nix run github:frederikbeimgraben/spezi -- check`
+- `python3 scripts/check_styles.py`
 - `backend/`: `ruff check .`, `ruff format --check .`, `basedpyright`, `pytest --cov`
 - `frontend/`: `npm run typecheck`, `npx jest --coverage`, `npm run build`
 

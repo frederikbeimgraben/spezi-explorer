@@ -16,18 +16,18 @@ from typing import Any
 
 from app.umlindex import build_uml
 
-# §F/references/code/000019: the pattern of the format check.
+# (spec 000019): the pattern of the format check.
 SECTION_REF = re.compile(r"§ ?(?:([A-Za-z0-9-]+):)?((?:F|NF|S|P)/[a-z0-9/-]+/[0-9]{6})")
-# §F/references/specs/000026: a rule ID in the body of a spec, without `§`.
+# (spec 000026): a rule ID in the body of a spec, without `§`.
 MENTION = re.compile(r"(?<![§/\w:])((?:F|NF|S|P)/[a-z0-9-]+/[a-z0-9-]+/[0-9]{6})")
-# §F/references/specs/000105: a rule ID of another repository, with its name and a colon.
+# (spec 000105): a rule ID of another repository, with its name and a colon.
 EXTERNAL = re.compile(r"(?<![/\w-])([A-Za-z0-9-]+):((?:F|NF|S|P)/[a-z0-9-]+/[a-z0-9-]+/[0-9]{6})")
 
 KINDS = {
     "specs/style": ("S", "style"),
     "specs/requirements/functional": ("F", "functional"),
     "specs/requirements/non-functional": ("NF", "non-functional"),
-    # §F/specs/list/000100: the protocol specs, one data exchange format each.
+    # (spec 000100): the protocol specs, one data exchange format each.
     "specs/protocols": ("P", "protocol"),
 }
 KEYS = [
@@ -59,9 +59,9 @@ MEDIA_TYPE = re.compile(r"^[a-z]+/[a-z0-9.+-]+$")
 PROTOCOL_SECTIONS = ["## Transport", "## Schema", "## Example", "## Compatibility"]
 LIST_LINE = re.compile(r"\s*([-*|>]|\d+\.|```)")
 
-# §NF/performance/loading/000034: no reference search in a file larger than 1 MB.
+# (spec 000034): no reference search in a file larger than 1 MB.
 MAX_SCAN_BYTES = 1_000_000
-# §F/references/code/000071: four lines before and after a reference.
+# (spec 000071): four lines before and after a reference.
 CONTEXT_LINES = 4
 
 Tree = Mapping[str, bytes]
@@ -254,7 +254,7 @@ def schema_path(path: str) -> str:
 
 
 def _check_protocol_meta(spec: _Parsed, ids: Mapping[str, _Parsed], files: Files) -> list[str]:
-    """§F/specs/list/000101: the keys of a protocol spec and the `protocols` of a rule."""
+    """(spec 000101): the keys of a protocol spec and the `protocols` of a rule."""
     errors: list[str] = []
     meta = spec.meta
     is_protocol = spec.full_id.startswith("P/")
@@ -377,7 +377,7 @@ def _paths(values: list[str], files: Files) -> list[dict[str, Any]]:
 
 
 def _schema(spec: _Parsed, tree: Tree) -> object:
-    """§F/specs/detail/000103: the parsed schema file of a protocol spec, or None."""
+    """(spec 000103): the parsed schema file of a protocol spec, or None."""
     data = tree.get(schema_path(spec.path)) if spec.full_id.startswith("P/") else None
     if data is None:
         return None
@@ -411,7 +411,7 @@ def build_index(tree: Tree) -> dict[str, Any]:
     broken: list[dict[str, Any]] = []
     external: list[dict[str, Any]] = []
     for ref in refs:
-        # §F/references/specs/000105: a reference with a repository name names a spec there.
+        # (spec 000105): a reference with a repository name names a spec there.
         if ref["repo"] is not None:
             external.append(ref)
         elif ref["ref"] in ids:
@@ -461,6 +461,6 @@ def build_index(tree: Tree) -> dict[str, Any]:
     for spec in specs:
         spec["mentionedBy"] = sorted(s["id"] for s in specs if spec["id"] in s["mentions"])
         spec["replaces"] = sorted(s["id"] for s in specs if s["replacedBy"] == spec["id"])
-        # §F/references/specs/000104: the rules that name this protocol in `protocols`.
+        # (spec 000104): the rules that name this protocol in `protocols`.
         spec["usedBy"] = sorted(s["id"] for s in specs if spec["id"] in s["protocols"])
     return {"specs": specs, "broken": broken, "external": external, "uml": build_uml(tree)}
