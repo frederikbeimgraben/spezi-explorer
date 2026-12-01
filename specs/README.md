@@ -57,7 +57,7 @@ specs/
 | [000006](requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | approved |
 | [000007](requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | approved |
 | [000008](requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the last repository | approved |
-| [000009](requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source, the page and the open object | draft |
+| [000009](requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source, the page and the open object | approved |
 | [000120](requirements/functional/sources/refs/000120_current-state.md) | The button Current version opens the newest commit | approved |
 | [000001](requirements/functional/sources/repositories/000001_org-allow-list.md) | The explorer reads only repositories of STUPA-MAKERS | removed |
 | [000002](requirements/functional/sources/repositories/000002_public-only.md) | Private repositories need the login of the user | approved |
@@ -80,7 +80,7 @@ specs/
 | [000100](requirements/functional/specs/list/000100_protocol-specs.md) | The list shows the protocol specs | approved |
 | [000101](requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | approved |
 | [000115](requirements/functional/specs/list/000115_upstream-rules.md) | The list shows the upstream rules with their origin | approved |
-| [000098](requirements/functional/uml/links/000098_uml-element-detail.md) | An element opens a detail with its path and its specs | draft |
+| [000098](requirements/functional/uml/links/000098_uml-element-detail.md) | An element opens a detail with its path and its specs | approved |
 | [000099](requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its structure elements | approved |
 | [000095](requirements/functional/uml/views/000095_uml-page.md) | The page Structures shows the structure specs | approved |
 | [000096](requirements/functional/uml/views/000096_uml-drawing.md) | A structure spec is drawn from its Mermaid block | approved |
@@ -132,8 +132,8 @@ specs/
 | [000043](style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |
 | [000041](style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | approved |
 | [000042](style/frontend/angular/000042_ui-kit-submodule.md) | The ui-kit is a git submodule | approved |
-| [000106](style/frontend/angular/000106_kit-framework.md) | The frontend frame is the app-shell of the ui-kit | draft |
-| [000107](style/frontend/angular/000107_no-own-styles.md) | The frontend has styles of its own only for the rule text and the graph | draft |
+| [000106](style/frontend/angular/000106_kit-framework.md) | The frontend frame is the app-shell of the ui-kit | approved |
+| [000107](style/frontend/angular/000107_no-own-styles.md) | The frontend has styles of its own only for the rule text and the graph | approved |
 | [000121](style/frontend/angular/000121_shared-parts.md) | A view uses the shared parts of the ui-kit as the kit intends | approved |
 | [000044](style/shared/license/000044_gpl.md) | The repository is GPL-3.0-or-later | approved |
 | [000118](workflow/ci/parity/000118_parser-parity.md) | The CI compares the parser with spezi | approved |
