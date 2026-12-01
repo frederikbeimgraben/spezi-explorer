@@ -2,7 +2,7 @@
 id: "000097"
 title: Each structure has a list with the same content
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
