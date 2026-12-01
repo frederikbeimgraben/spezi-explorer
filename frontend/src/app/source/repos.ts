@@ -27,6 +27,15 @@ function byName(a: ApiRepo, b: ApiRepo): number {
 }
 
 /**
+ * The repositories whose `owner/repo` contains the text of the field, without regard to case
+ * (spec 000003). An empty text keeps every repository.
+ */
+export function filterRepos(repos: readonly PickerRepo[], text: string): readonly PickerRepo[] {
+  const needle = text.trim().toLowerCase();
+  return needle ? repos.filter((r) => r.fullName.toLowerCase().includes(needle)) : repos;
+}
+
+/**
  * Put the groups in order, sort each group by name, and keep each repository only in its first
  * group (spec 000003).
  */

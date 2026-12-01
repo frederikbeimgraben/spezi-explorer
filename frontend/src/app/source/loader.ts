@@ -58,6 +58,8 @@ export type LoadResult =
   /** spec 000110: the link goes to the repository on its forge. */
   | { readonly state: 'no-project'; readonly url: string; readonly commit: string; readonly head: Head }
   | { readonly state: Exclude<ErrorKind, 'http'> }
+  /** spec 000125: GitHub gives 404 for the repository although the user has a token. */
+  | { readonly state: 'no-access' }
   | { readonly state: 'http'; readonly status: number | null };
 
 /** What the loader needs. */
@@ -139,7 +141,11 @@ export async function loadSource(input: SourceInput, deps: LoaderDeps): Promise<
   if (source === null) return { state: 'host-not-supported' };
   const client = deps.clientFor(source);
   try {
-    const info = await deps.refs.info(client);
+    const info = await deps.refs.info(client).catch((error: unknown) => {
+      if (source.host === 'github.com' && error instanceof ForgeError && error.kind === 'not-found') return null;
+      throw error;
+    });
+    if (info === null) return { state: 'no-access' };
     const commit = await deps.refs.resolve(client, source.ref || info.defaultBranch);
     const head: Head = {
       branch: info.defaultBranch,

@@ -19,3 +19,9 @@ def test_defaults() -> None:
     settings = from_environment({})
     assert settings.login is False
     assert settings.static_dir == DEFAULT_STATIC
+
+
+def test_app_slug() -> None:
+    assert from_environment({"GITHUB_APP_SLUG": " Spezi-Explorer "}).app_slug == "spezi-explorer"
+    assert from_environment({"GITHUB_APP_SLUG": '"><script>'}).app_slug == ""
+    assert from_environment({}).app_slug == ""

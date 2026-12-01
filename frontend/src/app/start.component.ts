@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -14,7 +15,7 @@ import { I18n } from './i18n';
 import { placeFromInput, placeLink } from './place';
 import { AuthService } from './source/auth.service';
 import { SourceService } from './source/source.service';
-import type { PickerRepo } from './source/repos';
+import { filterRepos, type PickerRepo } from './source/repos';
 
 /**
  * The start page: a field for a repository and, after the login, the repository picker. It
@@ -51,11 +52,15 @@ export class StartComponent {
   readonly error = signal('');
   readonly loggedIn = computed(() => this.auth.token() !== null);
   private readonly picker = signal<readonly PickerRepo[] | null>(null);
+  /** The text of the field, which filters the picker (spec 000003). */
+  private readonly typed = toSignal(this.field.valueChanges, { initialValue: '' });
 
   /** The repositories of the picker, in the order of spec 000003. */
   readonly repos = computed<LoadState<readonly ListRow[]>>(() => {
-    const list = this.picker();
-    if (list === null) return { state: 'loading' };
+    const all = this.picker();
+    if (all === null) return { state: 'loading' };
+    const list = filterRepos(all, this.typed());
+    if (all.length && !list.length) return { state: 'empty', heading: this.t('noMatch'), icon: 'searchOff' };
     return list.length
       ? {
           state: 'ready',

@@ -17,7 +17,8 @@ from app.settings import Settings
 
 ORIGIN = {"origin": "http://testserver"}
 PAGE = (
-    '<html><head><meta name="github-client-id" content="GITHUB_CLIENT_ID"></head>'
+    '<html><head><meta name="github-client-id" content="GITHUB_CLIENT_ID">'
+    '<meta name="github-app-slug" content="GITHUB_APP_SLUG"></head>'
     '<body><app-root ngCspNonce="CSP_NONCE"></app-root></body></html>'
 )
 
@@ -26,7 +27,12 @@ PAGE = (
 def settings(tmp_path: Path) -> Settings:
     (tmp_path / "index.html").write_text(PAGE, encoding="utf-8")
     (tmp_path / "main.js").write_text("console.log(1)", encoding="utf-8")
-    return Settings(client_id="Iv1.client", client_secret="the-secret", static_dir=tmp_path)
+    return Settings(
+        client_id="Iv1.client",
+        client_secret="the-secret",
+        static_dir=tmp_path,
+        app_slug="spezi-explorer",
+    )
 
 
 @pytest.fixture
