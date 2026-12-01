@@ -2,7 +2,7 @@
 id: "000121"
 title: A view uses the shared parts of the ui-kit as the kit intends
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
