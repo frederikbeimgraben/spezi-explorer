@@ -46,7 +46,7 @@ specs/
 | [000021](/specs/requirements/functional/references/code/000021_references-page.md) | The page Verweise lists every reference and filters by spec | approved |
 | [000071](/specs/requirements/functional/references/code/000071_reference-context.md) | A broken reference shows its lines | approved |
 | [000072](/specs/requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | approved |
-| [000022](/specs/requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | draft |
+| [000022](/specs/requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | approved |
 | [000023](/specs/requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | approved |
 | [000024](/specs/requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | draft |
 | [000025](/specs/requirements/functional/references/paths/000025_scope-paths.md) | The detail lists the scope paths | draft |
