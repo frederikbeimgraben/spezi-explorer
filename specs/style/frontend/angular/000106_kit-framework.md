@@ -5,6 +5,10 @@ kind: style
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
+tests:
+  - "frontend/src/app/config.spec.ts:config.railPaths"
+  - "frontend/src/app/config.spec.ts:config.logIn"
+  - "frontend/src/app/routes.spec.ts:routes.railLink"
 implementation:
   - frontend/src/main.ts
   - frontend/src/app/config.ts

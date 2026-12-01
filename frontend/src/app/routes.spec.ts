@@ -36,6 +36,18 @@ describe('routes', () => {
     expect(router.serializeUrl(router.parseUrl('/'))).toBe('/');
   });
 
+  it('railLink: a text path of the URL form opens its page, and any other path the start page (spec 000009, 000008)', async () => {
+    const router = TestBed.inject(Router);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/');
+    await router.navigateByUrl(router.createUrlTree(['/github.com/o/r@abc/issues']));
+    expect(router.url).toBe('/github.com/o/r@abc/issues');
+    await router.navigateByUrl(router.createUrlTree(['/github.com/o/r@abc']));
+    expect(router.url).toBe('/github.com/o/r@abc');
+    await router.navigateByUrl(router.createUrlTree(['/no/place']));
+    expect(router.url).toBe('/');
+  });
+
   it('defaultSource: a URL without a source opens the start page without a request (spec 000008)', async () => {
     const fetch = jest.fn();
     Object.defineProperty(window, 'fetch', { configurable: true, value: fetch });
