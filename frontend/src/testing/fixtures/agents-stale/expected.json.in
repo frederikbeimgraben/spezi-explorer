@@ -1,0 +1,70 @@
+{
+  "check": {
+    "specs": 4,
+    "upstream": 0,
+    "errors": [
+      {
+        "file": "specs/README.md",
+        "line": 1,
+        "message": "the index is not current; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 1,
+        "message": "the rules for agents are not current; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 3,
+        "message": "000007 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 5,
+        "message": "000008 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 30,
+        "message": "000049 names no rule of the project",
+        "rule": null
+      }
+    ],
+    "warnings": [],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "A",
+      "id": "000060",
+      "status": "approved",
+      "title": "An agent runs the tests",
+      "path": "specs/agents/work/tests/000060_an-agent-runs-the-tests.md"
+    },
+    {
+      "kind": "C",
+      "id": "000063",
+      "status": "approved",
+      "title": "A name is short",
+      "path": "specs/conventions/code/names/000063_a-name-is-short.md"
+    },
+    {
+      "kind": "W",
+      "id": "000061",
+      "status": "approved",
+      "title": "A change has a review",
+      "path": "specs/workflow/team/review/000061_a-change-has-a-review.md"
+    },
+    {
+      "kind": "W",
+      "id": "000062",
+      "status": "draft",
+      "title": "A draft workflow",
+      "path": "specs/workflow/team/review/000062_a-draft-workflow.md"
+    }
+  ]
+}

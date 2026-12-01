@@ -1,0 +1,50 @@
+{
+  "check": {
+    "specs": 2,
+    "upstream": 0,
+    "errors": [
+      {
+        "file": "specs/conventions/team/work/000070_branch-rule.md",
+        "line": 1,
+        "message": "number 000070 is specs/conventions/team/base/000070_base-rule.md on main; give the spec a new number",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 3,
+        "message": "000007 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 5,
+        "message": "000008 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 24,
+        "message": "000049 names no rule of the project",
+        "rule": null
+      }
+    ],
+    "warnings": [],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "000070",
+      "status": "approved",
+      "title": "A rule of the branch",
+      "path": "specs/conventions/team/work/000070_branch-rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "000071",
+      "status": "approved",
+      "title": "An old rule",
+      "path": "specs/conventions/team/work/000071_old-rule.md"
+    }
+  ]
+}

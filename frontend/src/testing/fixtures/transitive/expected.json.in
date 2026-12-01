@@ -1,0 +1,77 @@
+{
+  "check": {
+    "specs": 0,
+    "upstream": 5,
+    "errors": [
+      {
+        "file": "spezi.toml",
+        "line": 13,
+        "message": "'github.com/example/t' has different commits in the spezi.lock of 'github.com/example/a' and 'github.com/example/b'; add a table for it to spezi.toml",
+        "rule": null
+      },
+      {
+        "file": "specs/.upstream/github.com/example/u/workflow/team/x/000002_extra.md",
+        "line": 1,
+        "message": "not in include of spezi.toml; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.lock",
+        "line": 15,
+        "message": "'github.com/example/u' does not agree with the spezi.lock of github.com/example/a, github.com/example/b; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": null,
+        "message": "the index is not current; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 1,
+        "message": "the rules for agents are not current; run spezi install",
+        "rule": null
+      }
+    ],
+    "warnings": [],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "github.com/example/a:000001",
+      "status": "approved",
+      "title": "A rule of a",
+      "path": "specs/.upstream/github.com/example/a/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/b:000001",
+      "status": "approved",
+      "title": "A rule of b",
+      "path": "specs/.upstream/github.com/example/b/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/t:000001",
+      "status": "approved",
+      "title": "A rule of t",
+      "path": "specs/.upstream/github.com/example/t/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/u:000001",
+      "status": "approved",
+      "title": "A rule of u",
+      "path": "specs/.upstream/github.com/example/u/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "W",
+      "id": "github.com/example/u:000002",
+      "status": "approved",
+      "title": "An extra rule of u",
+      "path": "specs/.upstream/github.com/example/u/workflow/team/x/000002_extra.md"
+    }
+  ]
+}

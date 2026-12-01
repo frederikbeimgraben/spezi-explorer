@@ -1,0 +1,249 @@
+{
+  "check": {
+    "specs": 2,
+    "upstream": 0,
+    "errors": [
+      {
+        "file": "specs/conventions/text/breaks/000051_breaks.md",
+        "line": 1,
+        "message": "the body must have one # heading equal to the title",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 3,
+        "message": "000007 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 5,
+        "message": "000008 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 24,
+        "message": "000049 names no rule of the project",
+        "rule": null
+      }
+    ],
+    "warnings": [
+      {
+        "file": "README.md",
+        "line": 4,
+        "message": "a rule number must stand in (spec ...): '000050'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 15,
+        "message": "a sentence has 32 words, more than 25",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 17,
+        "message": "possible passive voice: 'is written'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 17,
+        "message": "possible passive voice: 'was created'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 17,
+        "message": "possible passive voice: 'were kept'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 18,
+        "message": "a sentence has 3 instructions",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 18,
+        "message": "a sentence has 2 instructions",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 20,
+        "message": "one word for one thing: 'confirm' and 'Check' have one meaning",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 20,
+        "message": "one word for one thing: 'verify' and 'Check' have one meaning",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 21,
+        "message": "one word for one thing: 'erase' and 'delete' have one meaning",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 21,
+        "message": "one word for one thing: 'remove' and 'delete' have one meaning",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 22,
+        "message": "one word for one thing: 'display' and 'Show' have one meaning",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 24,
+        "message": "possible -ing form as a noun or an adjective: 'The following'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 24,
+        "message": "possible -ing form as a noun or an adjective: 'A running'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 24,
+        "message": "possible -ing form as a noun or an adjective: 'a working'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 28,
+        "message": "possible passive voice: 'is given'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 28,
+        "message": "possible passive voice: 'is taken'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 32,
+        "message": "possible passive voice: 'is set'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 32,
+        "message": "a sentence has 3 instructions",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 34,
+        "message": "possible passive voice: 'is read'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 36,
+        "message": "possible passive voice: 'is created'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 47,
+        "message": "possible passive voice: 'is shown'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 47,
+        "message": "possible passive voice: 'is closed'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/ste/000050_ste.md",
+        "line": 47,
+        "message": "possible passive voice: 'is seen'",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/breaks/000051_breaks.md",
+        "line": 15,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/breaks/000051_breaks.md",
+        "line": 20,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/breaks/000051_breaks.md",
+        "line": 27,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/breaks/000051_breaks.md",
+        "line": 37,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "README.md",
+        "line": 3,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "README.md",
+        "line": 4,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "README.md",
+        "line": 8,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "docs/notes.md",
+        "line": 5,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "docs/notes.md",
+        "line": 8,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      }
+    ],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "000051",
+      "status": "approved",
+      "title": "A sentence stays on one line",
+      "path": "specs/conventions/text/breaks/000051_breaks.md"
+    },
+    {
+      "kind": "C",
+      "id": "000050",
+      "status": "approved",
+      "title": "The text follows the rules of simple English",
+      "path": "specs/conventions/text/ste/000050_ste.md"
+    }
+  ]
+}
