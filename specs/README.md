@@ -123,7 +123,7 @@ specs/
 | [000112](/specs/requirements/non-functional/security/login/000112_token-expiry.md) | A user token expires after 8 hours | approved |
 | [000113](/specs/requirements/non-functional/security/login/000113_session-storage.md) | The user token stays in sessionStorage | approved |
 | [000114](/specs/requirements/non-functional/security/login/000114_token-exchange.md) | The server only adds the secret to the token exchange | approved |
-| [000029](/specs/requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | draft |
+| [000029](/specs/requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | approved |
 | [000030](/specs/requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | draft |
 | [000037](/specs/requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and References use list and detail | approved |
 | [000038](/specs/requirements/non-functional/usability/layout/000038_system-theme.md) | The theme follows the system | approved |

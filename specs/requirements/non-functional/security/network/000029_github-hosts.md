@@ -2,7 +2,7 @@
 id: "000029"
 title: The server calls only the token endpoint of GitHub
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
