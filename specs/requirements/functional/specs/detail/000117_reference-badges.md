@@ -2,7 +2,7 @@
 id: "000117"
 title: A reference in the spec text shows as a link badge
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
