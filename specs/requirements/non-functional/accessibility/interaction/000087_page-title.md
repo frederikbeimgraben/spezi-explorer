@@ -2,7 +2,7 @@
 id: "000087"
 title: Each page has its own title
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null

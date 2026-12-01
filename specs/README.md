@@ -93,7 +93,7 @@ specs/
 | [000084](/specs/requirements/non-functional/accessibility/interaction/000084_focus-ring.md) | The focus ring is 2 px and has a contrast of 3:1 | approved |
 | [000085](/specs/requirements/non-functional/accessibility/interaction/000085_focus-not-hidden.md) | Sticky bars do not hide the focus | approved |
 | [000086](/specs/requirements/non-functional/accessibility/interaction/000086_skip-link.md) | A skip link goes to the main content | approved |
-| [000087](/specs/requirements/non-functional/accessibility/interaction/000087_page-title.md) | Each page has its own title | draft |
+| [000087](/specs/requirements/non-functional/accessibility/interaction/000087_page-title.md) | Each page has its own title | approved |
 | [000088](/specs/requirements/non-functional/accessibility/interaction/000088_focus-after-navigation.md) | Focus goes to the heading after navigation | approved |
 | [000089](/specs/requirements/non-functional/accessibility/interaction/000089_dialog-focus.md) | A dialog keeps the focus inside | approved |
 | [000090](/specs/requirements/non-functional/accessibility/interaction/000090_target-size.md) | A target is at least 24 by 24 px | approved |
