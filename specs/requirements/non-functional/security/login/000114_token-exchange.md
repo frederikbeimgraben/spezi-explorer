@@ -2,7 +2,7 @@
 id: "000114"
 title: The server only adds the secret to the token exchange
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
