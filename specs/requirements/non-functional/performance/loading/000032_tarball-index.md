@@ -2,23 +2,27 @@
 id: "000032"
 title: One commit is loaded once
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
   - "frontend/src/app/source/loader.spec.ts:loader.oneLoad"
   - "frontend/src/app/source/github.spec.ts:GitHubClient.oneTreeRequest"
+  - "frontend/src/app/source/gitlab.spec.ts:GitLabClient.treePages"
+  - "frontend/src/app/source/codeberg.spec.ts:CodebergClient.treePages"
 implementation:
   - frontend/src/app/source/loader.ts
   - frontend/src/app/source/cache.ts
   - frontend/src/app/source/github.ts
+  - frontend/src/app/source/gitlab.ts
+  - frontend/src/app/source/codeberg.ts
 scope:
   - frontend
 ---
 
 # One commit is loaded once
 
-The app must load the tree of a commit with one request to the API of the forge. It must load each needed file at the commit SHA, from `raw.githubusercontent.com` on GitHub and from the API on GitLab and Codeberg. It must build the index once and keep it by commit SHA.
+The app must load the tree of a commit with one request to the API of GitHub. On GitLab and Codeberg, the API gives the tree only in pages, so the app must use one request for each page. It must load each needed file at the commit SHA, from `raw.githubusercontent.com` on GitHub and from the API on GitLab and Codeberg. It must build the index once and keep it by commit SHA.
 
 Reason: The files at a commit never change, so one download serves every later view.
 

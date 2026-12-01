@@ -58,7 +58,7 @@ describe('CodebergClient', () => {
     expect(await client.tags()).toEqual(['v1']);
   });
 
-  it('reads the tree of a commit over the pages while the answer is truncated', async () => {
+  it('treePages: reads the tree of a commit over the pages while the answer is truncated', async () => {
     const tree = (page: number): string => `${BASE}/git/trees/${SHA}?recursive=true&per_page=1000&page=${page}`;
     const { fetch } = fakeFetch({
       [tree(1)]: reply({ truncated: true, tree: [{ path: 'spezi.toml', type: 'blob', size: 3 }, { path: 'specs', type: 'tree' }] }),

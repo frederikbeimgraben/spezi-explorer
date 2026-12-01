@@ -53,7 +53,7 @@ describe('GitLabClient', () => {
     expect(await new GitLabClient(ID, fetch).branches()).toEqual(['main', 'dev']);
   });
 
-  it('reads the tree of a commit over the keyset pages and keeps only the files', async () => {
+  it('treePages: reads the tree of a commit over the keyset pages and keeps only the files', async () => {
     const first = `${BASE}/repository/tree?ref=${SHA}&recursive=true&per_page=100&pagination=keyset`;
     const { fetch } = fakeFetch({
       [first]: reply([{ path: 'specs', type: 'tree' }, { path: 'spezi.toml', type: 'blob' }], 200, {
