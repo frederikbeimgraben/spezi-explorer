@@ -48,7 +48,7 @@ specs/
 | [000072](/specs/requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | approved |
 | [000022](/specs/requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | approved |
 | [000023](/specs/requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | approved |
-| [000024](/specs/requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | draft |
+| [000024](/specs/requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | approved |
 | [000025](/specs/requirements/functional/references/paths/000025_scope-paths.md) | The detail lists the scope paths | draft |
 | [000026](/specs/requirements/functional/references/specs/000026_spec-mentions.md) | The detail lists the specs that name each other | draft |
 | [000104](/specs/requirements/functional/references/specs/000104_protocol-links.md) | The detail lists the protocols of a rule and the rules of a protocol | approved |
