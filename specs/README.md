@@ -75,7 +75,7 @@ specs/
 | [000099](/specs/requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its UML elements | approved |
 | [000095](/specs/requirements/functional/uml/views/000095_uml-page.md) | The page UML shows the views of specs/uml | approved |
 | [000096](/specs/requirements/functional/uml/views/000096_uml-drawing.md) | A view is drawn as a diagram with the colours of the kit | approved |
-| [000097](/specs/requirements/functional/uml/views/000097_uml-text-alternative.md) | Each view has a list with the same content | draft |
+| [000097](/specs/requirements/functional/uml/views/000097_uml-text-alternative.md) | Each view has a list with the same content | approved |
 | [000073](/specs/requirements/non-functional/accessibility/conformance/000073_wcag-22-aa.md) | Every view meets WCAG 2.2 level AA | approved |
 | [000074](/specs/requirements/non-functional/accessibility/conformance/000074_axe-every-route.md) | Every route passes an axe check in both themes | approved |
 | [000075](/specs/requirements/non-functional/accessibility/conformance/000075_template-lint.md) | The template lint has the accessibility rules | approved |
