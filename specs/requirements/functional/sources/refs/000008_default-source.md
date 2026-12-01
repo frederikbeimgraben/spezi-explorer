@@ -17,7 +17,7 @@ scope:
 
 # A URL without a source opens the start page
 
-A URL without a source must open the start page. The start page must show a field for a repository and the repository picker. The field must take `<owner>/<repo>` for `github.com`, or the path of the URL form (spec 000009) without the leading `/`. Without a login, the app must not send a request to a forge before the user selects a repository.
+A URL without a source must open the start page. The start page must show a field for a repository and the repository picker. The field must take `<owner>/<repo>` for `github.com`, the path of the URL form (spec 000009) without the first `/`, or the URL of the repository on its forge. Without a login, the app must not send a request to a forge before the user selects a repository.
 
 Reason: The explorer opens any repository, so no repository is the right default.
 
