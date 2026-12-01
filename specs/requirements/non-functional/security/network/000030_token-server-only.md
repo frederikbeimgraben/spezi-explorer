@@ -2,7 +2,7 @@
 id: "000030"
 title: The client secret stays on the server
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
