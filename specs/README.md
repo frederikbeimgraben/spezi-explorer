@@ -64,7 +64,7 @@ specs/
 | [000110](requirements/functional/sources/repositories/000110_no-spezi-toml.md) | A repository without spezi.toml shows a hint | approved |
 | [000015](requirements/functional/specs/detail/000015_front-matter.md) | The detail shows the front matter | approved |
 | [000016](requirements/functional/specs/detail/000016_body.md) | The detail renders the rule text | approved |
-| [000017](requirements/functional/specs/detail/000017_file-link.md) | The detail links to the spec file | draft |
+| [000017](requirements/functional/specs/detail/000017_file-link.md) | The detail links to the spec file | approved |
 | [000018](requirements/functional/specs/detail/000018_replaced-by.md) | A replaced spec links to its successor | approved |
 | [000102](requirements/functional/specs/detail/000102_protocol-head.md) | The detail of a protocol spec shows version and media type | approved |
 | [000103](requirements/functional/specs/detail/000103_protocol-schema.md) | The detail shows the schema as a field table and as raw JSON | approved |
