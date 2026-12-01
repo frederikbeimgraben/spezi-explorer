@@ -40,7 +40,7 @@ specs/
 
 | ID | Title | Status |
 | --- | --- | --- |
-| [000116](/specs/requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | draft |
+| [000116](/specs/requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | approved |
 | [000019](/specs/requirements/functional/references/code/000019_section-references.md) | The detail lists the code references | draft |
 | [000020](/specs/requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | draft |
 | [000021](/specs/requirements/functional/references/code/000021_references-page.md) | The page Verweise lists every reference and filters by spec | draft |
