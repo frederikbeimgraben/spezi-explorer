@@ -2,7 +2,7 @@
 id: "000037"
 title: The pages Specs and References use list and detail
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation:
@@ -17,6 +17,6 @@ scope:
 The pages `Specs` and `References` must use the list/detail layout of the ui-kit. On a phone, the
 list and the detail must show one at a time.
 
-Reason: The layout is the same as in STUPA-Workflow.
+Reason: All apps on the ui-kit use the same layout for a list and its detail.
 
 Test: Review on screenshots.

@@ -125,12 +125,12 @@ specs/
 | [000114](/specs/requirements/non-functional/security/login/000114_token-exchange.md) | The server only adds the secret to the token exchange | draft |
 | [000029](/specs/requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | draft |
 | [000030](/specs/requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | draft |
-| [000037](/specs/requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and References use list and detail | approved |
+| [000037](/specs/requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and References use list and detail | draft |
 | [000038](/specs/requirements/non-functional/usability/layout/000038_system-theme.md) | The theme follows the system | approved |
-| [000043](/specs/style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |
-| [000041](/specs/style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | approved |
+| [000043](/specs/style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | draft |
+| [000041](/specs/style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | draft |
 | [000042](/specs/style/frontend/angular/000042_ui-kit-submodule.md) | The ui-kit is a git submodule | approved |
-| [000106](/specs/style/frontend/angular/000106_kit-framework.md) | The frontend frame is the app-shell of the ui-kit | approved |
+| [000106](/specs/style/frontend/angular/000106_kit-framework.md) | The frontend frame is the app-shell of the ui-kit | draft |
 | [000107](/specs/style/frontend/angular/000107_no-own-styles.md) | The frontend has no styles of its own | approved |
 | [000121](/specs/style/frontend/angular/000121_shared-parts.md) | A view uses the shared parts of the ui-kit as the kit intends | approved |
 | [000044](/specs/style/shared/license/000044_gpl.md) | The repository is GPL-3.0-or-later | approved |

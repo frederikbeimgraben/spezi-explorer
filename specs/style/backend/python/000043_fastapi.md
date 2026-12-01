@@ -2,9 +2,9 @@
 id: "000043"
 title: The server is Python with FastAPI
 kind: style
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 implementation:
   - backend/pyproject.toml
 scope:
@@ -16,6 +16,6 @@ scope:
 The server must use Python 3.13 and FastAPI. It must pass `ruff check` and `basedpyright` in
 strict mode.
 
-Reason: STUPA-Workflow uses the same stack and the same checks.
+Reason: The backend is small, and FastAPI gives typed requests with little code. The strict checks find type errors before a run.
 
 Test: CI.
