@@ -77,7 +77,7 @@ specs/
 | [000011](/specs/requirements/functional/specs/list/000011_tree-groups.md) | The list groups by kind, area and topic | approved |
 | [000012](/specs/requirements/functional/specs/list/000012_search.md) | The search finds number, rule ID and title | approved |
 | [000013](/specs/requirements/functional/specs/list/000013_filters.md) | The list filters by status and kind | approved |
-| [000014](/specs/requirements/functional/specs/list/000014_format-error.md) | A file with a format error stays in the list | draft |
+| [000014](/specs/requirements/functional/specs/list/000014_format-error.md) | A file with a format error stays in the list | approved |
 | [000100](/specs/requirements/functional/specs/list/000100_protocol-specs.md) | The list shows the protocol specs | draft |
 | [000101](/specs/requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | draft |
 | [000115](/specs/requirements/functional/specs/list/000115_upstream-rules.md) | The list shows the upstream rules with their origin | draft |
