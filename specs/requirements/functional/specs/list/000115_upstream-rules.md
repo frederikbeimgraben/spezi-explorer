@@ -2,7 +2,7 @@
 id: "000115"
 title: The list shows the upstream rules with their origin
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
