@@ -134,7 +134,7 @@ specs/
 | [000107](/specs/style/frontend/angular/000107_no-own-styles.md) | The frontend has no styles of its own | approved |
 | [000121](/specs/style/frontend/angular/000121_shared-parts.md) | A view uses the shared parts of the ui-kit as the kit intends | approved |
 | [000044](/specs/style/shared/license/000044_gpl.md) | The repository is GPL-3.0-or-later | approved |
-| [000118](/specs/workflow/ci/parity/000118_parser-parity.md) | The CI compares the parser with spezi | draft |
+| [000118](/specs/workflow/ci/parity/000118_parser-parity.md) | The CI compares the parser with spezi | approved |
 
 ## Upstream
 

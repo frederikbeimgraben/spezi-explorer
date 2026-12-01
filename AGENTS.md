@@ -7,6 +7,7 @@ in this file. The ID links to the rule.
 
 | ID | Title | Status |
 | --- | --- | --- |
+| [000118](/specs/workflow/ci/parity/000118_parser-parity.md) | The CI compares the parser with spezi | approved |
 | [github.com/frederikbeimgraben/spezi:000045](/specs/.upstream/github.com/frederikbeimgraben/spezi/agents/work/approval/000045_one-spec-per-question.md) | An agent asks for the approval of one spec in one question | approved |
 | [github.com/frederikbeimgraben/spezi:000046](/specs/.upstream/github.com/frederikbeimgraben/spezi/agents/work/approval/000046_show-the-whole-spec.md) | An agent shows the whole spec for its approval | approved |
 | [github.com/frederikbeimgraben/spezi:000043](/specs/.upstream/github.com/frederikbeimgraben/spezi/agents/work/questions/000043_ask-each-detail.md) | An agent asks the user about each open detail | approved |

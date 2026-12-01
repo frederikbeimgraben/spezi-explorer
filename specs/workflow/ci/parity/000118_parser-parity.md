@@ -2,7 +2,7 @@
 id: "000118"
 title: The CI compares the parser with spezi
 kind: workflow
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
