@@ -2,7 +2,7 @@
 id: "000106"
 title: The frontend frame is the app-shell of the ui-kit
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation:
