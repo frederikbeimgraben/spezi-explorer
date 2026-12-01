@@ -2,7 +2,7 @@
 id: "000021"
 title: The page Verweise lists every reference and filters by spec
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
