@@ -57,7 +57,7 @@ const SPECS = [
 ];
 
 describe('filterSpecs', () => {
-  it('matchSearch: matches number, rule ID and title without case (§F/specs/list/000012)', () => {
+  it('matchSearch: matches number, rule ID and title without case (spec 000012)', () => {
     expect(filterSpecs(SPECS, { q: '000005', status: '', kind: '' }).map((s) => s.title)).toEqual([
       'Commit SHA',
     ]);
@@ -65,13 +65,13 @@ describe('filterSpecs', () => {
     expect(filterSpecs(SPECS, { q: 'REF KINDS', status: '', kind: '' })).toHaveLength(1);
   });
 
-  it('statusAndKind: one filter each; without a filter every status shows (§F/specs/list/000013)', () => {
+  it('statusAndKind: one filter each; without a filter every status shows (spec 000013)', () => {
     expect(filterSpecs(SPECS, { q: '', status: '', kind: '' })).toHaveLength(5);
     expect(filterSpecs(SPECS, { q: '', status: 'draft', kind: '' })).toHaveLength(1);
     expect(filterSpecs(SPECS, { q: '', status: '', kind: 'style' })).toHaveLength(1);
   });
 
-  it('formatError: a broken spec has the status error (§F/specs/list/000014)', () => {
+  it('formatError: a broken spec has the status error (spec 000014)', () => {
     expect(statusOf(SPECS[4])).toBe('error');
     expect(filterSpecs(SPECS, { q: '', status: 'error', kind: '' })[0].id).toBe(
       'F/specs/list/000010',
@@ -80,7 +80,7 @@ describe('filterSpecs', () => {
 });
 
 describe('groupSpecs', () => {
-  it('treeGroups: kind, area and topic in index order, numbers sorted (§F/specs/list/000011)', () => {
+  it('treeGroups: kind, area and topic in index order, numbers sorted (spec 000011)', () => {
     const groups = groupSpecs(SPECS);
     expect(groups.map((g) => g.key)).toEqual([
       'F/sources/refs',
@@ -103,7 +103,7 @@ describe('references', () => {
     uml: [],
   };
 
-  it('refRows: every reference, the ones without a spec first (§F/references/code/000021)', () => {
+  it('refRows: every reference, the ones without a spec first (spec 000021)', () => {
     expect(refRows(index).map((r) => [r.ref, r.ok])).toEqual([
       ['F/a/b/000099', false],
       ['F/a/b/000001', true],
@@ -111,14 +111,14 @@ describe('references', () => {
     expect(refRows(null)).toEqual([]);
   });
 
-  it('specFilter: the filter Spec limits the list to one group (§F/references/code/000021)', () => {
+  it('specFilter: the filter Spec limits the list to one group (spec 000021)', () => {
     const rows = refRows(index);
     expect(filterRefs(rows, { q: '', spec: '' })).toHaveLength(2);
     expect(filterRefs(rows, { q: '', spec: 'ok' }).map((x) => x.row.ref)).toEqual(['F/a/b/000001']);
     expect(filterRefs(rows, { q: '', spec: 'none' }).map((x) => x.i)).toEqual([0]);
   });
 
-  it('refSearch: matches rule ID and path without case (§F/references/code/000072)', () => {
+  it('refSearch: matches rule ID and path without case (spec 000072)', () => {
     const rows = refRows(index);
     expect(filterRefs(rows, { q: '000099', spec: '' })).toHaveLength(1);
     expect(filterRefs(rows, { q: 'BACKEND/app', spec: '' })[0].row.path).toBe('backend/app/x.py');
@@ -127,7 +127,7 @@ describe('references', () => {
 });
 
 describe('codeExcerpt', () => {
-  it('excerpt: lines with numbers, common indent removed (§F/references/code/000071)', () => {
+  it('excerpt: lines with numbers, common indent removed (spec 000071)', () => {
     const md = codeExcerpt({ from: 8, context: ['    a', '', '      b ```', '    c'] });
     expect(md).toBe('```\n 8  a\n 9  \n10    b ```\n11  c\n```');
     expect(codeExcerpt({ from: 1, context: [] })).toBe('```\n\n```');
@@ -135,13 +135,13 @@ describe('codeExcerpt', () => {
 });
 
 describe('blobUrl', () => {
-  it('lineLink: links a line at the commit SHA (§F/references/code/000020)', () => {
+  it('lineLink: links a line at the commit SHA (spec 000020)', () => {
     expect(blobUrl('STUPA-Workflow', 'abc', 'backend/a b.py', 7)).toBe(
       'https://github.com/STUPA-MAKERS/STUPA-Workflow/blob/abc/backend/a%20b.py#L7',
     );
   });
 
-  it('fileLink: links a file at the commit SHA, the root as a tree (§F/specs/detail/000017)', () => {
+  it('fileLink: links a file at the commit SHA, the root as a tree (spec 000017)', () => {
     expect(blobUrl('ui-kit', 'abc', 'specs/x.md')).toBe(
       'https://github.com/STUPA-MAKERS/ui-kit/blob/abc/specs/x.md',
     );
@@ -150,7 +150,7 @@ describe('blobUrl', () => {
 });
 
 describe('schemaFields', () => {
-  it('fieldTable: one row per field, nested paths with . and [] (§F/specs/detail/000103)', () => {
+  it('fieldTable: one row per field, nested paths with . and [] (spec 000103)', () => {
     const schema = {
       type: 'object',
       required: ['event', 'items'],
@@ -176,7 +176,7 @@ describe('schemaFields', () => {
   });
 });
 
-describe('externalRef §F/references/specs/000105', () => {
+describe('externalRef (spec 000105)', () => {
   const other = { repo: 'ui-kit', defaultBranch: 'main', branches: ['main', 'development'], tags: ['v1'] };
   it('keeps a branch or tag that the other repository has, else takes its default branch', () => {
     expect(externalRef('development', other)).toBe('development');

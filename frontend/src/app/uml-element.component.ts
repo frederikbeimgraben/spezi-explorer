@@ -20,7 +20,7 @@ import { UmlComponent } from './uml.component';
 
 /**
  * The detail of one element: its lines, its path, the elements it is linked to and the specs
- * that implement its path. §F/uml/links/000098
+ * that implement its path. (spec 000098)
  */
 @Component({
   selector: 'app-uml-element',

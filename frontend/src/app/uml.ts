@@ -76,7 +76,7 @@ export function edgesOf(data: UmlData): UmlEdge[] {
 }
 
 /**
- * §F/uml/views/000096: the classes of one module and the classes that a foreign key links to
+ * (spec 000096): the classes of one module and the classes that a foreign key links to
  * them. An empty module shows every class.
  */
 export function filterClasses(data: UmlData, module: string): UmlData {
@@ -134,7 +134,7 @@ export interface UmlRow {
 }
 
 /**
- * §F/uml/views/000097: each element with its lines and the edges at it, in the order of the
+ * (spec 000097): each element with its lines and the edges at it, in the order of the
  * drawing (by layer for the component view, else by name).
  */
 export function umlRows(kind: UmlKind, data: UmlData): UmlRow[] {
@@ -161,7 +161,7 @@ export function pathCovers(base: string, path: string): boolean {
 }
 
 /**
- * §F/uml/links/000098: the specs whose `implementation` holds the path of the element or a
+ * (spec 000098): the specs whose `implementation` holds the path of the element or a
  * folder above it.
  */
 export function specsForPath(specs: readonly Spec[], path: string): Spec[] {
@@ -175,7 +175,7 @@ export interface UmlHit {
 }
 
 /**
- * §F/uml/links/000099: the UML elements whose path is below a path of the `implementation` of
+ * (spec 000099): the UML elements whose path is below a path of the `implementation` of
  * the spec. A path that is a whole repository folder (`backend`, `frontend`, `specs`) holds too
  * much to say anything, so it does not count.
  */

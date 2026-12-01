@@ -172,7 +172,7 @@ describe('pages', () => {
     expect(screen.getAllByText('Kein Verweis mit §').length).toBeGreaterThan(0);
   });
 
-  it('uml: the view, the list and the detail with its specs (§F/uml/views/000095, 000097, §F/uml/links/000098)', async () => {
+  it('uml: the view, the list and the detail with its specs (spec 000095, 000097, (spec 000098))', async () => {
     const harness = await open('/STUPA-Workflow/main/uml/components');
     await harness.fixture.whenStable();
     harness.detectChanges();
@@ -188,7 +188,7 @@ describe('pages', () => {
     expect(screen.getByText('First rule')).toBeTruthy();
   });
 
-  it('umlBroken: a broken file shows the file and the error (§F/uml/views/000095)', async () => {
+  it('umlBroken: a broken file shows the file and the error (spec 000095)', async () => {
     await open('/STUPA-Workflow/main/uml/classes');
     expect(screen.getByText('Die Datei verletzt das UML-Format')).toBeTruthy();
     expect(screen.getByText("key 'title' is missing")).toBeTruthy();
@@ -209,13 +209,13 @@ describe('pages', () => {
     expect(TestBed.inject(Router).url).toBe('/STUPA-Workflow/main/uml/components');
   });
 
-  it('specUml: the detail of a spec lists its UML elements (§F/uml/links/000099)', async () => {
+  it('specUml: the detail of a spec lists its UML elements (spec 000099)', async () => {
     await open('/STUPA-Workflow/main/F/a/b/000001');
     expect(screen.getByText('UML')).toBeTruthy();
     expect(screen.getByText('voting')).toBeTruthy();
   });
 
-  it('source: the chips switch the ref and the sheet opens a SHA (§F/sources/refs/000004)', async () => {
+  it('source: the chips switch the ref and the sheet opens a SHA (spec 000004)', async () => {
     const harness = await open('/STUPA-Workflow/main');
     const source = TestBed.inject(SourceService);
     const chips = source.scope().chips;

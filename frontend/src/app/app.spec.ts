@@ -21,7 +21,7 @@ function mockScheme(dark: boolean): void {
 
 describe('App', () => {
   for (const dark of [true, false]) {
-    it(`systemTheme: follows the system theme (${dark ? 'dark' : 'light'}) (§NF/usability/layout/000038)`, () => {
+    it(`systemTheme: follows the system theme (${dark ? 'dark' : 'light'}) (spec 000038)`, () => {
       mockScheme(dark);
       localStorage.clear();
       TestBed.configureTestingModule({
@@ -34,7 +34,7 @@ describe('App', () => {
 });
 
 describe('index.html', () => {
-  it('noThirdParty: loads no script, font or image from a different host (§NF/privacy/personal-data/000040)', () => {
+  it('noThirdParty: loads no script, font or image from a different host (spec 000040)', () => {
     const root = join(__dirname, '..', '..');
     const html = readFileSync(join(root, 'src', 'index.html'), 'utf8');
     const styles = readFileSync(join(root, 'src', 'styles.scss'), 'utf8');

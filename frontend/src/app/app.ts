@@ -19,9 +19,9 @@ export class App {
   private readonly i18n = inject(I18n);
 
   constructor() {
-    // §NF/usability/layout/000038: no stored choice, so the theme follows the system.
+    // (spec 000038): no stored choice, so the theme follows the system.
     inject(ThemeService).init();
-    // §NF/accessibility/language/000093: the page language follows the UI language.
+    // (spec 000093): the page language follows the UI language.
     effect(() => {
       document.documentElement.lang = this.i18n.lang();
     });

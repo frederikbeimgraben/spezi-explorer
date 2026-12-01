@@ -13,7 +13,7 @@ describe('elkLayout', () => {
     ...extra,
   });
 
-  it('layoutUml: classes, deployment and a state view (§F/uml/views/000096)', async () => {
+  it('layoutUml: classes, deployment and a state view (spec 000096)', async () => {
     const classes = await layoutUml('classes', data('classes'));
     expect(classes.boxes[0].role).toBe('frame');
     expect(classes.lines[0].ends).toEqual(['*', '1']);

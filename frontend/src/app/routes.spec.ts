@@ -24,7 +24,7 @@ describe('routes', () => {
     });
   });
 
-  it('urlForm: the rule ID keeps its slashes, the ref encodes them (§F/sources/refs/000009)', () => {
+  it('urlForm: the rule ID keeps its slashes, the ref encodes them (spec 000009)', () => {
     const match = ruleIdMatcher(segments('F/sources/refs/000009'));
     expect(match?.posParams?.['id'].path).toBe('F/sources/refs/000009');
     expect(ruleIdMatcher(segments('F/sources/refs/9'))).toBeNull();
@@ -44,7 +44,7 @@ describe('routes', () => {
     );
   }
 
-  it('defaultSource: a URL without a source opens the default branch of STUPA-Workflow (§F/sources/refs/000008)', () => {
+  it('defaultSource: a URL without a source opens the default branch of STUPA-Workflow (spec 000008)', () => {
     const http = TestBed.inject(HttpTestingController);
     const router = TestBed.inject(Router);
     let target = '';

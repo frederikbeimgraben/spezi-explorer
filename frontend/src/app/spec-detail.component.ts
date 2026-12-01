@@ -29,8 +29,8 @@ import { elementsForSpec, viewLabel } from './uml';
 
 /**
  * The detail of one spec: the front matter, the rule text and every reference.
- * §F/specs/detail/000015, §F/specs/detail/000016, §F/specs/detail/000017,
- * §F/specs/detail/000102, §F/specs/detail/000103
+ * (spec 000015), (spec 000016), (spec 000017),
+ * (spec 000102), (spec 000103)
  */
 interface FieldRow extends Record<string, unknown> {
   path: string;
@@ -175,7 +175,7 @@ export class SpecDetailComponent {
     return { state: 'empty', heading: this.t('specMissing'), icon: 'file' };
   });
 
-  /** §F/specs/detail/000015, §F/specs/detail/000102: the front matter as the head. */
+  /** (spec 000015), (spec 000102): the front matter as the head. */
   readonly head = computed<ScreenHead>(() => {
     const s = this.spec();
     if (!s) return { title: '' };
@@ -194,12 +194,12 @@ export class SpecDetailComponent {
     };
   });
 
-  /** §F/specs/detail/000017: the spec file on GitHub. */
+  /** (spec 000017): the spec file on GitHub. */
   readonly actions = computed<readonly Action[]>(() => [
     { key: 'open', label: this.t('openFile'), icon: 'ext', priority: 'head' },
   ]);
 
-  /** §F/specs/detail/000103: the raw schema of a protocol spec in a side sheet. */
+  /** (spec 000103): the raw schema of a protocol spec in a side sheet. */
   readonly sheets = computed<readonly SideSheetDef[]>(() =>
     this.spec()?.schema != null ? [{ key: 'raw', label: this.t('schemaRaw'), icon: 'code' }] : [],
   );
@@ -215,7 +215,7 @@ export class SpecDetailComponent {
     };
   }
 
-  /** §F/references/paths/000022, §F/references/paths/000023 */
+  /** (spec 000022), (spec 000023) */
   readonly implementation = computed<LoadState<readonly ListRow[]>>(() => {
     const impl = this.spec()?.implementation;
     if (impl === null || impl === undefined) return empty(this.t('notImplemented'));
@@ -224,7 +224,7 @@ export class SpecDetailComponent {
       this.t('noPaths'),
     );
   });
-  /** §F/references/paths/000024 */
+  /** (spec 000024) */
   readonly tests = computed(() =>
     rowsOr(
       (this.spec()?.tests ?? []).map(
@@ -240,7 +240,7 @@ export class SpecDetailComponent {
       this.t('noTests'),
     ),
   );
-  /** §F/references/code/000019, §F/references/code/000020 */
+  /** (spec 000019), (spec 000020) */
   readonly codeRefs = computed(() =>
     rowsOr(
       (this.spec()?.codeRefs ?? []).map(
@@ -255,7 +255,7 @@ export class SpecDetailComponent {
       this.t('noCodeRefs'),
     ),
   );
-  /** §F/references/paths/000025 */
+  /** (spec 000025) */
   readonly scope = computed<LoadState<readonly ListRow[]>>(() => ({
     state: 'ready',
     data: (this.spec()?.scope ?? []).map((p) => this.pathRow(p)),
@@ -270,7 +270,7 @@ export class SpecDetailComponent {
     };
   });
 
-  /** §F/uml/links/000099: the UML elements that the spec implements. */
+  /** (spec 000099): the UML elements that the spec implements. */
   readonly umlHits = computed<readonly ListRow[]>(() => {
     const s = this.spec();
     if (!s) return [];
@@ -281,7 +281,7 @@ export class SpecDetailComponent {
       link: { commands: ['/', this.data.repo(), this.data.ref(), 'uml', h.view.key, h.element.id] },
     }));
   });
-  /** §F/references/specs/000105: the specs of other repositories that the body names. */
+  /** (spec 000105): the specs of other repositories that the body names. */
   readonly externalLinks = computed<readonly ListRow[]>(() =>
     (this.spec()?.external ?? []).map((x) => ({
       id: `${x.repo}:${x.id}`,
@@ -290,7 +290,7 @@ export class SpecDetailComponent {
       link: { commands: this.data.externalLink(x.repo, x.id) },
     })),
   );
-  /** §F/references/specs/000026, §F/specs/detail/000018, §F/references/specs/000104 */
+  /** (spec 000026), (spec 000018), (spec 000104) */
   readonly linked = computed<readonly ListRow[]>(() => {
     const s = this.spec();
     if (!s) return [];
@@ -316,7 +316,7 @@ export class SpecDetailComponent {
       ...get('usedBy', s.usedBy),
     ];
   });
-  /** §F/specs/detail/000103: the field table of the schema of a protocol spec. */
+  /** (spec 000103): the field table of the schema of a protocol spec. */
   readonly fields = computed(() =>
     schemaFields(this.spec()?.schema).map((f) => ({
       path: f.path,
@@ -345,7 +345,7 @@ export class SpecDetailComponent {
     return p.split('/').slice(0, -1).join('/');
   }
 
-  /** §F/specs/detail/000017: the head action opens the spec file at the commit SHA. */
+  /** (spec 000017): the head action opens the spec file at the commit SHA. */
   onAction(key: string): void {
     const s = this.spec();
     if (key === 'open' && s) window.open(this.data.blob(s.file), '_blank', 'noopener');

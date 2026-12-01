@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-/** The UI languages. §NF/accessibility/language/000039 */
+/** The UI languages. (spec 000039) */
 export type Lang = 'de' | 'en';
 
 const DE = {
@@ -233,7 +233,7 @@ export const TEXTS: Record<Lang, Record<Key, string>> = { de: DE, en: EN };
 export type TextKey = Key;
 
 /**
- * §NF/accessibility/language/000039: the first browser language that the UI has, else German.
+ * (spec 000039): the first browser language that the UI has, else German.
  */
 export function pickLang(languages: readonly string[]): Lang {
   for (const l of languages) {

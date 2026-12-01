@@ -39,7 +39,7 @@ export class DataService {
   private readonly otherRefs = signal<ReadonlyMap<string, RepoRefs>>(new Map());
   private readonly otherLoading = new Set<string>();
 
-  /** §F/sources/refs/000006: the commit that the page shows. */
+  /** (spec 000006): the commit that the page shows. */
   readonly sha = computed(() => this.index()?.sha ?? '');
   readonly byId = computed(() => new Map((this.index()?.specs ?? []).map((s) => [s.id, s])));
   readonly refs = computed(() => refRows(this.index()));
@@ -95,7 +95,7 @@ export class DataService {
   }
 
   /**
-   * The router link of a spec in another repository. §F/references/specs/000105
+   * The router link of a spec in another repository. (spec 000105)
    * It loads the refs of that repository once and then links to the same branch or tag, or
    * to its default branch.
    */
@@ -111,7 +111,7 @@ export class DataService {
     return ['/', repo, externalRef(this.ref(), other), ...id.split('/')];
   }
 
-  /** The router link of a spec at the current source. §F/sources/refs/000009 */
+  /** The router link of a spec at the current source. (spec 000009) */
   specLink(id: string): string[] {
     return ['/', this.repo(), this.ref(), ...id.split('/')];
   }

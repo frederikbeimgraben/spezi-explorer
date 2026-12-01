@@ -9,7 +9,7 @@ import { SourceService } from './source.component';
 
 /**
  * The page `Verweise`: every `§` reference at the source, the ones without a spec first, on
- * the list/detail screen of the kit. §F/references/code/000021, §F/references/code/000072
+ * the list/detail screen of the kit. (spec 000021), (spec 000072)
  */
 @Component({
   selector: 'app-refs',

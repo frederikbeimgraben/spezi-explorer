@@ -22,7 +22,7 @@ export type SourcePage = 'specs' | 'refs' | 'uml';
 
 /**
  * The source of a page: the chips `Repo` and `Stand` of the list screen and the sheet for any
- * branch, tag or commit SHA. §F/sources/refs/000004
+ * branch, tag or commit SHA. (spec 000004)
  */
 @Injectable({ providedIn: 'root' })
 export class SourceService {
@@ -48,7 +48,7 @@ export class SourceService {
       { value: OTHER, label: this.t('otherRef') },
     ];
   });
-  /** §F/sources/refs/000006: the ref and the first 7 characters of its commit. */
+  /** (spec 000006): the ref and the first 7 characters of its commit. */
   readonly refText = computed(() => {
     const sha = this.data.sha().slice(0, 7);
     return sha ? `${this.data.ref()} · ${sha}` : this.data.ref();
@@ -104,7 +104,7 @@ export class SourceService {
 
 /**
  * The sheet "Stand wählen": the branches and tags of the repository, and a commit SHA that the
- * search names. §F/sources/refs/000004, §F/sources/refs/000005
+ * search names. (spec 000004), (spec 000005)
  */
 @Component({
   selector: 'app-source-sheet',

@@ -1,4 +1,4 @@
-"""Read the UML views of one commit from `specs/uml/` (§F/uml/views/000095).
+"""Read the UML views of one commit from `specs/uml/` (spec 000095).
 
 The format is the one of STUPA-Workflow (`specs/style/specs/uml/`): one JSON file per view
 with `view`, `title` and `elements`, each element with `id`, `name` and `path`, and edges
@@ -15,7 +15,7 @@ from pathlib import PurePosixPath
 from typing import Any, cast
 
 UML_DIR = "specs/uml/"
-# §F/uml/views/000095: the fixed views first, then the state views by name.
+# (spec 000095): the fixed views first, then the state views by name.
 ORDER = {"components": 0, "classes": 1, "deployment": 2}
 
 

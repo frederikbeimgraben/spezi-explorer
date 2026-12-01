@@ -1,11 +1,11 @@
 """The HTTP server: the read-only API and the built frontend on one port.
 
-The configuration comes only from the environment (§NF/compatibility/deploy/000036):
+The configuration comes only from the environment (spec 000036):
 
 - `GITHUB_TOKEN`: optional. Without it, GitHub allows 60 API requests per hour.
 - `STATIC_DIR`: the folder of the built frontend. The default is `static` beside `app/`.
 
-The server has no login, no session and no cookie (§NF/security/access/000028).
+The server has no login, no session and no cookie (spec 000028).
 """
 
 from __future__ import annotations
@@ -26,9 +26,9 @@ from app.cache import IndexCache
 from app.github import GitHub, NotFoundError, TooLargeError, UpstreamError
 from app.specindex import build_index
 
-# §F/sources/refs/000008: a URL without a source opens this repository.
+# (spec 000008): a URL without a source opens this repository.
 DEFAULT_REPO = "STUPA-Workflow"
-# §NF/security/access/000027: the only methods the server accepts.
+# (spec 000027): the only methods the server accepts.
 READ_METHODS = frozenset({"GET", "HEAD"})
 DEFAULT_STATIC = Path(__file__).resolve().parent.parent / "static"
 

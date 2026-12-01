@@ -16,7 +16,7 @@ def _by_id(index: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 
 def test_every_spec_file(tree: dict[str, bytes]) -> None:
-    """§F/specs/list/000010: every `.md` below a kind folder, with ID, title and status."""
+    """(spec 000010): every `.md` below a kind folder, with ID, title and status."""
     tree["specs/style/area/topic/000004_style.md"] = spec("000004", "Style", kind="style")
     tree["docs/000005_other.md"] = spec("000005")
     specs = build_index(tree)["specs"]
@@ -31,7 +31,7 @@ def test_every_spec_file(tree: dict[str, bytes]) -> None:
 
 
 def test_format_error(tree: dict[str, bytes]) -> None:
-    """§F/specs/list/000014: a broken file stays in the list with each violation."""
+    """(spec 000014): a broken file stays in the list with each violation."""
     tree["specs/requirements/functional/area/topic/000006_broken.md"] = b"no front matter"
     tree["specs/requirements/functional/area/topic/000007_bad.md"] = spec(
         "000007", "Bad", status="maybe", body="No obligation here."
@@ -50,7 +50,7 @@ def test_format_error(tree: dict[str, bytes]) -> None:
 
 
 def test_format_error_rules(tree: dict[str, bytes]) -> None:
-    """§F/specs/list/000014: front matter, heading, labels and numbers are checked."""
+    """(spec 000014): front matter, heading, labels and numbers are checked."""
     tree["specs/requirements/functional/area/topic/000009_a.md"] = spec(
         "000009",
         "A",
@@ -99,7 +99,7 @@ def test_format_error_rules(tree: dict[str, bytes]) -> None:
 
 
 def test_missing_scope(tree: dict[str, bytes]) -> None:
-    """§F/specs/list/000014: a spec without scope is an error."""
+    """(spec 000014): a spec without scope is an error."""
     tree["specs/requirements/functional/area/topic/000015_s.md"] = spec("000015", "S").replace(
         b"scope:\n  - backend\n", b"scope:\n"
     )
@@ -108,14 +108,14 @@ def test_missing_scope(tree: dict[str, bytes]) -> None:
 
 
 def test_section_references(tree: dict[str, bytes]) -> None:
-    """§F/references/code/000019: every `§` reference outside `specs/` with path and line."""
+    """(spec 000019): every `§` reference outside `specs/` with path and line."""
     index = build_index(tree)
     refs = _by_id(index)["F/area/topic/000001"]["codeRefs"]
     assert [(r["path"], r["line"]) for r in refs] == [("backend/app/main.py", 5)]
 
 
 def test_broken_references(tree: dict[str, bytes]) -> None:
-    """§F/references/code/000021: a reference that names no spec is in `broken`."""
+    """(spec 000021): a reference that names no spec is in `broken`."""
     broken = build_index(tree)["broken"]
     assert [(b["ref"], b["path"], b["line"]) for b in broken] == [
         ("F/area/topic/000099", "backend/app/main.py", 5)
@@ -123,7 +123,7 @@ def test_broken_references(tree: dict[str, bytes]) -> None:
 
 
 def test_reference_context(tree: dict[str, bytes]) -> None:
-    """§F/references/code/000071: four lines before and after, with the first line number."""
+    """(spec 000071): four lines before and after, with the first line number."""
     ref = build_index(tree)["broken"][0]
     assert ref["from"] == 1
     assert ref["context"] == [
@@ -137,14 +137,14 @@ def test_reference_context(tree: dict[str, bytes]) -> None:
 
 
 def test_size_limit(tree: dict[str, bytes]) -> None:
-    """§NF/performance/loading/000034: a file larger than 1 MB is not searched."""
+    """(spec 000034): a file larger than 1 MB is not searched."""
     tree["big.txt"] = b"x" * MAX_SCAN_BYTES + "\u00a7F/area/topic/000002".encode()
     tree["bin.dat"] = b"\xff\xfe" + "\u00a7F/area/topic/000002".encode()
     assert _by_id(build_index(tree))["F/area/topic/000002"]["codeRefs"] == []
 
 
 def test_implementation_paths(tree: dict[str, bytes]) -> None:
-    """§F/references/paths/000022: each implementation path with whether it exists."""
+    """(spec 000022): each implementation path with whether it exists."""
     first = _by_id(build_index(tree))["F/area/topic/000001"]
     assert first["implementation"] == [
         {"path": "backend/app", "exists": True},
@@ -153,12 +153,12 @@ def test_implementation_paths(tree: dict[str, bytes]) -> None:
 
 
 def test_not_implemented(tree: dict[str, bytes]) -> None:
-    """§F/references/paths/000023: `implementation: null` gives None."""
+    """(spec 000023): `implementation: null` gives None."""
     assert _by_id(build_index(tree))["F/area/topic/000002"]["implementation"] is None
 
 
 def test_tests(tree: dict[str, bytes]) -> None:
-    """§F/references/paths/000024: a test entry has the line of its function, or None."""
+    """(spec 000024): a test entry has the line of its function, or None."""
     first = _by_id(build_index(tree))["F/area/topic/000001"]
     assert first["tests"] == [
         {
@@ -174,7 +174,7 @@ def test_tests(tree: dict[str, bytes]) -> None:
 
 
 def test_scope_paths(tree: dict[str, bytes]) -> None:
-    """§F/references/paths/000025: scope paths, a submodule path and `.` exist."""
+    """(spec 000025): scope paths, a submodule path and `.` exist."""
     tree[".gitmodules"] = b'[submodule "kit"]\n\tpath = frontend/vendor/kit\n'
     tree["specs/requirements/functional/area/topic/000002_second.md"] = spec(
         "000002", "Second rule", scope=".\n  - frontend/vendor/kit\n  - nope"
@@ -188,14 +188,14 @@ def test_scope_paths(tree: dict[str, bytes]) -> None:
 
 
 def test_spec_mentions(tree: dict[str, bytes]) -> None:
-    """§F/references/specs/000026: named rule IDs and the specs that name this one."""
+    """(spec 000026): named rule IDs and the specs that name this one."""
     specs = _by_id(build_index(tree))
     assert specs["F/area/topic/000001"]["mentions"] == ["F/area/topic/000002"]
     assert specs["F/area/topic/000002"]["mentionedBy"] == ["F/area/topic/000001"]
 
 
 def test_replaced_by(tree: dict[str, bytes]) -> None:
-    """§F/specs/detail/000018: the new spec lists the specs that it replaces."""
+    """(spec 000018): the new spec lists the specs that it replaces."""
     specs = _by_id(build_index(tree))
     assert specs["F/area/topic/000003"]["replacedBy"] == "F/area/topic/000002"
     assert specs["F/area/topic/000002"]["replaces"] == ["F/area/topic/000003"]
@@ -248,7 +248,7 @@ def _with_protocol(tree: dict[str, bytes]) -> dict[str, bytes]:
 
 
 def test_protocol_specs(tree: dict[str, bytes]) -> None:
-    """§F/specs/list/000100: a file below specs/protocols is a P spec of kind protocol."""
+    """(spec 000100): a file below specs/protocols is a P spec of kind protocol."""
     specs = _by_id(build_index(_with_protocol(tree)))
     p = specs["P/area/topic/000010"]
     assert p["kind"] == "protocol"
@@ -258,7 +258,7 @@ def test_protocol_specs(tree: dict[str, bytes]) -> None:
 
 
 def test_protocol_format_errors(tree: dict[str, bytes]) -> None:
-    """§F/specs/list/000101: missing keys, sections, schema file and protocols entries."""
+    """(spec 000101): missing keys, sections, schema file and protocols entries."""
     tree[PROTOCOL_PATH] = spec("000010", "A format", kind="protocol", body="It must be.")
     tree["specs/requirements/functional/area/topic/000011_uses.md"] = spec(
         "000011", extra='protocols:\n  - "P/area/topic/000099"\nimplementation: null\n'
@@ -281,7 +281,7 @@ def test_protocol_format_errors(tree: dict[str, bytes]) -> None:
 
 
 def test_protocol_schema(tree: dict[str, bytes]) -> None:
-    """§F/specs/detail/000103: the index carries the parsed schema and its file."""
+    """(spec 000103): the index carries the parsed schema and its file."""
     p = _by_id(build_index(_with_protocol(tree)))["P/area/topic/000010"]
     assert p["schema"] == SCHEMA
     assert p["schemaFile"] == "specs/protocols/area/topic/000010_format.schema.json"
@@ -289,7 +289,7 @@ def test_protocol_schema(tree: dict[str, bytes]) -> None:
 
 
 def test_protocol_links(tree: dict[str, bytes]) -> None:
-    """§F/references/specs/000104: protocols of a rule and the rules that use a protocol."""
+    """(spec 000104): protocols of a rule and the rules that use a protocol."""
     _with_protocol(tree)
     tree["specs/requirements/functional/area/topic/000011_uses.md"] = spec(
         "000011", extra='protocols:\n  - "P/area/topic/000010"\nimplementation: null\n'
@@ -301,7 +301,7 @@ def test_protocol_links(tree: dict[str, bytes]) -> None:
 
 
 def test_external_references(tree: dict[str, bytes]) -> None:
-    """§F/references/specs/000105: a reference with a repository name names a spec there."""
+    """(spec 000105): a reference with a repository name names a spec there."""
     tree["frontend/src/x.ts"] = "// §ui-kit:NF/usability/layout/000192\n".encode()
     tree["specs/requirements/functional/area/topic/000008_ext.md"] = spec(
         "000008", "External", body="The rule must follow ui-kit:NF/usability/layout/000192."

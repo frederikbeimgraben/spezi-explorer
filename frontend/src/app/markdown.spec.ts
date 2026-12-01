@@ -3,7 +3,7 @@ import { render } from '@testing-library/angular';
 import { MarkdownViewComponent } from '@stupa-makers/ui-kit/markdown-view';
 
 describe('Markdown of a spec', () => {
-  it('noRawHtml: renders no raw HTML; links are http, https or relative (§NF/security/content/000031)', async () => {
+  it('noRawHtml: renders no raw HTML; links are http, https or relative (spec 000031)', async () => {
     const src = [
       '<script>alert(1)</script> <img src=x onerror=alert(1)>',
       '[a](javascript:alert(1)) [b](mailto:a@b.de) [c](https://example.org) [d](/STUPA-Workflow/main)',

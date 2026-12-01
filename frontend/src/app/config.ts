@@ -5,13 +5,13 @@ import { LANG, translate as t } from './i18n';
 
 /** The host of the platform: its accessibility statement covers the explorer too. */
 export const PLATFORM = 'https://workflow.reutlingen.university';
-/** §NF/accessibility/statement/000077: the statement of the platform names the explorer. */
+/** (spec 000077): the statement of the platform names the explorer. */
 export const STATEMENT = `${PLATFORM}/barrierefreiheit`;
 
 /**
  * The one config of the explorer for the kit framework: brand, the three pages, the phone
  * bar, the statement of the platform and the ports. The explorer has no login, so the session
- * is always the rail frame without a person. §S/frontend/angular/000106
+ * is always the rail frame without a person. (spec 000106)
  */
 export function explorerConfig(): FrameworkConfig {
   const nav = computed<readonly ShellNavItem[]>(() => {
@@ -27,7 +27,7 @@ export function explorerConfig(): FrameworkConfig {
     nav,
     bar: signal(['specs', 'refs', 'uml']),
     a11yStatement: STATEMENT,
-    // §NF/accessibility/statement/000078: the statement of the platform opens the report.
+    // (spec 000078): the statement of the platform opens the report.
     reportBarrier: true,
     languages: [
       { value: 'de', label: 'Deutsch' },
