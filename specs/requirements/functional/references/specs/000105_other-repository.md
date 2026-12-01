@@ -2,7 +2,7 @@
 id: "000105"
 title: A reference to a different repository opens that repository
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
