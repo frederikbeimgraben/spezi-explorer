@@ -1,10 +1,10 @@
 ---
 id: "000034"
-title: Large archives and files are refused
+title: Large trees and files are refused
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "backend/tests/test_github.py:test_size_limits"
   - "backend/tests/test_github.py:test_size_limit_streamed"
@@ -16,11 +16,10 @@ scope:
   - backend
 ---
 
-# Large archives and files are refused
+# Large trees and files are refused
 
-The server must refuse a tarball larger than 200 MB with status 413. It must not search a file
-larger than 1 MB for references.
+The app must show the state `Zu groß` when the forge cuts the tree of a commit. It must not search a file larger than 1 MB for references.
 
-Reason: A large archive must not use all memory of the server.
+Reason: A large repository must not block the browser.
 
 Test: Unit test of the index builder.

@@ -14,8 +14,9 @@ A new spec starts with
 specs/
   requirements/
     functional/
+      issues/      page
       references/  code, paths, specs
-      sources/     refs, repositories
+      sources/     access, hosts, refs, repositories
       specs/       detail, list
       uml/         links, views
     non-functional/
@@ -23,12 +24,14 @@ specs/
       compatibility/  deploy
       performance/    loading
       privacy/        personal-data
-      security/       access, content, network
+      security/       access, content, login, network
       usability/      layout
   style/
     backend/   python
     frontend/  angular
     shared/    license
+  workflow/
+    ci/  parity
   .upstream/
     github.com/frederikbeimgraben/spezi/
 ```
@@ -37,53 +40,59 @@ specs/
 
 | ID | Title | Status |
 | --- | --- | --- |
-| [000019](/specs/requirements/functional/references/code/000019_section-references.md) | The detail lists the code references | approved |
-| [000020](/specs/requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | approved |
-| [000021](/specs/requirements/functional/references/code/000021_references-page.md) | The page Verweise lists every reference and filters by spec | approved |
+| [000116](/specs/requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | draft |
+| [000019](/specs/requirements/functional/references/code/000019_section-references.md) | The detail lists the code references | draft |
+| [000020](/specs/requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | draft |
+| [000021](/specs/requirements/functional/references/code/000021_references-page.md) | The page Verweise lists every reference and filters by spec | draft |
 | [000071](/specs/requirements/functional/references/code/000071_reference-context.md) | A broken reference shows its lines | approved |
 | [000072](/specs/requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | approved |
-| [000022](/specs/requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | approved |
+| [000022](/specs/requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | draft |
 | [000023](/specs/requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | approved |
-| [000024](/specs/requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | approved |
-| [000025](/specs/requirements/functional/references/paths/000025_scope-paths.md) | The detail lists the scope paths | approved |
-| [000026](/specs/requirements/functional/references/specs/000026_spec-mentions.md) | The detail lists the specs that name each other | approved |
+| [000024](/specs/requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | draft |
+| [000025](/specs/requirements/functional/references/paths/000025_scope-paths.md) | The detail lists the scope paths | draft |
+| [000026](/specs/requirements/functional/references/specs/000026_spec-mentions.md) | The detail lists the specs that name each other | draft |
 | [000104](/specs/requirements/functional/references/specs/000104_protocol-links.md) | The detail lists the protocols of a rule and the rules of a protocol | approved |
-| [000105](/specs/requirements/functional/references/specs/000105_other-repository.md) | A reference with a repository name links to that repository | draft |
+| [000105](/specs/requirements/functional/references/specs/000105_other-repository.md) | A reference to a different repository opens that repository | draft |
+| [000109](/specs/requirements/functional/sources/access/000109_login-when-needed.md) | The login comes only when the source needs it | draft |
+| [000108](/specs/requirements/functional/sources/hosts/000108_forges.md) | The explorer reads GitHub, GitLab and Codeberg | draft |
 | [000004](/specs/requirements/functional/sources/refs/000004_ref-kinds.md) | A source is a repository and a ref | approved |
-| [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | approved |
-| [000006](/specs/requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | approved |
-| [000007](/specs/requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | approved |
-| [000008](/specs/requirements/functional/sources/refs/000008_default-source.md) | The default source is the default branch of STUPA-Workflow | approved |
-| [000009](/specs/requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source and the rule | approved |
-| [000001](/specs/requirements/functional/sources/repositories/000001_org-allow-list.md) | The explorer reads only repositories of STUPA-MAKERS | approved |
-| [000002](/specs/requirements/functional/sources/repositories/000002_public-only.md) | The explorer reads only public repositories | approved |
-| [000003](/specs/requirements/functional/sources/repositories/000003_repository-picker.md) | The repository picker lists the public repositories | approved |
+| [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | draft |
+| [000006](/specs/requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | draft |
+| [000007](/specs/requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | draft |
+| [000008](/specs/requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the start page | draft |
+| [000009](/specs/requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source and the rule | draft |
+| [000001](/specs/requirements/functional/sources/repositories/000001_org-allow-list.md) | The explorer reads only repositories of STUPA-MAKERS | removed |
+| [000002](/specs/requirements/functional/sources/repositories/000002_public-only.md) | Private repositories need the login of the user | draft |
+| [000003](/specs/requirements/functional/sources/repositories/000003_repository-picker.md) | The repository picker puts the repositories of the user first | draft |
+| [000110](/specs/requirements/functional/sources/repositories/000110_no-spezi-toml.md) | A repository without spezi.toml shows a hint | draft |
 | [000015](/specs/requirements/functional/specs/detail/000015_front-matter.md) | The detail shows the front matter | approved |
 | [000016](/specs/requirements/functional/specs/detail/000016_body.md) | The detail renders the rule text | approved |
-| [000017](/specs/requirements/functional/specs/detail/000017_file-link.md) | The detail links to the spec file | approved |
+| [000017](/specs/requirements/functional/specs/detail/000017_file-link.md) | The detail links to the spec file | draft |
 | [000018](/specs/requirements/functional/specs/detail/000018_replaced-by.md) | A replaced spec links to its successor | approved |
 | [000102](/specs/requirements/functional/specs/detail/000102_protocol-head.md) | The detail of a protocol spec shows version and media type | approved |
 | [000103](/specs/requirements/functional/specs/detail/000103_protocol-schema.md) | The detail shows the schema as a field table and as raw JSON | approved |
-| [000010](/specs/requirements/functional/specs/list/000010_every-spec-file.md) | The list shows every spec file | approved |
+| [000117](/specs/requirements/functional/specs/detail/000117_reference-badges.md) | A reference in the spec text shows as a link badge | draft |
+| [000010](/specs/requirements/functional/specs/list/000010_every-spec-file.md) | The list shows every spec file | draft |
 | [000011](/specs/requirements/functional/specs/list/000011_tree-groups.md) | The list groups by kind, area and topic | approved |
 | [000012](/specs/requirements/functional/specs/list/000012_search.md) | The search finds number, rule ID and title | approved |
 | [000013](/specs/requirements/functional/specs/list/000013_filters.md) | The list filters by status and kind | approved |
 | [000014](/specs/requirements/functional/specs/list/000014_format-error.md) | A file with a format error stays in the list | approved |
-| [000100](/specs/requirements/functional/specs/list/000100_protocol-specs.md) | The list shows the protocol specs | approved |
-| [000101](/specs/requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | approved |
-| [000098](/specs/requirements/functional/uml/links/000098_uml-element-detail.md) | An element opens a detail with its path and its specs | approved |
-| [000099](/specs/requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its UML elements | approved |
-| [000095](/specs/requirements/functional/uml/views/000095_uml-page.md) | The page UML shows the views of specs/uml | approved |
-| [000096](/specs/requirements/functional/uml/views/000096_uml-drawing.md) | A view is drawn as a diagram with the colours of the kit | approved |
-| [000097](/specs/requirements/functional/uml/views/000097_uml-text-alternative.md) | Each view has a list with the same content | approved |
-| [000073](/specs/requirements/non-functional/accessibility/conformance/000073_wcag-22-aa.md) | Every view meets WCAG 2.2 level AA | approved |
+| [000100](/specs/requirements/functional/specs/list/000100_protocol-specs.md) | The list shows the protocol specs | draft |
+| [000101](/specs/requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | draft |
+| [000115](/specs/requirements/functional/specs/list/000115_upstream-rules.md) | The list shows the upstream rules with their origin | draft |
+| [000098](/specs/requirements/functional/uml/links/000098_uml-element-detail.md) | An element opens a detail with its path and its specs | draft |
+| [000099](/specs/requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its structure elements | draft |
+| [000095](/specs/requirements/functional/uml/views/000095_uml-page.md) | The page Structures shows the structure specs | draft |
+| [000096](/specs/requirements/functional/uml/views/000096_uml-drawing.md) | A structure spec is drawn from its Mermaid block | draft |
+| [000097](/specs/requirements/functional/uml/views/000097_uml-text-alternative.md) | Each structure has a list with the same content | draft |
+| [000073](/specs/requirements/non-functional/accessibility/conformance/000073_wcag-22-aa.md) | Every view meets WCAG 2.2 level AA | draft |
 | [000074](/specs/requirements/non-functional/accessibility/conformance/000074_axe-every-route.md) | Every route passes an axe check in both themes | approved |
 | [000075](/specs/requirements/non-functional/accessibility/conformance/000075_template-lint.md) | The template lint has the accessibility rules | approved |
 | [000076](/specs/requirements/non-functional/accessibility/conformance/000076_axe-unit-per-component.md) | Every component has a jest-axe test | approved |
 | [000084](/specs/requirements/non-functional/accessibility/interaction/000084_focus-ring.md) | The focus ring is 2 px and has a contrast of 3:1 | approved |
 | [000085](/specs/requirements/non-functional/accessibility/interaction/000085_focus-not-hidden.md) | Sticky bars do not hide the focus | approved |
 | [000086](/specs/requirements/non-functional/accessibility/interaction/000086_skip-link.md) | A skip link goes to the main content | approved |
-| [000087](/specs/requirements/non-functional/accessibility/interaction/000087_page-title.md) | Each page has its own title | approved |
+| [000087](/specs/requirements/non-functional/accessibility/interaction/000087_page-title.md) | Each page has its own title | draft |
 | [000088](/specs/requirements/non-functional/accessibility/interaction/000088_focus-after-navigation.md) | Focus goes to the heading after navigation | approved |
 | [000089](/specs/requirements/non-functional/accessibility/interaction/000089_dialog-focus.md) | A dialog keeps the focus inside | approved |
 | [000090](/specs/requirements/non-functional/accessibility/interaction/000090_target-size.md) | A target is at least 24 by 24 px | approved |
@@ -97,27 +106,33 @@ specs/
 | [000081](/specs/requirements/non-functional/accessibility/perception/000081_colour-not-alone.md) | Colour is not the only sign of a state | approved |
 | [000082](/specs/requirements/non-functional/accessibility/perception/000082_reflow-320.md) | Every view works at a width of 320 px | approved |
 | [000083](/specs/requirements/non-functional/accessibility/perception/000083_text-spacing.md) | User text spacing does not cut text | approved |
-| [000077](/specs/requirements/non-functional/accessibility/statement/000077_statement-link.md) | Every page links to the accessibility statement | approved |
-| [000078](/specs/requirements/non-functional/accessibility/statement/000078_barrier-report.md) | Every page links to the barrier report | approved |
-| [000035](/specs/requirements/non-functional/compatibility/deploy/000035_host-name.md) | The explorer runs at specs.workflow.reutlingen.university | approved |
+| [000077](/specs/requirements/non-functional/accessibility/statement/000077_statement-link.md) | Every page links to the accessibility statement | removed |
+| [000078](/specs/requirements/non-functional/accessibility/statement/000078_barrier-report.md) | Every page links to the barrier report | removed |
+| [000035](/specs/requirements/non-functional/compatibility/deploy/000035_host-name.md) | The explorer runs at specs.workflow.reutlingen.university | removed |
 | [000036](/specs/requirements/non-functional/compatibility/deploy/000036_one-container.md) | The explorer is one container | approved |
-| [000032](/specs/requirements/non-functional/performance/loading/000032_tarball-index.md) | One commit is loaded once | approved |
-| [000033](/specs/requirements/non-functional/performance/loading/000033_cache-limit.md) | The cache holds at most 20 commits | approved |
-| [000034](/specs/requirements/non-functional/performance/loading/000034_size-limits.md) | Large archives and files are refused | approved |
-| [000040](/specs/requirements/non-functional/privacy/personal-data/000040_no-third-party.md) | The browser loads nothing from other hosts | approved |
-| [000027](/specs/requirements/non-functional/security/access/000027_read-only.md) | The server only reads | approved |
-| [000028](/specs/requirements/non-functional/security/access/000028_no-own-login.md) | The explorer has no login | approved |
+| [000032](/specs/requirements/non-functional/performance/loading/000032_tarball-index.md) | One commit is loaded once | draft |
+| [000033](/specs/requirements/non-functional/performance/loading/000033_cache-limit.md) | The cache keeps private data only in memory | draft |
+| [000034](/specs/requirements/non-functional/performance/loading/000034_size-limits.md) | Large trees and files are refused | draft |
+| [000040](/specs/requirements/non-functional/privacy/personal-data/000040_no-third-party.md) | The browser loads only from the forges | draft |
+| [000027](/specs/requirements/non-functional/security/access/000027_read-only.md) | The server only reads, except the token exchange | draft |
+| [000028](/specs/requirements/non-functional/security/access/000028_no-own-login.md) | The server keeps no session | draft |
 | [000031](/specs/requirements/non-functional/security/content/000031_no-raw-html.md) | Spec Markdown renders without raw HTML | approved |
-| [000029](/specs/requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only GitHub | approved |
-| [000030](/specs/requirements/non-functional/security/network/000030_token-server-only.md) | A GitHub token stays on the server | approved |
+| [000119](/specs/requirements/non-functional/security/content/000119_csp.md) | The page has a strict Content-Security-Policy | draft |
+| [000111](/specs/requirements/non-functional/security/login/000111_github-app.md) | The login is a GitHub App that only reads | draft |
+| [000112](/specs/requirements/non-functional/security/login/000112_token-expiry.md) | A user token expires after 8 hours | draft |
+| [000113](/specs/requirements/non-functional/security/login/000113_session-storage.md) | The user token stays in sessionStorage | draft |
+| [000114](/specs/requirements/non-functional/security/login/000114_token-exchange.md) | The server only adds the secret to the token exchange | draft |
+| [000029](/specs/requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | draft |
+| [000030](/specs/requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | draft |
 | [000037](/specs/requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and Verweise use list and detail | approved |
 | [000038](/specs/requirements/non-functional/usability/layout/000038_system-theme.md) | The theme follows the system | approved |
 | [000043](/specs/style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |
 | [000041](/specs/style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | approved |
 | [000042](/specs/style/frontend/angular/000042_ui-kit-submodule.md) | The ui-kit is a git submodule | approved |
-| [000106](/specs/style/frontend/angular/000106_kit-framework.md) | The frontend runs on the ui-kit framework | approved |
+| [000106](/specs/style/frontend/angular/000106_kit-framework.md) | The frontend runs on the ui-kit framework | draft |
 | [000107](/specs/style/frontend/angular/000107_no-own-styles.md) | The frontend has no styles of its own | approved |
 | [000044](/specs/style/shared/license/000044_gpl.md) | The repository is GPL-3.0-or-later | approved |
+| [000118](/specs/workflow/ci/parity/000118_parser-parity.md) | The CI compares the parser with spezi | draft |
 
 ## Upstream
 

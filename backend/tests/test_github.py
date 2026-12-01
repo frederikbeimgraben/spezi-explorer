@@ -62,7 +62,7 @@ async def client():
 
 @respx.mock
 async def test_org_allow_list(client: httpx.AsyncClient) -> None:
-    """(spec 000001): a repository of a different owner gives 404."""
+    """A repository of a different owner gives 404."""
     respx.get(BASE).respond(json=_repo_json(owner={"login": "someone"}))
     with pytest.raises(NotFoundError):
         await GitHub(client).repo("Demo")

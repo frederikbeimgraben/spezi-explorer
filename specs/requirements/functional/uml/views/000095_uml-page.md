@@ -1,10 +1,10 @@
 ---
 id: "000095"
-title: The page UML shows the views of specs/uml
+title: The page Structures shows the structure specs
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-24
+updated: 2026-12-01
 tests:
   - "backend/tests/test_umlindex.py:test_views_in_order"
   - "backend/tests/test_umlindex.py:test_no_uml_folder"
@@ -23,18 +23,10 @@ scope:
   - frontend
 ---
 
-# The page UML shows the views of specs/uml
+# The page Structures shows the structure specs
 
-The navigation must have the entry `UML` next to `Specs` and `Verweise`. The page must list the
-views of the folder `specs/uml/` at the selected ref, in this order: Komponenten, Klassen,
-Verteilung, then the state views by name. The URL must hold the repository, the ref and the
-view, for example `/STUPA-Workflow/development/uml/classes`.
+The navigation must have the entry `Strukturen` next to `Specs` and `Verweise`. The page must list the specs below `specs/structures/` at the selected ref, grouped by area and topic and sorted by number. When the ref has no structure spec, the page must show the empty state `Keine Strukturen`.
 
-When the ref has no folder `specs/uml/`, the page must show the empty state `Keine UML-Daten`.
-When a file breaks the keys of the UML format, the page must show the file and the error
-instead of the view, like a format error of a spec.
+Reason: The model of the app belongs to the same ref as its rules, so the reader picks both with one repository and ref picker.
 
-Reason: The model of the app belongs to the same ref as its rules, so the reader picks both
-with one repository and ref picker.
-
-Test: Unit test of the routes and the page, API test of the UML endpoint.
+Test: Unit test of the routes and the page.

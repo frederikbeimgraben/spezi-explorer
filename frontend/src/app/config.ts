@@ -5,7 +5,7 @@ import { LANG, translate as t } from './i18n';
 
 /** The host of the platform: its accessibility statement covers the explorer too. */
 export const PLATFORM = 'https://workflow.reutlingen.university';
-/** (spec 000077): the statement of the platform names the explorer. */
+/** The statement of the platform names the explorer. */
 export const STATEMENT = `${PLATFORM}/barrierefreiheit`;
 
 /**
@@ -27,7 +27,7 @@ export function explorerConfig(): FrameworkConfig {
     nav,
     bar: signal(['specs', 'refs', 'uml']),
     a11yStatement: STATEMENT,
-    // (spec 000078): the statement of the platform opens the report.
+    // The statement of the platform opens the report.
     reportBarrier: true,
     languages: [
       { value: 'de', label: 'Deutsch' },

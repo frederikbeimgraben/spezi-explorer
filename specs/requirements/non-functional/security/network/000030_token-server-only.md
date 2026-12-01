@@ -1,10 +1,10 @@
 ---
 id: "000030"
-title: A GitHub token stays on the server
+title: The client secret stays on the server
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "backend/tests/test_github.py:test_token_server_only"
   - "backend/tests/test_api.py:test_token_not_in_responses"
@@ -15,11 +15,10 @@ scope:
   - backend
 ---
 
-# A GitHub token stays on the server
+# The client secret stays on the server
 
-The server must run without a GitHub token. A token must be read only from the environment and
-must not reach the browser.
+The server must read the client ID and the client secret of the GitHub App only from the environment. The client secret must not reach the browser.
 
-Reason: Without a token, GitHub allows 60 API requests per hour, so production uses one.
+Reason: With the secret, anybody can act as the app.
 
 Test: Unit test of the API responses.

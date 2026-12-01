@@ -1,10 +1,10 @@
 ---
 id: "000040"
-title: The browser loads nothing from other hosts
+title: The browser loads only from the forges
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "frontend/src/app/app.spec.ts:noThirdParty"
 implementation:
@@ -13,10 +13,10 @@ scope:
   - frontend
 ---
 
-# The browser loads nothing from other hosts
+# The browser loads only from the forges
 
-The page must not load scripts, fonts or images from a different host.
+The page must not load scripts or fonts from a different host. It must send requests only to its own host, `api.github.com`, `raw.githubusercontent.com`, `github.com/login/oauth/authorize`, `gitlab.com` and `codeberg.org`. It must load images only from its own host and from `avatars.githubusercontent.com`.
 
 Reason: A request to a different host tells that host who reads the specs.
 
-Test: Unit test of the built index.html.
+Test: Unit test of the Content-Security-Policy (spec 000119).

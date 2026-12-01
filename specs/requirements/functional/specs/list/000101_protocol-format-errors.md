@@ -2,9 +2,9 @@
 id: "000101"
 title: A protocol spec shows its format errors
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-15
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_protocol_format_errors"
 implementation:
@@ -15,10 +15,8 @@ scope:
 
 # A protocol spec shows its format errors
 
-The index must report a protocol spec without `version` or `media_type`, without the sections
-`## Transport`, `## Schema`, `## Example` and `## Compatibility` in this order, or without the
-schema file of a JSON format. It must report a `protocols` entry that names no protocol spec.
+The index must report each error of a protocol spec that `spezi check` reports (spec github.com/frederikbeimgraben/spezi:000027, github.com/frederikbeimgraben/spezi:000028, github.com/frederikbeimgraben/spezi:000032).
 
-Reason: The explorer and `scripts/check_specs.py` of the source must report the same errors.
+Reason: The explorer and `spezi check` must report the same errors.
 
-Test: Unit test of the index builder.
+Test: The comparison with spezi (spec 000118).

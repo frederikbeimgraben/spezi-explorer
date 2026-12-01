@@ -1,10 +1,10 @@
 ---
 id: "000002"
-title: The explorer reads only public repositories
+title: Private repositories need the login of the user
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "backend/tests/test_github.py:test_public_only"
 implementation:
@@ -13,11 +13,10 @@ scope:
   - backend
 ---
 
-# The explorer reads only public repositories
+# Private repositories need the login of the user
 
-The server must read only public repositories. A private or internal repository must get status
-404, also when the server token can read it.
+The app must read a private repository only with the token of the signed-in user. Without a token, the app must read only public repositories.
 
-Reason: The gate lets in people who are not readers of a private repository.
+Reason: GitHub decides who can read a repository. The app must not give more access than the user has.
 
-Test: Unit test of the source resolver.
+Test: Unit test of the source loader with and without a token.

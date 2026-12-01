@@ -1,10 +1,10 @@
 ---
 id: "000028"
-title: The explorer has no login
+title: The server keeps no session
 kind: non-functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "backend/tests/test_api.py:test_no_cookie"
 implementation:
@@ -14,11 +14,10 @@ scope:
   - frontend
 ---
 
-# The explorer has no login
+# The server keeps no session
 
-The explorer must not have a login, a session or a cookie of its own. The OAuth2 proxy in front
-of it is the access gate.
+The server must not have a session, a cookie or a store of users. The login is the GitHub App (spec 000111), and the token stays in the browser (spec 000113).
 
-Reason: One gate for every internal page keeps the login in one place.
+Reason: A server without state has nothing to steal except the client secret.
 
-Test: Review.
+Test: Review, unit test of the response headers.

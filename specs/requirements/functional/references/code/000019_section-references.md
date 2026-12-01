@@ -2,9 +2,9 @@
 id: "000019"
 title: The detail lists the code references
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_section_references"
 implementation:
@@ -16,11 +16,8 @@ scope:
 
 # The detail lists the code references
 
-The server must find every `§` reference in the files of the source outside `specs/`. It must
-use the pattern `§ ?((?:F|NF|S)/[a-z0-9/-]+/[0-9]{6})`. The detail must list each reference to
-the spec with path and line.
+The app must find every reference to a rule in the files of `code_dirs` of `spezi.toml`. A reference has the form `(spec <number>)` or `(spec <host>/<path>/<repo>:<number>)` (spec github.com/frederikbeimgraben/spezi:000017, github.com/frederikbeimgraben/spezi:000047). The detail must list each reference to the spec with path and line.
 
-Reason: The pattern is the same as the pattern of the format check, so both find the same
-references.
+Reason: The app must find the same references as `spezi check`.
 
-Test: Unit test of the index builder.
+Test: Unit test of the index builder, and the comparison with spezi (spec 000118).

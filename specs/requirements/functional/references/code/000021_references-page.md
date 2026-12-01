@@ -2,9 +2,9 @@
 id: "000021"
 title: The page Verweise lists every reference and filters by spec
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_broken_references"
   - "frontend/src/app/model.spec.ts:references.refRows"
@@ -19,16 +19,13 @@ scope:
 
 # The page Verweise lists every reference and filters by spec
 
-The page `Verweise` must list every `§` reference at the source, with rule ID, path and line.
-It must show the references in two groups:
+The page `Verweise` must list every code reference at the source, with number, path and line. It must show the references in two groups:
 
-- `Ohne Spec`: the reference names no spec at the source. This group comes first.
-- `Mit Spec`: the reference names a spec at the source.
+- `Ohne Spec`: the reference names no rule in force at the source. This group comes first.
+- `Mit Spec`: the reference names a rule in force at the source.
 
-A filter `Spec` with the options `Alle`, `Mit Spec` and `Ohne Spec` must limit the list to one
-group. The detail of a reference with a spec must link to that spec.
+A filter `Spec` with the options `Alle`, `Mit Spec` and `Ohne Spec` must limit the list to one group. The detail of a reference with a spec must link to that spec.
 
-Reason: A reference to a missing rule is an error that no spec detail shows. The references with
-a spec show where the code implements a rule.
+Reason: A reference to a rule that does not exist is an error that no spec detail shows. The references with a spec show where the code implements a rule.
 
 Test: Unit test of the index builder and of the list filter.

@@ -2,9 +2,9 @@
 id: "000098"
 title: An element opens a detail with its path and its specs
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-24
+updated: 2026-12-01
 tests:
   - "frontend/src/app/uml.spec.ts:uml.specsForPath"
   - "frontend/src/app/pages.spec.ts:pages.uml"
@@ -17,13 +17,8 @@ scope:
 
 # An element opens a detail with its path and its specs
 
-A click on an element, in the diagram or in the list, must open its detail in the right column.
-The detail must show the name, the attributes, the `path` as a link to the file on GitHub at the
-resolved commit, the lines to and from the element as links to the other elements, and the
-section `Specs`: every spec whose `implementation` holds the path of the element or a
-folder above it.
+A click on an element in the list must open its detail in the right column. The detail must show the name, the text of the column `Meaning` and the path as a link to the forge at the resolved commit. The section `Specs` must list every spec whose `implementation` holds the path of the element or a folder above it. An element with the path `-` must not show the section.
 
-Reason: The view answers which rules control a part of the code, the same question that the
-references of a spec answer in the other direction.
+Reason: The view tells which rules control a part of the code. The references of a spec tell the same in the other direction.
 
 Test: Unit test of the spec match by path, unit test of the detail.

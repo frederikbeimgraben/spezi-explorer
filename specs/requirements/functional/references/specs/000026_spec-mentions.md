@@ -2,9 +2,9 @@
 id: "000026"
 title: The detail lists the specs that name each other
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-24
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_spec_mentions"
 implementation:
@@ -17,9 +17,8 @@ scope:
 
 # The detail lists the specs that name each other
 
-The detail must list the rule IDs that its body names. It must also list the specs whose body
-names its rule ID. Each entry must link to the spec.
+The detail must list the rules that its body names. It must also list the specs whose body names its number. Each entry must link to the spec.
 
-Reason: A spec refers to a different spec by rule ID without `§`.
+Reason: A spec refers to a different spec by its number (spec github.com/frederikbeimgraben/spezi:000047).
 
 Test: Unit test of the index builder.
