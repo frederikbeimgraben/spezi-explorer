@@ -107,7 +107,7 @@ specs/
 | [000078](requirements/non-functional/accessibility/statement/000078_barrier-report.md) | Every page links to the barrier report | removed |
 | [000035](requirements/non-functional/compatibility/deploy/000035_host-name.md) | The explorer runs at specs.workflow.reutlingen.university | removed |
 | [000036](requirements/non-functional/compatibility/deploy/000036_one-container.md) | The explorer is one container | approved |
-| [000032](requirements/non-functional/performance/loading/000032_tarball-index.md) | One commit is loaded once | draft |
+| [000032](requirements/non-functional/performance/loading/000032_tarball-index.md) | One commit is loaded once | approved |
 | [000033](requirements/non-functional/performance/loading/000033_cache-limit.md) | The cache keeps private data only in memory | approved |
 | [000034](requirements/non-functional/performance/loading/000034_size-limits.md) | Large trees and files are refused | approved |
 | [000040](requirements/non-functional/privacy/personal-data/000040_no-third-party.md) | The browser loads only from the forges | approved |
