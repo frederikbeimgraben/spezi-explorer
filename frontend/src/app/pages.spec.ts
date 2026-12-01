@@ -157,6 +157,12 @@ describe('pages', () => {
     );
   });
 
+  it('baseUnchecked: a note tells when the forge could not check the base branch (spec 000116)', async () => {
+    loader.state = { state: 'ok', snapshot: { ...demoSnapshot(), baseUnchecked: true } };
+    await open(`${BASE}/issues`);
+    expect(screen.getByText(/keine API für die Merge-Base/)).toBeTruthy();
+  });
+
   it('uml: the list of structures, the diagram, the list and the element (spec 000095, 000096, 000097, 000098)', async () => {
     const harness = await open(`${BASE}/structures`);
     expect(screen.getByText('The model of a spec')).toBeTruthy();

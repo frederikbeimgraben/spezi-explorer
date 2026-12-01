@@ -128,11 +128,17 @@ describe('GitView', () => {
     expect([...client.calls.tree, ...behind.calls.tree]).toEqual([]);
   });
 
-  it('baseUnknown: checks nothing without the base branch or a merge base', async () => {
+  it('baseUnknown: checks nothing without the base branch or a merge base, and tells when the forge has no API for it (spec 000116)', async () => {
     const files = filesWith({ 'spezi.toml': 'base_ref = "main"\n' });
     const gone = await buildBase(files, NOW, new FakeClient(ID, new Map()), new RefCache());
     const noBase = await buildBase(files, NOW, new FakeClient(ID, new Map([['main', OLD]])), new RefCache());
     expect([gone.fork, noBase.fork]).toEqual([null, null]);
+    expect([gone.unchecked, noBase.unchecked]).toEqual([false, false]);
+    const codeberg = new FakeClient(ID, new Map([['main', OLD]]));
+    codeberg.noMergeBase = true;
+    const git = await buildGitView(files, NOW, codeberg, new RefCache(), new StatusCache(), () => []);
+    expect(git.baseUnchecked).toBe(true);
+    expect(git.mergeBase('main')).toBeNull();
     expect(forgeRef('origin/main')).toBe('main');
     expect(forgeRef('refs/remotes/origin/dev')).toBe('dev');
     expect(forgeRef('main')).toBe('main');

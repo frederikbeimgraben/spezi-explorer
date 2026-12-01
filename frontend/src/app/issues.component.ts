@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import type { FilterDef, ListGroup, ListQuery, ListRow, LoadState } from '@stupa-makers/ui-kit';
+import { NoteComponent, type FilterDef, type ListGroup, type ListQuery, type ListRow, type LoadState } from '@stupa-makers/ui-kit';
 import { ListDetailScreenComponent } from '@stupa-makers/ui-kit/screens';
 import { issues } from './catalog';
 import { CurrentVersionComponent } from './current.component';
@@ -22,14 +22,18 @@ function plainFile(file: string): string {
 
 /**
  * The page `Issues`: each error and each warning of `spezi check` at the source, the errors
- * first, each with a link to its line on the forge (spec 000116).
+ * first, each with a link to its line on the forge. A note tells when the forge could not run
+ * the check of the base branch (spec 000116).
  */
 @Component({
   selector: 'app-issues',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ListDetailScreenComponent, CurrentVersionComponent],
+  imports: [ListDetailScreenComponent, CurrentVersionComponent, NoteComponent],
   template: `
     <app-current-version />
+    @if (data.snapshot()?.baseUnchecked) {
+      <app-note icon="info">{{ t('baseUnchecked') }}</app-note>
+    }
     <app-list-detail-screen
       [head]="{ title: t('issues') }"
       [scope]="source.scope()"

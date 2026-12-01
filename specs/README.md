@@ -36,7 +36,7 @@ specs/
 
 | ID | Title | Status |
 | --- | --- | --- |
-| [000116](requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | approved |
+| [000116](requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | draft |
 | [000019](requirements/functional/references/code/000019_section-references.md) | The detail lists the code references | approved |
 | [000020](requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | approved |
 | [000021](requirements/functional/references/code/000021_references-page.md) | The page References lists every reference and filters by spec | approved |

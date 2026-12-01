@@ -70,8 +70,8 @@ export class CodebergClient implements ForgeClient {
   }
 
   /** The compare API of Forgejo does not give the merge base. */
-  mergeBase(): Promise<string | null> {
-    return Promise.resolve(null);
+  mergeBase(): Promise<undefined> {
+    return Promise.resolve(undefined);
   }
 
   async branches(): Promise<string[]> {

@@ -117,9 +117,11 @@ export interface BaseView {
   readonly fork: string | null;
   readonly baseNumbers: ReadonlyMap<string, string> | null;
   readonly forkNumbers: ReadonlyMap<string, string> | null;
+  /** True when the forge has no API for the merge base, so the check did not run (spec 000116). */
+  readonly unchecked: boolean;
 }
 
-const NO_BASE: BaseView = { ref: '', fork: null, baseNumbers: null, forkNumbers: null };
+const NO_BASE: BaseView = { ref: '', fork: null, baseNumbers: null, forkNumbers: null, unchecked: false };
 
 /** The branch name of a `base_ref` on the forge: the browser has no remote, so `origin/` goes. */
 export function forgeRef(baseRef: string): string {
@@ -154,11 +156,13 @@ export async function buildBase(files: Files, commit: string, client: ForgeClien
   };
   const baseCommit = await optional(() => refs.resolve(client, forgeRef(ref)));
   if (baseCommit === null) return { ...NO_BASE, ref };
-  const fork = baseCommit === commit ? commit : await optional(() => client.mergeBase(baseCommit, commit));
-  if (fork === null) return { ...NO_BASE, ref };
+  const found = baseCommit === commit ? commit : await optional(() => client.mergeBase(baseCommit, commit));
+  if (found === null) return { ...NO_BASE, ref };
+  if (found === undefined) return { ...NO_BASE, ref, unchecked: true };
+  const fork = found;
   if (fork === baseCommit) {
     const same = new Map<string, string>();
-    return { ref, fork, baseNumbers: same, forkNumbers: same };
+    return { ref, fork, baseNumbers: same, forkNumbers: same, unchecked: false };
   }
   const [baseTree, forkTree] = await Promise.all([client.tree(baseCommit), client.tree(fork)]);
   return {
@@ -166,6 +170,7 @@ export async function buildBase(files: Files, commit: string, client: ForgeClien
     fork,
     baseNumbers: gitNumbers(baseTree.map((f) => f.path)),
     forkNumbers: gitNumbers(forkTree.map((f) => f.path)),
+    unchecked: false,
   };
 }
 
@@ -176,6 +181,11 @@ export class PrecomputedGitView implements GitView {
     private readonly statuses: ReadonlyMap<string, string | null>,
     private readonly base: BaseView = NO_BASE,
   ) {}
+
+  /** True when the forge could not run the check of the base branch (spec 000116). */
+  get baseUnchecked(): boolean {
+    return this.base.unchecked;
+  }
 
   mergeBase(ref: string): string | null {
     return ref === this.base.ref ? this.base.fork : null;
@@ -212,7 +222,7 @@ export async function buildGitView(
   refs: RefCache,
   statuses: StatusCache,
   neededRefs: NeededRefs,
-): Promise<GitView> {
+): Promise<PrecomputedGitView> {
   const base = await buildBase(files, commit, client, refs);
   const commits = new Map<string, string | null>();
   const pairs: { commit: string; number: string }[] = [];

@@ -178,6 +178,7 @@ export function demoSnapshot(changes: Readonly<Record<string, string | null>> = 
     private: false,
     files: demoFiles(changes),
     git: NO_GIT,
+    baseUnchecked: false,
   };
 }
 

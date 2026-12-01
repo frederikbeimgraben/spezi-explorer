@@ -127,10 +127,10 @@ export interface ForgeClient {
   /** The bytes of one file at a commit SHA (spec 000032). */
   file(commit: string, path: string): Promise<Uint8Array>;
   /**
-   * The merge base of two commits, as `git merge-base`, or null when the forge has no API for
-   * it (spec 000013).
+   * The merge base of two commits, as `git merge-base`, null when the commits have none, or
+   * undefined when the forge has no API for it (spec 000013, 000116).
    */
-  mergeBase(a: string, b: string): Promise<string | null>;
+  mergeBase(a: string, b: string): Promise<string | null | undefined>;
 }
 
 /** The default branch of a repository and its newest commit (spec 000120). */

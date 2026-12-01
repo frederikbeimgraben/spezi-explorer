@@ -46,6 +46,8 @@ export interface Snapshot {
   readonly private: boolean;
   readonly files: Files;
   readonly git: GitView;
+  /** True when the forge could not run the check of the base branch (spec 000116). */
+  readonly baseUnchecked: boolean;
 }
 
 /** The result of a load. Each state other than `ok` is a state of the page. */
@@ -155,7 +157,7 @@ export async function loadSource(input: SourceInput, deps: LoaderDeps): Promise<
     const git = await buildGitView(files, commit, client, deps.refs, deps.statuses, deps.neededRefs);
     return {
       state: 'ok',
-      snapshot: { source, commit, head, private: info.private, files, git },
+      snapshot: { source, commit, head, private: info.private, files, git, baseUnchecked: git.baseUnchecked },
     };
   } catch (error) {
     return errorResult(error);
