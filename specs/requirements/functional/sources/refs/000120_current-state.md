@@ -2,7 +2,7 @@
 id: "000120"
 title: The button Aktueller Stand opens the newest commit
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
