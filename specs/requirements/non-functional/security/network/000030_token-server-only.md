@@ -6,8 +6,8 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_token_server_only"
-  - "backend/tests/test_api.py:test_token_not_in_responses"
+  - "backend/tests/test_main.py:test_token_server_only"
+  - "backend/tests/test_main.py:test_token_not_in_responses"
 implementation:
   - backend/app/github.py
   - backend/app/main.py

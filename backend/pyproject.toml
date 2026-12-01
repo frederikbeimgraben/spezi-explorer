@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "spec-explorer"
+name = "spezi-explorer"
 version = "0.1.0"
-description = "Read-only explorer of the specs in the public repositories of STUPA-MAKERS"
+description = "The server of spezi-explorer: the built app and the token exchange of the GitHub App"
 license = "GPL-3.0-or-later"
 requires-python = ">=3.13"
 dependencies = [

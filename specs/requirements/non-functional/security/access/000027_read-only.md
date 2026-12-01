@@ -6,7 +6,7 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_api.py:test_read_only"
+  - "backend/tests/test_main.py:test_read_only"
 implementation:
   - backend/app/main.py
 scope:

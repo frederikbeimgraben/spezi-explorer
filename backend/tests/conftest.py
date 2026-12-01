@@ -1,69 +1,40 @@
-"""Shared fixtures: a small file tree of a commit in the spec format."""
-
 # pyright: standard
+
+"""Shared fixtures: settings with a built frontend in a temporary folder."""
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from pathlib import Path
+
+import httpx
 import pytest
+import respx
+from fastapi.testclient import TestClient
 
-RULE = """---
-id: "{num}"
-title: {title}
-kind: {kind}
-status: {status}
-owner: someone
-updated: 2026-11-06
-{extra}scope:
-  - {scope}
----
+from app.main import create_app
+from app.settings import Settings
 
-# {title}
-
-{body}
-"""
-
-
-def spec(
-    num: str,
-    title: str = "A rule",
-    *,
-    kind: str = "functional",
-    status: str = "approved",
-    extra: str = "implementation: null\n",
-    scope: str = "backend",
-    body: str = "The server must do it.",
-) -> bytes:
-    """Return the bytes of one spec file."""
-    return RULE.format(
-        num=num, title=title, kind=kind, status=status, extra=extra, scope=scope, body=body
-    ).encode()
+PAGE = (
+    '<html><head><meta name="github-client-id" content="GITHUB_CLIENT_ID"></head>'
+    '<body><app-root ngCspNonce="CSP_NONCE"></app-root></body></html>'
+)
 
 
 @pytest.fixture
-def tree() -> dict[str, bytes]:
-    """A commit with three specs, code that names them and a test file."""
-    return {
-        "specs/README.md": b"# Specs\n",
-        "specs/requirements/functional/area/topic/000001_first.md": spec(
-            "000001",
-            "First rule",
-            extra=(
-                'tests:\n  - "backend/tests/test_x.py:test_first"\n'
-                "implementation:\n  - backend/app\n  - backend/missing.py\n"
-            ),
-            body="The server must do it. See F/area/topic/000002.",
-        ),
-        "specs/requirements/functional/area/topic/000002_second.md": spec("000002", "Second rule"),
-        "specs/requirements/functional/area/topic/000003_old.md": spec(
-            "000003",
-            "Old rule",
-            status="replaced",
-            extra="replaced_by: F/area/topic/000002\n",
-        ),
-        "backend/app/main.py": (
-            "a = 1\nb = 2\nc = 3\nd = 4\n"
-            "# \u00a7F/area/topic/000001 and \u00a7 F/area/topic/000099\n"
-            "e = 5\nf = 6\ng = 7\nh = 8\ni = 9\n"
-        ).encode(),
-        "backend/tests/test_x.py": b"import x\n\n\ndef test_first():\n    assert x\n",
-    }
+def settings(tmp_path: Path) -> Settings:
+    (tmp_path / "index.html").write_text(PAGE, encoding="utf-8")
+    (tmp_path / "main.js").write_text("console.log(1)", encoding="utf-8")
+    return Settings(client_id="Iv1.client", client_secret="the-secret", static_dir=tmp_path)
+
+
+@pytest.fixture
+def mock() -> Iterator[respx.MockRouter]:
+    with respx.mock(assert_all_called=False) as router:
+        yield router
+
+
+@pytest.fixture
+def client(settings: Settings, mock: respx.MockRouter) -> Iterator[TestClient]:
+    with TestClient(create_app(settings, httpx.AsyncClient())) as test_client:
+        yield test_client
