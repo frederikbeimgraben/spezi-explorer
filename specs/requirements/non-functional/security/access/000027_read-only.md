@@ -2,7 +2,7 @@
 id: "000027"
 title: The server only reads, except the token exchange
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:

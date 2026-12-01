@@ -115,7 +115,7 @@ specs/
 | [000033](/specs/requirements/non-functional/performance/loading/000033_cache-limit.md) | The cache keeps private data only in memory | approved |
 | [000034](/specs/requirements/non-functional/performance/loading/000034_size-limits.md) | Large trees and files are refused | approved |
 | [000040](/specs/requirements/non-functional/privacy/personal-data/000040_no-third-party.md) | The browser loads only from the forges | approved |
-| [000027](/specs/requirements/non-functional/security/access/000027_read-only.md) | The server only reads, except the token exchange | draft |
+| [000027](/specs/requirements/non-functional/security/access/000027_read-only.md) | The server only reads, except the token exchange | approved |
 | [000028](/specs/requirements/non-functional/security/access/000028_no-own-login.md) | The server keeps no session | draft |
 | [000031](/specs/requirements/non-functional/security/content/000031_no-raw-html.md) | Spec Markdown renders without raw HTML | approved |
 | [000119](/specs/requirements/non-functional/security/content/000119_csp.md) | The page has a strict Content-Security-Policy | draft |
