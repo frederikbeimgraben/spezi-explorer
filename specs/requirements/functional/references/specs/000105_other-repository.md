@@ -1,10 +1,10 @@
 ---
 id: "000105"
-title: A reference with a repository name links to that repository
+title: A reference to a different repository opens that repository
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
-updated: 2026-11-20
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_external_references"
 implementation:
@@ -15,15 +15,10 @@ scope:
   - frontend
 ---
 
-# A reference with a repository name links to that repository
+# A reference to a different repository opens that repository
 
-A rule ID with a repository name and a colon before it, for example `ui-kit:NF/usability/layout/000192`
-in a spec body or `§ui-kit:NF/usability/layout/000192` in code, must name a spec of that
-repository. The explorer must list such a reference with the repository name and must link it
-to the spec in that repository: at the same branch or tag when that repository has it, else at
-its default branch. Such a reference must not count as broken.
+A reference of the form `<host>/<path>/<repo>:<number>` or `<host>/<path>/<repo>@<ref>:<number>` must link to the URL of that rule in the explorer (spec 000009). When the reference has a `<ref>`, the link must use that ref. Else the link must use the commit of the upstream in `spezi.lock` when the repository is an upstream of the source, else the default branch. A reference of the form `@<ref>:<number>` must link to that rule of the same repository at that ref. A `<ref>` can be a tag, a branch or a commit hash. Such references must not count as broken.
 
-Reason: The ui-kit and STUPA-Workflow share one number space and refer to each other's specs
-(ui-kit `S/specs/sharing/002212`).
+Reason: The rules of a project refer to the rules of the kit and of other upstreams.
 
 Test: Unit test of the index builder.

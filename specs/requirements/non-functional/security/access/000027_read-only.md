@@ -1,10 +1,10 @@
 ---
 id: "000027"
-title: The server only reads
+title: The server only reads, except the token exchange
 kind: non-functional
 status: approved
 owner: frederikbeimgraben
-updated: 2026-11-06
+updated: 2026-12-01
 tests:
   - "backend/tests/test_api.py:test_read_only"
 implementation:
@@ -13,10 +13,10 @@ scope:
   - backend
 ---
 
-# The server only reads
+# The server only reads, except the token exchange
 
-The server must accept only `GET` and `HEAD` requests. Every other method must get status 405.
+The server must accept only `GET` and `HEAD` requests, and `POST` on `/api/token`. Every other method and path must get status 405.
 
-Reason: The explorer has no write function, so a write route is only attack surface.
+Reason: The token exchange is the only function of the server besides the files of the app.
 
 Test: Unit test of the routes.

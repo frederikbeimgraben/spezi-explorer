@@ -2,10 +2,9 @@
 id: "000078"
 title: Every page links to the barrier report
 kind: non-functional
-status: approved
+status: removed
 owner: frederikbeimgraben
-updated: 2026-11-06
-implementation: null
+updated: 2026-12-01
 scope:
   - frontend
 ---

@@ -4,7 +4,7 @@ title: The list shows the protocol specs
 kind: functional
 status: approved
 owner: frederikbeimgraben
-updated: 2026-11-15
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_protocol_specs"
 implementation:
@@ -18,11 +18,8 @@ scope:
 
 # The list shows the protocol specs
 
-The list must show every `.md` file below `specs/protocols/` as a spec of the kind `protocol`
-with the ID `P/<area>/<topic>/<number>`. The kind filter must offer the kind with the label
-`Schnittstelle` in German and `Protocol` in English.
+The list must show every `.md` file below `specs/protocols/` as a spec of the kind `protocol`. The kind filter must offer the kind with the label `Protocol`.
 
-Reason: The rules of the spec format know a fourth kind for data exchange formats. The German
-word `Protokoll` already names the meeting protocol of the app.
+Reason: The kit has a kind for data exchange formats (spec github.com/frederikbeimgraben/spezi:000004).
 
 Test: Unit test of the index builder.

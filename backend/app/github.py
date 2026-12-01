@@ -136,7 +136,7 @@ class GitHub:
     async def repo(self, name: str) -> Repo:
         """Return a repository of the organization, or raise NotFoundError.
 
-        (spec 000001) and (spec 000002): a different owner, a
+        (spec 000002): a different owner, a
         private or an internal repository gives NotFoundError, also when the token can read it.
         """
         if not REPO_NAME.match(name):

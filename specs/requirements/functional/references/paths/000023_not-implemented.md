@@ -4,7 +4,7 @@ title: A spec without implementation shows it
 kind: functional
 status: approved
 owner: frederikbeimgraben
-updated: 2026-11-24
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_not_implemented"
   - "frontend/src/app/spec-detail.component.spec.ts:SpecDetailComponent.notImplemented"
@@ -16,6 +16,6 @@ scope:
 
 # A spec without implementation shows it
 
-A spec with `implementation: null` must show `Nicht umgesetzt` in place of the paths.
+A spec with `implementation: null` must show `Not implemented` in place of the paths.
 
 Test: Unit test of the detail page.
