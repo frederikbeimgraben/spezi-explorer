@@ -79,14 +79,17 @@ export class SourceService {
   });
   private readonly refOptions = computed(() => {
     const refs = this.repoRefs();
-    const ref = this.data.place()?.ref ?? '';
-    const shown = isSha(ref) ? '' : ref;
-    const list = [refs?.defaultBranch ?? '', shown, ...(refs?.tags.slice(0, 4) ?? [])];
+    const list = [refs?.defaultBranch ?? '', this.refValue(), ...(refs?.tags.slice(0, 4) ?? [])];
     const unique = [...new Set(list.filter(Boolean))];
     return [
-      ...unique.map((r) => ({ value: r, label: r })),
+      ...unique.map((r) => ({ value: r, label: isSha(r) ? r.slice(0, 7) : r })),
       { value: OTHER, label: this.t('otherRef') },
     ];
+  });
+  /** The chosen version: the name of the ref, or the commit SHA (spec 000006). */
+  private readonly refValue = computed(() => {
+    const ref = this.data.place()?.ref ?? '';
+    return ref && !isSha(ref) ? ref : this.data.sha() || ref;
   });
   /** The first 7 characters of the commit (spec 000006). */
   readonly refText = computed(() => this.data.sha().slice(0, 7) || (this.data.place()?.ref ?? ''));
@@ -106,7 +109,7 @@ export class SourceService {
         label: this.t('ref'),
         icon: 'flow',
         options: this.refOptions(),
-        value: '',
+        value: this.refValue(),
         text: this.refText(),
       },
     ],

@@ -1,0 +1,232 @@
+@use 'breakpoints' as bp;
+@use 'list-pane' as lp;
+@use '../../vendor/ui-kit/views/graph/src/graph-kinds' as kinds;
+
+// The page Graph (spec 000127, 000107): the layout of the graph page of STUPA-Workflow. The
+// drawing fills the page. One layer over it holds the filters at the top and the panel of
+// the chosen node under them.
+
+:host {
+  @include lp.stack;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.gr {
+  @include lp.single-column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  @include kinds.colors;
+}
+.gr__pane {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 24rem;
+  margin-bottom: calc(-1 * var(--space-5));
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface-sunken);
+}
+.gr__body {
+  @include lp.stack;
+  position: absolute;
+  inset: 0;
+  padding: 6rem var(--space-4) 0;
+  border-radius: inherit;
+}
+.gr__body:has(.gr__canvas) {
+  padding: 0;
+}
+.gr__skel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.gr__skelNode {
+  position: absolute;
+  top: calc(50% + var(--y) - 18px);
+  left: calc(50% + var(--x) - 18px);
+  width: 36px;
+}
+.gr__skelDot {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.gr__canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+// The layer takes no pointer, its parts do.
+.gr__float {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  pointer-events: none;
+}
+.gr__float:has([aria-expanded='true']) {
+  z-index: var(--z-dialog);
+}
+.gr__float > * {
+  flex: none;
+  pointer-events: auto;
+}
+.gr__bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  border-radius: calc(1.375rem + var(--space-2));
+  background: var(--color-surface-1);
+  box-shadow: var(--shadow-md);
+}
+.gr__scope {
+  @include lp.chips;
+  flex: none;
+  flex-wrap: nowrap;
+}
+.gr__search {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+  min-width: 11rem;
+}
+.gr__chips {
+  @include lp.chips;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  margin-inline-start: auto;
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.gr__chips > * {
+  flex: none;
+}
+.gr__mark {
+  @include kinds.mark(36px);
+}
+.gr__mark--muted {
+  @include kinds.mark-muted;
+}
+
+// The panel of the chosen node, under the filters at the start edge.
+.gr__float > .gr__panel {
+  flex: 0 1 auto;
+}
+.gr__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(20rem, 100%);
+  min-height: 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-1);
+  box-shadow: var(--shadow-md);
+}
+.gr__panel > * {
+  flex: none;
+}
+.gr__panelHead,
+.gr__sheetHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.gr__panelHead {
+  justify-content: space-between;
+}
+.gr__panelText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gr__panelTitle {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.gr__panelSub {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+.gr__panelSub + .gr__panelSub {
+  margin-top: var(--space-1);
+}
+.gr__sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4) var(--space-5);
+  @include kinds.colors;
+}
+
+@include bp.phone {
+  .gr__pane {
+    margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4)) calc(-1 * var(--space-6));
+    border-radius: 0;
+  }
+  .gr__pane .gr__body .gr__canvas {
+    border: 0;
+    border-radius: 0;
+  }
+  .gr__float {
+    padding: 0;
+  }
+  .gr__bar {
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4) var(--space-2);
+    border-radius: 0;
+  }
+  .gr__search {
+    flex: 1 1 0;
+    max-width: none;
+    min-width: 0;
+  }
+  .gr__chips {
+    flex: 0 0 calc(100% + 2 * var(--space-4));
+    margin-inline-start: 0;
+    justify-content: flex-start;
+    @include lp.phone-chips;
+  }
+}
+
+// Very high contrast: each mark in the text colour, the surfaces with an edge.
+:host-context([data-very-high-contrast='on']) {
+  .gr__mark {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .gr__mark--muted {
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: inset 0 0 0 2px var(--color-text);
+  }
+  .gr__bar,
+  .gr__panel {
+    border: 2px solid var(--color-text);
+    box-shadow: none;
+  }
+}
+@include bp.phone {
+  :host-context([data-very-high-contrast='on']) .gr__bar {
+    border-width: 0 0 2px;
+  }
+}

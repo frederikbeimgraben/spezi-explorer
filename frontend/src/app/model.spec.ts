@@ -2,12 +2,8 @@ import { demoCatalog } from '../testing/demo';
 import { shownStatus } from './catalog';
 import {
   blobUrl,
-  codeExcerpt,
-  filterRefs,
   filterSpecs,
   groupSpecs,
-  refItem,
-  refOfItem,
   schemaFields,
 } from './model';
 
@@ -53,34 +49,6 @@ describe('groupSpecs', () => {
       ['github.com/o/kit', 'convention', 'specs / format'],
     ]);
     expect(groups[0].rules.map((r) => r.num)).toEqual(['000004', '000005', '000006', '000007', '000008']);
-  });
-});
-
-describe('references', () => {
-  it('specFilter: the filter Spec limits the list to one group (spec 000021)', () => {
-    expect(filterRefs(catalog.codeRefs, { q: '', spec: 'none' }).map((r) => r.ref)).toEqual(['000099']);
-    expect(filterRefs(catalog.codeRefs, { q: '', spec: 'ok' }).map((r) => r.ref)).toEqual([
-      '000004',
-      'github.com/x/other:000001',
-    ]);
-  });
-
-  it('refSearch: matches the rule ID and the path without case (spec 000072)', () => {
-    expect(filterRefs(catalog.codeRefs, { q: 'X/OTHER', spec: '' })).toHaveLength(1);
-    expect(filterRefs(catalog.codeRefs, { q: 'src/A.TS', spec: '' })).toHaveLength(3);
-  });
-
-  it('refItem: the item of a reference is its file and line (spec 000009)', () => {
-    const ref = catalog.codeRefs[0];
-    expect(refItem(ref)).toBe('src/a.ts/3');
-    expect(refOfItem(catalog.codeRefs, '000004', 'src/a.ts/3')).toBe(ref);
-    expect(refOfItem(catalog.codeRefs, '000004', 'src/a.ts/4')).toBeNull();
-  });
-});
-
-describe('codeExcerpt', () => {
-  it('excerpt: the lines around a reference with line numbers (spec 000071)', () => {
-    expect(codeExcerpt({ from: 9, context: ['    a', '      b'] })).toBe('```\n 9  a\n10    b\n```');
   });
 });
 

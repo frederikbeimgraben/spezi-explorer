@@ -1,9 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   computed,
-  effect,
   inject,
   input,
 } from '@angular/core';
@@ -13,11 +11,11 @@ import {
   RecordSectionComponent,
   ScreenBodyDirective,
 } from '@stupa-makers/ui-kit/screens';
+import { CURRENT_KEY, CurrentVersion } from './current.component';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
 import type { Element } from './catalog';
 import { rulesForPath } from './structures';
-import { UmlComponent } from './uml.component';
 
 /**
  * The detail of one element: its name, its meaning, its path and the specs that implement the
@@ -46,13 +44,17 @@ import { UmlComponent } from './uml.component';
 })
 export class UmlElementComponent {
   readonly data = inject(DataService);
+  private readonly current = inject(CurrentVersion);
   readonly t = inject(I18n).t;
-  private readonly page = inject(UmlComponent);
-  /** The element name from the URL. */
+  /** The ID of the structure spec and the element name from the URL. */
+  readonly id = input('');
   readonly item = input('');
+  readonly structure = computed(
+    () => this.data.catalog()?.structures.find((s) => s.rule.id === this.id()) ?? null,
+  );
 
   readonly element = computed(
-    () => this.page.current()?.elements.find((e) => e.name === this.item()) ?? null,
+    () => this.structure()?.elements.find((e) => e.name === this.item()) ?? null,
   );
   readonly state = computed<LoadState<Element>>(() => {
     const el = this.element();
@@ -62,11 +64,14 @@ export class UmlElementComponent {
   });
   readonly head = computed<ScreenHead>(() => {
     const el = this.element();
-    return el ? { title: el.name, meta: [{ label: this.page.title() }] } : { title: '' };
+    return el
+      ? { title: el.name, meta: [{ label: this.structure()?.rule.title ?? '' }], back: { commands: this.data.link('structures', this.id()) } }
+      : { title: '' };
   });
-  readonly actions = computed<readonly Action[]>(() =>
-    this.element()?.path === '-' ? [] : [{ key: 'open', label: this.t('openFile'), icon: 'ext', priority: 'head' }],
-  );
+  readonly actions = computed<readonly Action[]>(() => [
+    ...(this.element()?.path === '-' ? [] : [{ key: 'open', label: this.t('openFile'), icon: 'ext' as const, priority: 'head' as const }]),
+    ...this.current.actions(),
+  ]);
   readonly meaning = computed<LoadState<readonly ListRow[]>>(() => {
     const el = this.element();
     return el ? { state: 'ready', data: [{ id: 'meaning', title: el.meaning }] } : { state: 'loading' };
@@ -96,14 +101,9 @@ export class UmlElementComponent {
       : { state: 'loading' };
   });
 
-  constructor() {
-    // The drawing marks the element of the open detail.
-    effect(() => this.page.selected.set(this.item() || null));
-    inject(DestroyRef).onDestroy(() => this.page.selected.set(null));
-  }
-
   onAction(key: string): void {
     const el = this.element();
     if (key === 'open' && el) window.open(this.data.blob(el.path), '_blank', 'noopener');
+    if (key === CURRENT_KEY) this.current.open();
   }
 }

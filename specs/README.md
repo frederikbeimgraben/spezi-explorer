@@ -13,7 +13,7 @@ specs/
       issues/      page
       references/  code, paths, specs
       sources/     access, hosts, refs, repositories
-      specs/       detail, list
+      specs/       detail, graph, list
       uml/         links, views
     non-functional/
       accessibility/  conformance, interaction, language, perception, statement
@@ -39,9 +39,9 @@ specs/
 | [000116](requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | approved |
 | [000019](requirements/functional/references/code/000019_section-references.md) | The detail lists the code references | approved |
 | [000020](requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | approved |
-| [000021](requirements/functional/references/code/000021_references-page.md) | The page References lists every reference and filters by spec | approved |
-| [000071](requirements/functional/references/code/000071_reference-context.md) | A broken reference shows its lines | approved |
-| [000072](requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | approved |
+| [000021](requirements/functional/references/code/000021_references-page.md) | The page References lists every reference and filters by spec | removed |
+| [000071](requirements/functional/references/code/000071_reference-context.md) | A broken reference shows its lines | removed |
+| [000072](requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | removed |
 | [000022](requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | approved |
 | [000023](requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | approved |
 | [000024](requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | approved |
@@ -56,12 +56,12 @@ specs/
 | [000005](requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | approved |
 | [000006](requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | approved |
 | [000007](requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | approved |
-| [000008](requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the start page | approved |
+| [000008](requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the last repository | approved |
 | [000009](requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source, the page and the open object | approved |
 | [000120](requirements/functional/sources/refs/000120_current-state.md) | The button Current version opens the newest commit | approved |
 | [000001](requirements/functional/sources/repositories/000001_org-allow-list.md) | The explorer reads only repositories of STUPA-MAKERS | removed |
 | [000002](requirements/functional/sources/repositories/000002_public-only.md) | Private repositories need the login of the user | approved |
-| [000003](requirements/functional/sources/repositories/000003_repository-picker.md) | The repository picker puts the repositories of the user first | approved |
+| [000003](requirements/functional/sources/repositories/000003_repository-picker.md) | The repository search finds the typed repository and the repositories of the user | approved |
 | [000110](requirements/functional/sources/repositories/000110_no-spezi-toml.md) | A repository without spezi.toml shows a hint | approved |
 | [000015](requirements/functional/specs/detail/000015_front-matter.md) | The detail shows the front matter | approved |
 | [000016](requirements/functional/specs/detail/000016_body.md) | The detail renders the rule text | approved |
@@ -70,6 +70,8 @@ specs/
 | [000102](requirements/functional/specs/detail/000102_protocol-head.md) | The detail of a protocol spec shows version and media type | approved |
 | [000103](requirements/functional/specs/detail/000103_protocol-schema.md) | The detail shows the schema as a field table and as raw JSON | approved |
 | [000117](requirements/functional/specs/detail/000117_reference-badges.md) | A reference in the spec text shows as a link badge | approved |
+| [000126](requirements/functional/specs/detail/000126_rule-text.md) | The text of the rule stands larger in a frame | approved |
+| [000127](requirements/functional/specs/graph/000127_spec-graph.md) | The page Graph draws the links between the rules | approved |
 | [000010](requirements/functional/specs/list/000010_every-spec-file.md) | The list shows every spec file | approved |
 | [000011](requirements/functional/specs/list/000011_tree-groups.md) | The list groups by kind, area and topic | approved |
 | [000012](requirements/functional/specs/list/000012_search.md) | The search finds number, rule ID and title | approved |
@@ -125,13 +127,13 @@ specs/
 | [000029](requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | approved |
 | [000030](requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | approved |
 | [000124](requirements/non-functional/security/network/000124_proxy-headers.md) | The server trusts proxy headers only from the proxy | approved |
-| [000037](requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and References use list and detail | approved |
+| [000037](requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs, Issues and Structures use list and detail | approved |
 | [000038](requirements/non-functional/usability/layout/000038_system-theme.md) | The theme follows the system | approved |
 | [000043](style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |
 | [000041](style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | approved |
 | [000042](style/frontend/angular/000042_ui-kit-submodule.md) | The ui-kit is a git submodule | approved |
 | [000106](style/frontend/angular/000106_kit-framework.md) | The frontend frame is the app-shell of the ui-kit | approved |
-| [000107](style/frontend/angular/000107_no-own-styles.md) | The frontend has no styles of its own | approved |
+| [000107](style/frontend/angular/000107_no-own-styles.md) | The frontend has styles of its own only for the rule text and the graph | approved |
 | [000121](style/frontend/angular/000121_shared-parts.md) | A view uses the shared parts of the ui-kit as the kit intends | approved |
 | [000044](style/shared/license/000044_gpl.md) | The repository is GPL-3.0-or-later | approved |
 | [000118](workflow/ci/parity/000118_parser-parity.md) | The CI compares the parser with spezi | approved |

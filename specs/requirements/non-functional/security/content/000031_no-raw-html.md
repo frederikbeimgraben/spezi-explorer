@@ -9,7 +9,6 @@ tests:
   - "frontend/src/app/markdown.spec.ts:noRawHtml"
 implementation:
   - frontend/src/app/spec-detail.component.ts
-  - frontend/src/app/ref-detail.component.ts
 scope:
   - frontend
 ---

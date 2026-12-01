@@ -2,15 +2,9 @@
 id: "000071"
 title: A broken reference shows its lines
 kind: functional
-status: approved
+status: removed
 owner: frederikbeimgraben
 updated: 2026-11-06
-tests:
-  - "frontend/src/app/catalog.spec.ts:catalog.referenceContext"
-  - "frontend/src/app/model.spec.ts:codeExcerpt.excerpt"
-implementation:
-  - frontend/src/app/catalog.ts
-  - frontend/src/app/model.ts
 scope:
   - backend
   - frontend

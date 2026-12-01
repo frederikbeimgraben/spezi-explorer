@@ -2,16 +2,9 @@
 id: "000021"
 title: The page References lists every reference and filters by spec
 kind: functional
-status: approved
+status: removed
 owner: frederikbeimgraben
 updated: 2026-12-01
-tests:
-  - "frontend/src/app/catalog.spec.ts:catalog.sectionReferences"
-  - "frontend/src/app/model.spec.ts:references.specFilter"
-  - "frontend/src/app/pages.spec.ts:pages.references"
-implementation:
-  - frontend/src/app/catalog.ts
-  - frontend/src/app/refs.component.ts
 scope:
   - backend
   - frontend

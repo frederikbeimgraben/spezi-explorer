@@ -5,6 +5,7 @@ The count uses the hooks of the ui-kit ratchet (ui-kit spec 002213): every
 ``styleUrl`` in a ``.ts`` or ``.html`` file, and every line of a ``.scss`` or
 ``.css`` file that is not empty and not a comment. Test files do not count.
 ``src/styles.scss`` may hold only ``@use`` lines, because it loads the kit.
+The two exceptions of spec 000107, the rule text and the page Graph, do not count.
 """
 
 from __future__ import annotations
@@ -16,6 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "frontend" / "src"
 HOOKS = re.compile(r"class=|\[class|\[ngClass\]|style=|\[style|styles:|styleUrl")
 ENTRY = ROOT / "styles.scss"
+EXCEPTIONS = frozenset(
+    ROOT / "app" / f"{name}.component.{suffix}"
+    for name in ("rule-text", "graph")
+    for suffix in ("ts", "scss")
+)
 
 
 def style_lines(path: Path) -> list[tuple[int, str]]:
@@ -43,7 +49,7 @@ def main() -> int:
     """Print every own style and return 1 when there is one."""
     hits: list[str] = []
     for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or ".spec." in path.name:
+        if not path.is_file() or ".spec." in path.name or path in EXCEPTIONS:
             continue
         rel = path.relative_to(ROOT.parent)
         if path.suffix in {".scss", ".css"}:
