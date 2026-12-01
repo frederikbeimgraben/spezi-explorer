@@ -79,7 +79,7 @@ specs/
 | [000013](/specs/requirements/functional/specs/list/000013_filters.md) | The list filters by status and kind | approved |
 | [000014](/specs/requirements/functional/specs/list/000014_format-error.md) | A file with a format error stays in the list | approved |
 | [000100](/specs/requirements/functional/specs/list/000100_protocol-specs.md) | The list shows the protocol specs | approved |
-| [000101](/specs/requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | draft |
+| [000101](/specs/requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | approved |
 | [000115](/specs/requirements/functional/specs/list/000115_upstream-rules.md) | The list shows the upstream rules with their origin | draft |
 | [000098](/specs/requirements/functional/uml/links/000098_uml-element-detail.md) | An element opens a detail with its path and its specs | draft |
 | [000099](/specs/requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its structure elements | draft |
