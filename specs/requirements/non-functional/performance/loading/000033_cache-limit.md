@@ -2,7 +2,7 @@
 id: "000033"
 title: The cache keeps private data only in memory
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
