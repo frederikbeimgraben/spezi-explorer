@@ -61,6 +61,7 @@ specs/
 | [000007](/specs/requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | draft |
 | [000008](/specs/requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the start page | draft |
 | [000009](/specs/requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source and the rule | draft |
+| [000120](/specs/requirements/functional/sources/refs/000120_current-state.md) | The button Aktueller Stand opens the newest commit | draft |
 | [000001](/specs/requirements/functional/sources/repositories/000001_org-allow-list.md) | The explorer reads only repositories of STUPA-MAKERS | removed |
 | [000002](/specs/requirements/functional/sources/repositories/000002_public-only.md) | Private repositories need the login of the user | draft |
 | [000003](/specs/requirements/functional/sources/repositories/000003_repository-picker.md) | The repository picker puts the repositories of the user first | draft |

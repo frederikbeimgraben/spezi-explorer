@@ -1,0 +1,19 @@
+---
+id: "000120"
+title: The button Aktueller Stand opens the newest commit
+kind: functional
+status: draft
+owner: frederikbeimgraben
+updated: 2026-12-01
+implementation: null
+scope:
+  - frontend
+---
+
+# The button Aktueller Stand opens the newest commit
+
+When the open commit is not the newest commit of the default branch, the page must show the button `Aktueller Stand`. The button must open the same page and the same object at the newest commit of the default branch. When the spec ID of the open object does not exist at that commit, the button must be disabled.
+
+Reason: A link holds a fixed commit (spec 000009). The reader must get from an old state to the current rule in one step.
+
+Test: Unit test of the source component.
