@@ -2,7 +2,7 @@
 id: "000107"
 title: The frontend has styles of its own only for the rule text and the graph
 kind: style
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
