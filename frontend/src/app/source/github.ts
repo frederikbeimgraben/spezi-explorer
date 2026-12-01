@@ -62,14 +62,13 @@ export class GitHubClient implements ForgeClient {
   ) {}
 
   /**
-   * Send a GET request. Only requests to `api.github.com` and `raw.githubusercontent.com` get
-   * the token, and only with a login (spec 000002).
+   * Send a GET request. Only requests to `api.github.com` get the token, and only with a login
+   * (spec 000002).
    */
   async request(url: string, accept = 'application/vnd.github+json'): Promise<Response> {
     const token = this.token();
     const headers: Record<string, string> = { Accept: accept };
-    const ours = url.startsWith(`${GITHUB_API}/`) || url.startsWith(`${GITHUB_RAW}/`);
-    if (token && ours) headers['Authorization'] = `Bearer ${token}`;
+    if (token && url.startsWith(`${GITHUB_API}/`)) headers['Authorization'] = `Bearer ${token}`;
     return get(this.fetchFn, url, headers, (r) => classifyGitHub(r, token !== null));
   }
 
@@ -139,7 +138,16 @@ export class GitHubClient implements ForgeClient {
       .map((e) => ({ path: e.path, size: e.size ?? null }));
   }
 
+  /**
+   * Without a login, from `raw.githubusercontent.com`. With a login, from the contents API,
+   * because `raw.githubusercontent.com` refuses the preflight of a request with a token
+   * (spec 000032).
+   */
   async file(commit: string, path: string): Promise<Uint8Array> {
+    if (this.token()) {
+      const api = `${this.base}/contents/${encodePath(path)}?ref=${commit}`;
+      return bytes(await this.request(api, 'application/vnd.github.raw+json'));
+    }
     const url = `${GITHUB_RAW}/${encodeURIComponent(this.id.owner)}/${encodeURIComponent(this.id.repo)}/${commit}/${encodePath(path)}`;
     return bytes(await this.request(url, '*/*'));
   }

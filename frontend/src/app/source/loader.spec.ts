@@ -197,6 +197,8 @@ function forgeRoutes(id: RepoId): Record<string, ReturnType<typeof reply>> {
         }),
         [`${GITHUB_RAW}/o/r/${SHA}/spezi.toml`]: reply(toml),
         [`${GITHUB_RAW}/o/r/${SHA}/${SPEC}`]: reply(spec),
+        [`${base}/contents/spezi.toml?ref=${SHA}`]: reply(toml),
+        [`${base}/contents/${SPEC}?ref=${SHA}`]: reply(spec),
       };
     }
     case 'gitlab.com': {
@@ -267,6 +269,7 @@ describe('source loader for each host', () => {
     );
     expect(result.state).toBe('ok');
     expect(calls.every((c) => (c.init?.headers as Record<string, string>)['Authorization'] === 'Bearer tok')).toBe(true);
+    expect(calls.some((c) => c.url.startsWith(`${GITHUB_RAW}/`))).toBe(false);
   });
 
   it('shows Not found and not the login for a missing repository on GitLab and Codeberg', async () => {

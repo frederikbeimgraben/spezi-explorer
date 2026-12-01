@@ -42,10 +42,11 @@ describe('GitHubClient', () => {
     expect(await new GitHubClient(ID, fetch).info()).toEqual({ defaultBranch: 'dev', private: true });
   });
 
-  it('tokenHosts: sends the token to api.github.com and raw.githubusercontent.com only with a login', async () => {
+  it('tokenHosts: sends the token only to api.github.com and only with a login; with a login, files come from the contents API (spec 000002, 000032)', async () => {
     const routes = {
       [`${BASE}/commits/main`]: reply(SHA),
       [`${GITHUB_RAW}/o/r/${SHA}/a.md`]: reply('x'),
+      [`${BASE}/contents/a.md?ref=${SHA}`]: reply('x'),
     };
     const anonymous = fakeFetch(routes);
     const without = new GitHubClient(ID, anonymous.fetch, () => null);
@@ -57,6 +58,8 @@ describe('GitHubClient', () => {
     await withToken.resolve('main');
     await withToken.file(SHA, 'a.md');
     expect(logged.calls.map((c) => headersOf(c)['Authorization'])).toEqual(['Bearer tok', 'Bearer tok']);
+    expect(logged.calls[1].url).toBe(`${BASE}/contents/a.md?ref=${SHA}`);
+    expect(headersOf(logged.calls[1])['Accept']).toBe('application/vnd.github.raw+json');
     expect(logged.calls.every((c) => c.init?.credentials === 'omit')).toBe(true);
   });
 
