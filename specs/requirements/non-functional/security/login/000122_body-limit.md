@@ -2,7 +2,7 @@
 id: "000122"
 title: The token exchange refuses a large body
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:

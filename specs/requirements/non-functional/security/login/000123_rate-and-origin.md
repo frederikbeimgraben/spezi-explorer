@@ -2,7 +2,7 @@
 id: "000123"
 title: The token exchange limits requests and checks the origin
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:

@@ -2,7 +2,7 @@
 id: "000124"
 title: The server trusts proxy headers only from the proxy
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests: []
