@@ -2,7 +2,7 @@
 id: "000037"
 title: The pages Specs and References use list and detail
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation:
