@@ -1,7 +1,7 @@
 import { computed, signal } from '@angular/core';
 import type { FrameworkConfig, ShellNavItem } from '@stupa-makers/ui-kit/shell';
 import { LANG, translate as t } from './i18n';
-import { PAGES, placeUrl, type Page } from './place';
+import { PAGES, PLACE, placeSegments, placeUrl, type Page } from './place';
 import { CURRENT, FRAME_ACTIONS, LOGIN, LOG_IN, PERSON } from './shell-state';
 
 /** The repository of the explorer: the page About links to it. */
@@ -21,10 +21,18 @@ const LABELS: Record<Page, string> = {
   structures: 'uml',
 };
 
-/** The path of a page at the current source, or the start page without a source. */
+/**
+ * The rail path of a page. The rail marks the entry whose path the current inner route starts
+ * with, so the path is the inner route (spec 000009): `Specs` stays marked on a spec. An owner
+ * with a `/` does not fit into one text segment, so it gets the URL form, which the last route
+ * reads (spec 000106). Without a source, the path matches no route and leads to the start page,
+ * so no entry is marked there.
+ */
 export function pagePath(page: Page): string {
   const p = CURRENT();
-  return p ? placeUrl({ ...p, page, id: null, item: null }) : '/';
+  if (p === null) return `/${PLACE}`;
+  const place = { ...p, page, id: null, item: null };
+  return p.owner.includes('/') || p.ref?.includes('/') ? placeUrl(place) : '/' + placeSegments(place).join('/');
 }
 
 /**
@@ -33,24 +41,22 @@ export function pagePath(page: Page): string {
  * also without a login (spec 000106).
  */
 export function explorerConfig(): FrameworkConfig {
-  const nav = computed<readonly ShellNavItem[]>(() =>
-    PAGES.map((page) => ({
+  const nav = computed<readonly ShellNavItem[]>(() => [
+    ...PAGES.map((page) => ({
       key: page,
       path: pagePath(page),
       label: t(LABELS[page]),
       icon: ICONS[page],
       place: 'main' as const,
     })),
-  );
+    ...(PERSON() === null && LOGIN()
+      ? [{ key: LOG_IN, path: `/${LOG_IN}`, label: t('logIn'), icon: 'key' as const, place: 'end' as const }]
+      : []),
+  ]);
   return {
     brand: { name: 'Spezi Explorer', home: '/', mark: '/logos/spezi-mark.svg' },
     nav,
     bar: signal([...PAGES]),
-    help: {
-      items: computed(() =>
-        PERSON() === null && LOGIN() ? [{ key: LOG_IN, label: t('logIn'), icon: 'key' as const }] : [],
-      ),
-    },
     a11yStatement: HOME,
     languages: [
       { value: 'de', label: 'Deutsch' },

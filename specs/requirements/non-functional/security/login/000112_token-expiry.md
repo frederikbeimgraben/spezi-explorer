@@ -5,9 +5,15 @@ kind: non-functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
-implementation: null
+tests:
+  - "backend/tests/test_main.py:test_token_exchange"
+  - "frontend/src/app/source/login.spec.ts:TokenStore.tokenExpiry"
+implementation:
+  - backend/app/token.py
+  - frontend/src/app/source/login.ts
 scope:
   - backend
+  - frontend
 ---
 
 # A user token expires after 8 hours

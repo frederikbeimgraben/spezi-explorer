@@ -15,7 +15,15 @@ docker run --rm -p 8000:8000 -e GITHUB_CLIENT_ID=<id> -e GITHUB_CLIENT_SECRET=<s
 | `GITHUB_CLIENT_ID` | none | Optional. The client ID of the read-only GitHub App. Without it, the app has no login and opens only public repositories. |
 | `GITHUB_CLIENT_SECRET` | none | The client secret of the GitHub App. The server sends it only to the token endpoint of GitHub and never to the browser. |
 | `STATIC_DIR` | `/app/static` | The folder of the built app. |
+| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | The addresses of the reverse proxy. uvicorn takes the client address from `X-Forwarded-For` only from these addresses. The rate limit of the login counts by this address. |
+
+## Reverse proxy
+
+- Keep the `Host` header of the browser. `POST /api/token` compares it with the `Origin` header and refuses a different origin.
+- Do not log the query of a request. After the login, GitHub sends the code in the query of `/`. The server removes the query from its own access log.
+- Set `FORWARDED_ALLOW_IPS` to the address of the proxy, never to `*`.
+- The server refuses a body over 4 KB and allows 10 token requests per client in 60 seconds. A limit in the proxy as well does no harm.
 
 ## GitHub App
 
-The GitHub App needs the permission `Contents: read` and `Metadata: read`, and no other permission. Its callback URL is the root of the host, for example `https://explorer.example.org/`.
+The GitHub App needs the permission `Contents: read` and `Metadata: read`, and no other permission. Its callback URL is the root of the host, for example `https://explorer.example.org/`. Keep "Expire user authorization tokens" on (spec 000112), turn the webhook off, and allow the installation on any account.

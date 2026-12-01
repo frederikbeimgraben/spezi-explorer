@@ -36,7 +36,7 @@ beforeEach(() => {
 });
 
 describe('login', () => {
-  it('builds the authorize URL with client_id, redirect_uri, state and PKCE S256', async () => {
+  it('authorizeUrl: builds the authorize URL with client_id, redirect_uri, state and PKCE S256', async () => {
     const url = new URL(await startLogin('cid', TARGET, deps()));
     expect(`${url.origin}${url.pathname}`).toBe(AUTHORIZE_URL);
     const q = url.searchParams;
@@ -58,7 +58,7 @@ describe('login', () => {
     expect(base64Url(new Uint8Array([251, 255]))).toBe('-_8');
   });
 
-  it('refuses a redirect whose state does not agree and sends no request', async () => {
+  it('stateMismatch: refuses a redirect whose state does not agree and sends no request', async () => {
     const { fetch, calls } = fakeFetch({});
     await startLogin('cid', TARGET, deps(fetch));
     const query = new URLSearchParams({ code: 'c', state: 'forged' });
@@ -73,7 +73,7 @@ describe('login', () => {
     );
   });
 
-  it('sends the code and the verifier to POST /api/token', async () => {
+  it('tokenRequest: sends the code and the verifier to POST /api/token', async () => {
     const { fetch, calls } = fakeFetch({ [TOKEN_ENDPOINT]: reply({ access_token: 'tok', expires_in: 28800 }) });
     const authorize = await startLogin('cid', TARGET, deps(fetch));
     const pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) ?? '{}') as { verifier: string };
@@ -96,7 +96,7 @@ describe('login', () => {
     expect(sessionStorage.getItem(PENDING_KEY)).toBeNull();
   });
 
-  it('keeps the token only in sessionStorage', async () => {
+  it('sessionOnly: keeps the token only in sessionStorage', async () => {
     const { fetch } = fakeFetch({ [TOKEN_ENDPOINT]: reply({ access_token: 'secret-token', expires_in: 60 }) });
     const authorize = await startLogin('cid', TARGET, deps(fetch));
     const target = await finishLogin(redirectFor(authorize), deps(fetch));
@@ -154,7 +154,7 @@ describe('login', () => {
 });
 
 describe('TokenStore', () => {
-  it('deletes an expired token so that the login starts again', () => {
+  it('tokenExpiry: deletes an expired token so that the login starts again', () => {
     let now = 0;
     const store = new TokenStore(sessionStorage, () => now);
     store.set('tok', 3600);
@@ -176,7 +176,7 @@ describe('TokenStore', () => {
     expect(store.get()).toBeNull();
   });
 
-  it('deletes the token on Log out', () => {
+  it('logOut: deletes the token on Log out', () => {
     const store = new TokenStore(sessionStorage, () => 0);
     store.set('tok', 60);
     store.clear();

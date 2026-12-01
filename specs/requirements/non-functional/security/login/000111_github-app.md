@@ -5,7 +5,11 @@ kind: non-functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
-implementation: null
+tests:
+  - "frontend/src/app/source/login.spec.ts:login.authorizeUrl"
+implementation:
+  - frontend/src/app/source/login.ts
+  - deploy/README.md
 scope:
   - backend
 ---

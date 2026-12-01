@@ -1,9 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {
   DefaultUrlSerializer,
+  Router,
   UrlSegment,
   UrlSegmentGroup,
   UrlTree,
+  type RedirectFunction,
   type Routes,
   type UrlSerializer,
 } from '@angular/router';
@@ -14,6 +16,8 @@ import { IssuesComponent } from './issues.component';
 import { PLACE, parsePlace, placeSegments, placeUrl, segmentsPlace } from './place';
 import { RefDetailComponent } from './ref-detail.component';
 import { RefsComponent } from './refs.component';
+import { LOG_IN } from './shell-state';
+import { AuthService } from './source/auth.service';
 import { SpecDetailComponent } from './spec-detail.component';
 import { StartComponent } from './start.component';
 import { UmlComponent } from './uml.component';
@@ -55,6 +59,16 @@ const PAGE = { ...FOCUS, wide: true };
 const title = (key: string): string => `${translate(key)} · Spezi Explorer`;
 
 const SOURCE = `${PLACE}/:host/:owner/:repo/:ref`;
+
+/**
+ * The last route. A link of the rail is a text path, and the router splits it at each `/`
+ * without the URL serializer, so the routes do not match it. This route reads the path again
+ * as a URL form of spec 000009. Any other path goes to the start page (spec 000008).
+ */
+export const outerForm: RedirectFunction = ({ url }) => {
+  const path = '/' + url.map((s) => s.path).join('/');
+  return parsePlace(path) === null ? '/' : inject(Router).parseUrl(path);
+};
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', title: title('start'), component: StartComponent, data: FOCUS },
@@ -102,5 +116,17 @@ export const routes: Routes = [
       { path: ':item', component: UmlElementComponent, data: FOCUS },
     ],
   },
-  { path: '**', redirectTo: '' },
+  {
+    // `Log in` at the foot of the rail (spec 000106): the login starts from the current page and
+    // comes back to it, so the route never opens.
+    path: LOG_IN,
+    canActivate: [
+      () => {
+        void inject(AuthService).login();
+        return false;
+      },
+    ],
+    children: [],
+  },
+  { path: '**', redirectTo: outerForm },
 ];

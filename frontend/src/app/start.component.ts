@@ -1,7 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ButtonComponent, InputComponent, SectionComponent, type ListRow, type LoadState } from '@stupa-makers/ui-kit';
+import {
+  ButtonComponent,
+  InputComponent,
+  PageHeaderComponent,
+  SectionComponent,
+  type ListRow,
+  type LoadState,
+} from '@stupa-makers/ui-kit';
 import { RecordSectionComponent } from '@stupa-makers/ui-kit/screens';
 import { I18n } from './i18n';
 import { placeFromInput, placeLink } from './place';
@@ -16,26 +23,23 @@ import type { PickerRepo } from './source/repos';
 @Component({
   selector: 'app-start',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, ButtonComponent, InputComponent, SectionComponent, RecordSectionComponent],
+  imports: [ReactiveFormsModule, ButtonComponent, InputComponent, PageHeaderComponent, SectionComponent, RecordSectionComponent],
   template: `
-    <div>
-      <h1>{{ t('startHeading') }}</h1>
-      <p>{{ t('startText') }}</p>
-      <form (submit)="$event.preventDefault(); open()">
-        <app-section [heading]="t('repoField')" [level]="2" [hideHeading]="true">
-          <app-input
-            [label]="t('repoField')"
-            [hint]="t('repoFieldHint')"
-            [error]="error()"
-            [formControl]="field"
-          />
-          <app-button type="submit">{{ t('openRepo') }}</app-button>
-        </app-section>
-      </form>
-      @if (loggedIn()) {
-        <app-record-section [heading]="t('yourRepos')" [level]="2" [rows]="repos()" />
-      }
-    </div>
+    <app-page-header [title]="t('startHeading')" [subtitle]="t('startText')" />
+    <form (submit)="$event.preventDefault(); open()">
+      <app-section [heading]="t('openSection')" [level]="2">
+        <app-input
+          [label]="t('repoField')"
+          [hint]="t('repoFieldHint')"
+          [error]="error()"
+          [formControl]="field"
+        />
+        <app-button type="submit">{{ t('openRepo') }}</app-button>
+      </app-section>
+    </form>
+    @if (loggedIn()) {
+      <app-record-section [heading]="t('yourRepos')" [level]="2" [rows]="repos()" />
+    }
   `,
 })
 export class StartComponent {

@@ -1,13 +1,15 @@
 """The HTTP server: the built frontend and the token exchange on one port.
 
 The server has no session, no cookie and no store of users (spec 000028). It accepts only
-`GET` and `HEAD`, and `POST` on `/api/token` (spec 000027).
+`GET` and `HEAD`, and `POST` on `/api/token` (spec 000027). The token exchange refuses a large
+body, a different origin and too many requests of one client (spec 000122, 000123).
 """
 
 from __future__ import annotations
 
 from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated, Final
 
 import httpx
@@ -16,6 +18,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 
 from app.csp import new_nonce, page, policy
+from app.guards import BodyLimit, RateLimit, quiet_access_log, same_origin
 from app.settings import Settings, from_environment
 from app.token import Exchange, TokenError, exchange_code
 
@@ -33,20 +36,45 @@ def allowed(method: str, path: str) -> bool:
     return method in READ_METHODS or (method == "POST" and path == TOKEN_PATH)
 
 
+def static_file(static: Path, rest: str) -> Path | None:
+    """Return the built file of a path, or None for a path that is no file below `static`.
+
+    A path that the file system refuses, for example with a NUL byte or a name that is too
+    long, is no file.
+
+    Args:
+        static: The folder of the built frontend.
+        rest: The path of the request without the first `/`.
+
+    Returns:
+        The file, or None.
+    """
+    try:
+        target = (static / rest).resolve()
+        return target if rest and target.is_relative_to(static) and target.is_file() else None
+    except (OSError, ValueError):
+        return None
+
+
 def create_app(
-    settings: Settings | None = None, client: httpx.AsyncClient | None = None
+    settings: Settings | None = None,
+    client: httpx.AsyncClient | None = None,
+    limit: RateLimit | None = None,
 ) -> FastAPI:
-    """Return the app. Tests give their own settings and HTTP client.
+    """Return the app. Tests give their own settings, HTTP client and rate limit.
 
     Args:
         settings: The settings. The default comes from the environment.
         client: The HTTP client for the token exchange.
+        limit: The rate limit of the token exchange (spec 000123).
 
     Returns:
         The app.
     """
     config = settings or from_environment()
     static = config.static_dir
+    rate = limit or RateLimit()
+    quiet_access_log()
     state: dict[str, httpx.AsyncClient] = {}
 
     @asynccontextmanager
@@ -68,6 +96,26 @@ def create_app(
         openapi_url=None,
     )
     app.add_middleware(GZipMiddleware, minimum_size=1024)
+    app.add_middleware(BodyLimit)
+
+    @app.middleware("http")
+    async def token_guard(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        if request.method != "POST" or request.url.path != TOKEN_PATH:
+            return await call_next(request)
+        if not same_origin(request.headers.get("origin"), request.headers.get("host")):
+            return JSONResponse({"detail": "Forbidden"}, status_code=403)
+        wait = rate.wait(request.client.host if request.client else "")
+        return (
+            await call_next(request)
+            if wait == 0
+            else JSONResponse(
+                {"detail": "Too Many Requests"},
+                status_code=429,
+                headers={"Retry-After": str(wait)},
+            )
+        )
 
     @app.middleware("http")
     async def guard(
@@ -109,12 +157,12 @@ def create_app(
     @app.api_route("/{rest:path}", methods=["GET", "HEAD"])
     async def frontend(rest: str) -> Response:
         """Serve a built file, or `index.html` for a route of the app."""
-        target = (static / rest).resolve()
+        target = static_file(static, rest)
         index = static / "index.html"
-        match (bool(rest) and target.is_file() and target.is_relative_to(static), index.is_file()):
-            case (True, _):
-                return FileResponse(target)
-            case (False, False):
+        match (target, index.is_file()):
+            case (Path() as found, _):
+                return FileResponse(found)
+            case (None, False):
                 return JSONResponse({"detail": "Not Found"}, status_code=404)
             case _:
                 nonce = new_nonce()

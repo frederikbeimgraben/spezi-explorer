@@ -119,8 +119,11 @@ specs/
 | [000112](requirements/non-functional/security/login/000112_token-expiry.md) | A user token expires after 8 hours | approved |
 | [000113](requirements/non-functional/security/login/000113_session-storage.md) | The user token stays in sessionStorage | approved |
 | [000114](requirements/non-functional/security/login/000114_token-exchange.md) | The server only adds the secret to the token exchange | approved |
+| [000122](requirements/non-functional/security/login/000122_body-limit.md) | The token exchange refuses a large body | approved |
+| [000123](requirements/non-functional/security/login/000123_rate-and-origin.md) | The token exchange limits requests and checks the origin | approved |
 | [000029](requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | approved |
 | [000030](requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | approved |
+| [000124](requirements/non-functional/security/network/000124_proxy-headers.md) | The server trusts proxy headers only from the proxy | approved |
 | [000037](requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and References use list and detail | approved |
 | [000038](requirements/non-functional/usability/layout/000038_system-theme.md) | The theme follows the system | approved |
 | [000043](style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |

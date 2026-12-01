@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 from app.settings import Settings
 
+ORIGIN = {"origin": "http://testserver"}
 PAGE = (
     '<html><head><meta name="github-client-id" content="GITHUB_CLIENT_ID"></head>'
     '<body><app-root ngCspNonce="CSP_NONCE"></app-root></body></html>'
@@ -36,5 +37,5 @@ def mock() -> Iterator[respx.MockRouter]:
 
 @pytest.fixture
 def client(settings: Settings, mock: respx.MockRouter) -> Iterator[TestClient]:
-    with TestClient(create_app(settings, httpx.AsyncClient())) as test_client:
+    with TestClient(create_app(settings, httpx.AsyncClient()), headers=ORIGIN) as test_client:
         yield test_client
