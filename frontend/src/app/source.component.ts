@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { SelectSheetComponent, type SelectSheetOption } from '@stupa-makers/ui-kit';
@@ -43,8 +44,14 @@ export class SourceService {
 
   /** The sheet "Choose ref" is open, for this page. */
   readonly sheet = signal<Page | null>(null);
-  /** The refs of the current repository, loaded once per repository. */
-  readonly repoRefs = signal<RepoRefs | null>(null);
+  /** The refs of the last repository that loaded them. */
+  private readonly loadedRefs = signal<RepoRefs | null>(null);
+  /** The refs of the current repository, loaded once per repository; null while they load. */
+  readonly repoRefs = computed<RepoRefs | null>(() => {
+    const p = this.data.place();
+    const refs = this.loadedRefs();
+    return p && refs?.key === repoKey(p) ? refs : null;
+  });
   /** The repositories of the picker after the login (spec 000003). */
   readonly picker = signal<readonly PickerRepo[]>([]);
 
@@ -56,12 +63,16 @@ export class SourceService {
   constructor() {
     effect(() => {
       const p = this.data.place();
-      const head = this.data.snapshot()?.head;
-      if (!p || !head) return;
+      const snap = this.data.snapshot();
+      if (!p || !snap) return;
       const key = repoKey(p);
-      if (this.repoRefs()?.key === key) return;
+      if (repoKey(snap.source) !== key || untracked(this.loadedRefs)?.key === key) return;
+      const head = snap.head;
       void this.loader.refNames(p).then(
-        (r) => this.repoRefs.set({ key, defaultBranch: head.branch, ...r }),
+        (r) => {
+          const now = this.data.place();
+          if (now && repoKey(now) === key) this.loadedRefs.set({ key, defaultBranch: head.branch, ...r });
+        },
         () => undefined,
       );
     });

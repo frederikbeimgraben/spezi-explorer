@@ -221,4 +221,16 @@ describe('pages', () => {
     expect(loader.opened.at(-1)?.ref).toBe('abcdef1');
     expect(source.sheet()).toBeNull();
   });
+
+  it('otherRepo: after a switch of the repository, the chip and the sheet show no refs of the old repository (spec 000004)', async () => {
+    const harness = await open(BASE);
+    const source = TestBed.inject(SourceService);
+    expect(source.repoRefs()?.tags).toEqual(['v1']);
+    loader.state = { state: 'host-not-supported' };
+    await open('/github.com/o/other', harness);
+    expect(source.repoRefs()).toBeNull();
+    expect(source.scope().chips[1]!.options.map((o) => o.value)).not.toContain('v1');
+    const sheet = TestBed.createComponent(SourceSheetComponent).componentInstance;
+    expect(sheet.options()).toBeNull();
+  });
 });
