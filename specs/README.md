@@ -130,8 +130,9 @@ specs/
 | [000043](/specs/style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |
 | [000041](/specs/style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | approved |
 | [000042](/specs/style/frontend/angular/000042_ui-kit-submodule.md) | The ui-kit is a git submodule | approved |
-| [000106](/specs/style/frontend/angular/000106_kit-framework.md) | The frontend runs on the ui-kit framework | draft |
+| [000106](/specs/style/frontend/angular/000106_kit-framework.md) | The frontend frame is the app-shell of the ui-kit | draft |
 | [000107](/specs/style/frontend/angular/000107_no-own-styles.md) | The frontend has no styles of its own | approved |
+| [000121](/specs/style/frontend/angular/000121_shared-parts.md) | A view uses the shared parts of the ui-kit as STUPA-Workflow does | draft |
 | [000044](/specs/style/shared/license/000044_gpl.md) | The repository is GPL-3.0-or-later | approved |
 | [000118](/specs/workflow/ci/parity/000118_parser-parity.md) | The CI compares the parser with spezi | draft |
 

@@ -1,6 +1,6 @@
 ---
 id: "000106"
-title: The frontend runs on the ui-kit framework
+title: The frontend frame is the app-shell of the ui-kit
 kind: style
 status: draft
 owner: frederikbeimgraben
@@ -14,10 +14,11 @@ scope:
   - frontend
 ---
 
-# The frontend runs on the ui-kit framework
 
-The frontend must start the ui-kit framework with `provideFramework`. It must show the `app-framework-shell`. Every list page must be a `app-list-detail-screen`. Every detail must be a `app-detail-screen`. After the login, the shell must show the rail with the person: the login name, the avatar of GitHub and `Log out`. Without a login, the rail must show `Log in`.
+# The frontend frame is the app-shell of the ui-kit
 
-Reason: STUPA-Workflow builds its pages on the same framework (ui-kit 002200), so both apps look and behave the same, and a kit change reaches both.
+The frontend must show its pages in the `app-shell` of the ui-kit, with one frame component of the app, as STUPA-Workflow does. The frame must be `rail` also without a login. The rail must have the entries `Specs`, `References`, `Issues` and `Structures`. The rail must have the display menu of the ui-kit with `Dark`, `Contrast`, `Very high contrast`, `Less motion`, `Less transparency` and `Reset`, and the browser must keep the choice. At the foot of the rail, the account part must show the login name, the avatar of GitHub and `Log out` after a login, and `Log in` without a login.
 
-Test: Review.
+Reason: The explorer looks and behaves like STUPA-Workflow, and a change of the kit reaches both apps.
+
+Test: Unit test of the frame component.
