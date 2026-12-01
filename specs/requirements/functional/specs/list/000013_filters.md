@@ -16,7 +16,6 @@ scope:
 
 # The list filters by status and kind
 
-The list must have one filter for the status and one filter for the kind. Without a filter, the
-list must show every status.
+The list must have one filter for the status and one filter for the kind. Without a filter, the list must show every status.
 
 Test: Unit test of the list filter.

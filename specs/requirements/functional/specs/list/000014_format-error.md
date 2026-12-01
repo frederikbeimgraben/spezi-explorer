@@ -20,8 +20,7 @@ scope:
 
 # A file with a format error stays in the list
 
-A file that breaks the spec format must stay in the list with the status `Error`. Its detail
-must show each violation.
+A file that breaks the spec format must stay in the list with the status `Error`. Its detail must show each violation.
 
 Reason: A hidden file looks like a missing rule.
 

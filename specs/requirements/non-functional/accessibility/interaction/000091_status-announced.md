@@ -12,7 +12,6 @@ scope:
 
 # A status message is announced
 
-A load state, a load error and a search result count must be in a live region. The live
-region must not move the focus.
+A load state, a load error and a search result count must be in a live region. The live region must not move the focus.
 
 Reason: WCAG 4.1.3.

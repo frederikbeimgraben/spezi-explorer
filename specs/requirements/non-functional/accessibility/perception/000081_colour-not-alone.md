@@ -12,7 +12,6 @@ scope:
 
 # Colour is not the only sign of a state
 
-A spec status, a broken reference and a format error must show a text or an icon in addition
-to its colour.
+A spec status, a broken reference and a format error must show a text or an icon in addition to its colour.
 
 Reason: WCAG 1.4.1. A person who cannot see the colour must still get the state.

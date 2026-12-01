@@ -17,8 +17,6 @@ scope:
 
 # The detail lists the protocols of a rule and the rules of a protocol
 
-The detail of a spec must list each protocol spec of its `protocols` key. The detail of a
-protocol spec must list each spec that names it in `protocols`. Each entry must link to the
-spec.
+The detail of a spec must list each protocol spec of its `protocols` key. The detail of a protocol spec must list each spec that names it in `protocols`. Each entry must link to the spec.
 
 Test: Unit test of the index builder.

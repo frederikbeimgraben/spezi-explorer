@@ -16,10 +16,8 @@ scope:
 
 # Spec Markdown renders without raw HTML
 
-The Markdown renderer must not render raw HTML from a spec. A link target must be `http`,
-`https` or relative.
+The Markdown renderer must not render raw HTML from a spec. A link target must be `http`, `https` or relative.
 
-Reason: Every branch of a public repository can hold a spec file, and a spec file must not run
-script in the page.
+Reason: Every branch of a public repository can hold a spec file, and a spec file must not run script in the page.
 
 Test: Unit test of the Markdown renderer.

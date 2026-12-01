@@ -18,8 +18,7 @@ scope:
 
 # A broken reference shows its lines
 
-The detail of a broken reference must show the four lines before and the four lines after the
-reference, with their line numbers. It must link to the file at the commit SHA.
+The detail of a broken reference must show the four lines before and the four lines after the reference, with their line numbers. It must link to the file at the commit SHA.
 
 Reason: The reader sees the claim of the code without a change to GitHub.
 

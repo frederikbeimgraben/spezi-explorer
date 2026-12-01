@@ -12,8 +12,7 @@ scope:
 
 # Every component has a jest-axe test
 
-Every component in `frontend/src/app/` must have a jest-axe test. The test must render each
-state of the component and expect no violations.
+Every component in `frontend/src/app/` must have a jest-axe test. The test must render each state of the component and expect no violations.
 
 Reason: The test finds a missing name or a wrong role at once.
 

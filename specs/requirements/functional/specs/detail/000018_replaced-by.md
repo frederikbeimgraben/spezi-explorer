@@ -17,7 +17,6 @@ scope:
 
 # A replaced spec links to its successor
 
-A spec with `replaced_by` must link to the new spec. The new spec must list every spec that it
-replaces.
+A spec with `replaced_by` must link to the new spec. The new spec must list every spec that it replaces.
 
 Test: Unit test of the index builder.

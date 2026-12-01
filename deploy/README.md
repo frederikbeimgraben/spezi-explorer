@@ -1,7 +1,6 @@
 # Deploy
 
-The explorer runs as one container (`deploy/Dockerfile`). The container serves the API and
-the frontend on port 8000 and has no state on disk.
+The explorer runs as one container (`deploy/Dockerfile`). The container serves the API and the frontend on port 8000 and has no state on disk.
 
 ```sh
 git submodule update --init
@@ -18,6 +17,4 @@ docker run --rm -p 8000:8000 -e GITHUB_TOKEN=<token> spec-explorer
 
 ## Host
 
-The host is `specs.workflow.reutlingen.university`. Caddy terminates TLS and sends each request
-to the OAuth2 proxy, which sends it to port 8000 of the container. The explorer has no login of
-its own, so the OAuth2 proxy is the only access gate.
+The host is `specs.workflow.reutlingen.university`. Caddy terminates TLS and sends each request to the OAuth2 proxy, which sends it to port 8000 of the container. The explorer has no login of its own, so the OAuth2 proxy is the only access gate.

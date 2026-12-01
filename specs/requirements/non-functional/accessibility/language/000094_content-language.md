@@ -12,7 +12,6 @@ scope:
 
 # Spec text has its own lang
 
-The rendered spec text and the code excerpts must have `lang="en"` when the UI language is
-German.
+The rendered spec text and the code excerpts must have `lang="en"` when the UI language is German.
 
 Reason: WCAG 3.1.2. Specs are written in English, so a German voice reads them wrong.

@@ -13,8 +13,7 @@ scope:
 
 # Pages are built from ui-kit components
 
-The frontend must build every page from ui-kit components and the ui-kit shell. It must not add
-a component that the ui-kit already has.
+The frontend must build every page from ui-kit components and the ui-kit shell. It must not add a component that the ui-kit already has.
 
 Reason: All apps on the ui-kit look the same, and a change of the kit reaches every page.
 

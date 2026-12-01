@@ -15,7 +15,6 @@ scope:
 
 # The search finds rule ID and path of a reference
 
-The search of the page `References` must match the rule ID and the file path of a reference. It
-must ignore case.
+The search of the page `References` must match the rule ID and the file path of a reference. It must ignore case.
 
 Test: Unit test of the list filter.
