@@ -56,7 +56,7 @@ specs/
 | [000109](/specs/requirements/functional/sources/access/000109_login-when-needed.md) | The login comes only when the source needs it | approved |
 | [000108](/specs/requirements/functional/sources/hosts/000108_forges.md) | The explorer reads GitHub, GitLab and Codeberg | approved |
 | [000004](/specs/requirements/functional/sources/refs/000004_ref-kinds.md) | A source is a repository and a ref | approved |
-| [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | draft |
+| [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | approved |
 | [000006](/specs/requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | draft |
 | [000007](/specs/requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | draft |
 | [000008](/specs/requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the start page | draft |
