@@ -10,7 +10,7 @@ import { clientFor } from './clients';
 import type { RepoId } from './forge';
 import { StatusCache } from './gitview';
 import { loadSource, type LoadResult, type LoaderDeps, type SourceInput } from './loader';
-import { RefCache } from './refcache';
+import { REF_MAX_AGE_MS, RefCache } from './refcache';
 import { pickerRepos, type PickerRepo } from './repos';
 
 @Injectable({ providedIn: 'root' })
@@ -46,6 +46,38 @@ export class SourceService {
     if (id === this.requestId) this.result.set(result);
     if (result.state === 'login' && this.auth.clientId !== null) await this.auth.login();
     return result;
+  }
+
+  /**
+   * Resolve the default branch of the shown source again. When it has a new commit, the
+   * snapshot gets the new head, so that the button `Current version` shows the push
+   * (spec 000007, 000120). The shown commit stays.
+   */
+  async refreshHead(): Promise<void> {
+    const before = this.result();
+    if (before?.state !== 'ok') return;
+    const snapshot = before.snapshot;
+    const client = this.deps().clientFor(snapshot.source);
+    let commit: string;
+    try {
+      const info = await this.refs.info(client);
+      commit = await this.refs.resolve(client, info.defaultBranch);
+      if (this.result() !== before || commit === snapshot.head.commit) return;
+      this.result.set({ state: 'ok', snapshot: { ...snapshot, head: { branch: info.defaultBranch, commit } } });
+    } catch {
+      return;
+    }
+  }
+
+  /**
+   * Resolve the default branch again every 60 seconds while the page is visible
+   * (spec 000007). The result stops the timer.
+   */
+  startRefresh(every = REF_MAX_AGE_MS): () => void {
+    const timer = setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState !== 'hidden') void this.refreshHead();
+    }, every);
+    return () => clearInterval(timer);
   }
 
   /** The branches and the tags of a repository, for the ref picker (spec 000004). */

@@ -54,7 +54,7 @@ specs/
 | [000004](requirements/functional/sources/refs/000004_ref-kinds.md) | A source is a repository and a ref | approved |
 | [000005](requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | approved |
 | [000006](requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | approved |
-| [000007](requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | approved |
+| [000007](requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | draft |
 | [000008](requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the start page | approved |
 | [000009](requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source, the page and the open object | approved |
 | [000120](requirements/functional/sources/refs/000120_current-state.md) | The button Current version opens the newest commit | approved |

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { ThemeService } from '@stupa-makers/ui-kit';
 import { FrameworkShellComponent } from '@stupa-makers/ui-kit/shell';
@@ -43,6 +43,8 @@ export class App {
     });
     LOGIN.set(this.auth.clientId !== null);
     FRAME_ACTIONS.logout = () => this.logout();
+    // (spec 000007): a push to the default branch shows without a reload.
+    inject(DestroyRef).onDestroy(this.source.startRefresh());
     void this.start();
   }
 
