@@ -2,7 +2,7 @@
 id: "000105"
 title: A reference to a different repository opens that repository
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
@@ -17,7 +17,7 @@ scope:
 
 # A reference to a different repository opens that repository
 
-A reference of the form `<host>/<path>/<repo>:<number>` must link to the URL of that rule in the explorer (spec 000009). The link must use the commit of the upstream in `spezi.lock` when the repository is an upstream of the source, else the default branch. Such a reference must not count as broken.
+A reference of the form `<host>/<path>/<repo>:<number>` or `<host>/<path>/<repo>@<ref>:<number>` must link to the URL of that rule in the explorer (spec 000009). When the reference has a `<ref>`, the link must use that ref. Else the link must use the commit of the upstream in `spezi.lock` when the repository is an upstream of the source, else the default branch. Such a reference must not count as broken.
 
 Reason: The rules of a project refer to the rules of the kit and of other upstreams.
 
