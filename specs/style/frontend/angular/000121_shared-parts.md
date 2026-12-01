@@ -1,6 +1,6 @@
 ---
 id: "000121"
-title: A view uses the shared parts of the ui-kit as STUPA-Workflow does
+title: A view uses the shared parts of the ui-kit as the kit intends
 kind: style
 status: draft
 owner: frederikbeimgraben
@@ -11,10 +11,11 @@ scope:
 ---
 
 
-# A view uses the shared parts of the ui-kit as STUPA-Workflow does
 
-A view must build a part from the ui-kit component for that part. This applies to buttons, empty states, notes, skeletons, section headings, lists of facts, row lists, sheets and dialogs. A view must use the component as STUPA-Workflow uses it for the same purpose. The variant, the place of the icon and the form of the text must be the same.
+# A view uses the shared parts of the ui-kit as the kit intends
 
-Reason: The two apps look the same, and one change of the kit reaches every copy.
+A view must build a part from the ui-kit component for that part. This applies to buttons, empty states, notes, skeletons, section headings, lists of facts, row lists, sheets and dialogs. A view must use the component as the ui-kit intends it for that purpose. The variant, the place of the icon and the form of the text must follow the ui-kit.
 
-Test: Review of each UI change, with a screenshot of the part beside the same part in STUPA-Workflow.
+Reason: All apps on the ui-kit look the same, and one change of the kit reaches every copy.
+
+Test: Review of each UI change against the showcase of the ui-kit.
