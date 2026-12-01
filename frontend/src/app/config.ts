@@ -1,22 +1,22 @@
 import { computed, signal } from '@angular/core';
+import { from } from 'rxjs';
 import type { FrameworkConfig, ShellNavItem } from '@stupa-makers/ui-kit/shell';
 import { LANG, translate as t } from './i18n';
 import { PAGES, PLACE, placeSegments, placeUrl, type Page } from './place';
-import { CURRENT, FRAME_ACTIONS, LOGIN, LOG_IN, PERSON } from './shell-state';
+import { repoHits } from './search';
+import { CURRENT, FRAME_ACTIONS, LOGIN, LOG_IN, PERSON, SEARCH } from './shell-state';
 
 /** The repository of the explorer: the page About links to it. */
 export const HOME = 'https://github.com/frederikbeimgraben/spezi-explorer';
 
 const ICONS: Record<Page, ShellNavItem['icon']> = {
   specs: 'document',
-  references: 'link',
   issues: 'alert',
   structures: 'shapes',
 };
 
 const LABELS: Record<Page, string> = {
   specs: 'specs',
-  references: 'refs',
   issues: 'issues',
   structures: 'uml',
 };
@@ -25,8 +25,8 @@ const LABELS: Record<Page, string> = {
  * The rail path of a page. The rail marks the entry whose path the current inner route starts
  * with, so the path is the inner route (spec 000009): `Specs` stays marked on a spec. An owner
  * with a `/` does not fit into one text segment, so it gets the URL form, which the last route
- * reads (spec 000106). Without a source, the path matches no route and leads to the start page,
- * so no entry is marked there.
+ * reads (spec 000106). Without a source, the path matches no route and leads to `/`, so no
+ * entry is marked there (spec 000008).
  */
 export function pagePath(page: Page): string {
   const p = CURRENT();
@@ -68,6 +68,12 @@ export function explorerConfig(): FrameworkConfig {
     },
     theme: { storageKey: 'spezi-explorer.theme' },
     ports: {
+      search: (q) =>
+        from(
+          SEARCH.repos()
+            .catch(() => [])
+            .then((repos) => repoHits(q, repos, { open: t('openSection'), yours: t('yourRepos') })),
+        ),
       session: { frame: signal('rail'), person: PERSON, logout: () => FRAME_ACTIONS.logout() },
     },
   };

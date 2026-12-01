@@ -31,11 +31,6 @@ describe('place', () => {
       id: '000098',
       item: 'Spec.status',
     });
-    expect(parsePlace('/github.com/a/b@abc/references:000005/backend/app/github.py/42')).toMatchObject({
-      page: 'references',
-      id: '000005',
-      item: 'backend/app/github.py/42',
-    });
     expect(parsePlace('/gitlab.com/group/subgroup/repo@abc/issues')).toEqual({
       ...spezi,
       host: 'gitlab.com',
@@ -77,7 +72,7 @@ describe('place', () => {
       spezi,
       { ...spezi, ref: 'v0.1.0', id: '000017' },
       { ...spezi, ref: 'abc', page: 'issues' },
-      { ...spezi, ref: 'abc', page: 'references', id: '000005', item: 'backend/app/a b.py/42' },
+      { ...spezi, ref: 'abc', page: 'structures', id: '000005', item: 'a b/c' },
       { ...spezi, ref: 'abc', id: 'github.com/frederikbeimgraben/spezi-python:000003' },
       { ...spezi, host: 'gitlab.com', owner: 'g/s', ref: 'abc', page: 'structures' },
     ];
@@ -87,7 +82,7 @@ describe('place', () => {
     );
   });
 
-  it('reads the field of the start page (spec 000008)', () => {
+  it('reads the text of the repository search (spec 000003)', () => {
     expect(placeFromInput('frederikbeimgraben/spezi')).toEqual(spezi);
     expect(placeFromInput(' github.com/frederikbeimgraben/spezi@v0.1.0:000017 ')).toMatchObject({
       ref: 'v0.1.0',

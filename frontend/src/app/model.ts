@@ -80,52 +80,6 @@ export function groupSpecs(rules: readonly Rule[]): SpecGroup[] {
   }));
 }
 
-export interface RefFilter {
-  readonly q: string;
-  /** `''` all, `ok` with a spec, `none` without a spec. */
-  readonly spec: string;
-}
-
-/**
- * The filter `Spec` limits the list to one group; the search matches the rule ID and the path,
- * without case (spec 000021, 000072).
- */
-export function filterRefs(rows: readonly CodeRef[], f: RefFilter): CodeRef[] {
-  const q = f.q.trim().toLowerCase();
-  return rows.filter(
-    (row) =>
-      (!f.spec || (f.spec === 'ok') === row.target.ok) &&
-      (!q || row.ref.toLowerCase().includes(q) || row.path.toLowerCase().includes(q)),
-  );
-}
-
-/** The item of a reference in the URL: its file path and its line (spec 000009). */
-export function refItem(ref: Pick<CodeRef, 'path' | 'line'>): string {
-  return `${ref.path}/${ref.line}`;
-}
-
-/** The reference of an item of the URL. */
-export function refOfItem(rows: readonly CodeRef[], id: string, item: string): CodeRef | null {
-  return rows.find((r) => r.ref === id && refItem(r) === item) ?? null;
-}
-
-/**
- * (spec 000071): the lines around a reference as a fenced code block, with line
- * numbers. The common indent goes, so a deep line still fits. Each line starts with its number,
- * so no line of the code can close the fence.
- */
-export function codeExcerpt(ref: Pick<CodeRef, 'from' | 'context'>): string {
-  const filled = ref.context.filter((l) => l.trim());
-  const indent = filled.length
-    ? Math.min(...filled.map((l) => l.length - l.trimStart().length))
-    : 0;
-  const width = String(ref.from + ref.context.length - 1).length;
-  const lines = ref.context.map(
-    (l, i) => `${String(ref.from + i).padStart(width)}  ${l.slice(indent)}`,
-  );
-  return '```\n' + lines.join('\n') + '\n```';
-}
-
 /**
  * A link to a file, a folder or a line on the forge at the commit SHA of the source
  * (spec 000017, 000020, 000022, 000024, 000025).

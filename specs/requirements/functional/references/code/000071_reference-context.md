@@ -2,7 +2,7 @@
 id: "000071"
 title: A broken reference shows its lines
 kind: functional
-status: approved
+status: removed
 owner: frederikbeimgraben
 updated: 2026-11-06
 tests:

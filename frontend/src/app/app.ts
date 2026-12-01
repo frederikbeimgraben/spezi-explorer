@@ -4,9 +4,11 @@ import { ThemeService } from '@stupa-makers/ui-kit';
 import { FrameworkShellComponent } from '@stupa-makers/ui-kit/shell';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
-import { CURRENT, FRAME_ACTIONS, LOGIN, LOG_IN, PERSON } from './shell-state';
+import { keepLast } from './last-repo';
+import { CURRENT, FRAME_ACTIONS, LOGIN, LOG_IN, PERSON, SEARCH } from './shell-state';
 import { SourceSheetComponent } from './source.component';
 import { AuthService } from './source/auth.service';
+import type { PickerRepo } from './source/repos';
 import { SourceService } from './source/source.service';
 
 /**
@@ -41,6 +43,18 @@ export class App {
       const user = this.auth.user();
       PERSON.set(user ? { name: user.login, principalId: user.avatarUrl } : null);
     });
+    // (spec 000008): the browser keeps the repository that loaded last.
+    effect(() => {
+      const catalog = this.data.catalog();
+      if (catalog) keepLast(catalog.source);
+    });
+    // (spec 000003): the search loads the repositories of the user once per login.
+    let repos: { token: string | null; list: Promise<readonly PickerRepo[]> } | null = null;
+    SEARCH.repos = () => {
+      const token = this.auth.currentToken();
+      if (repos?.token !== token) repos = { token, list: this.source.pickerRepos() };
+      return repos.list;
+    };
     LOGIN.set(this.auth.clientId !== null);
     FRAME_ACTIONS.logout = () => this.logout();
     // (spec 000007): a push to the default branch shows without a reload.

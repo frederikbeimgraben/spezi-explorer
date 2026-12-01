@@ -139,15 +139,6 @@ describe('pages', () => {
     expect(screen.getAllByText('Host not supported').length).toBeGreaterThan(0);
   });
 
-  it('references: both groups, the code and the spec of a reference (spec 000021, 000071)', async () => {
-    const harness = await open(`${BASE}/references:000099/src/a.ts/8`);
-    expect(screen.getAllByText('Ohne Spec').length).toBeGreaterThan(0);
-    expect(screen.getByText('Mit Spec')).toBeTruthy();
-    expect(screen.getByText('Zeile 8')).toBeTruthy();
-    await open(`${BASE}/references:000004/src/a.ts/3`, harness);
-    expect(screen.getAllByText('A source is a repository and a ref').length).toBeGreaterThan(0);
-  });
-
   it('issues: the errors first, each with a link to its line (spec 000116)', async () => {
     await open(`${BASE}/issues`);
     expect(screen.getAllByText('Fehler').length).toBeGreaterThan(0);

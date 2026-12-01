@@ -2,7 +2,7 @@
 id: "000072"
 title: The search finds rule ID and path of a reference
 kind: functional
-status: approved
+status: removed
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:

@@ -108,12 +108,6 @@ describe('catalog', () => {
     expect(rule('000004').codeRefs.map((r) => r.line)).toEqual([3]);
   });
 
-  it('referenceContext: four lines before and after a reference (spec 000071)', () => {
-    const broken = catalog.codeRefs[1];
-    expect(broken.from).toBe(4);
-    expect(broken.context).toHaveLength(7);
-  });
-
   it('issues: the errors come first, then the warnings (spec 000116)', () => {
     const all = issues(catalog.report);
     const firstWarning = all.findIndex((f) => f.level === 'warning');

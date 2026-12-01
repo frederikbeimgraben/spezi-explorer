@@ -3,9 +3,10 @@ import type { DataService } from './data.service';
 
 /**
  * The state of a page before its data: loading, or the state of a failed load
- * (spec 000005, 000034, 000108, 000109, 000110, 000125).
+ * (spec 000005, 000008, 000034, 000108, 000109, 000110, 000125).
  */
 export function sourceState<T>(data: DataService, t: (key: string) => string): LoadState<T> | null {
+  if (data.place() === null) return { state: 'empty', heading: t('chooseRepo'), icon: 'search' };
   const failure = data.failure();
   if (failure === null) return data.catalog() ? null : { state: 'loading' };
   switch (failure.state) {

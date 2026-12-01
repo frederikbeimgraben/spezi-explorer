@@ -15,8 +15,6 @@ import { sectionsOf, schemaPath } from './spezi/sections';
 
 /** The largest file that the reference search reads, in bytes (spec 000034). */
 export const MAX_SCAN_BYTES = 1_000_000;
-/** The lines before and after a reference (spec 000071). */
-export const CONTEXT_LINES = 4;
 
 export interface PathRef {
   readonly path: string;
@@ -55,9 +53,6 @@ export interface CodeRef {
   readonly path: string;
   readonly line: number;
   readonly text: string;
-  /** The number of the first line of `context`. */
-  readonly from: number;
-  readonly context: readonly string[];
 }
 
 /** One rule of the source: a spec of the project or a rule of an upstream copy. */
@@ -313,7 +308,7 @@ function codeFiles(project: Project): string[] {
   );
 }
 
-/** Each reference in the code files of `code_dirs`, in path order (spec 000019, 000071). */
+/** Each reference in the code files of `code_dirs`, in path order (spec 000019). */
 export function codeRefs(project: Project, scope: Scope): CodeRef[] {
   const exact = new RegExp(`^${ITEM.source}$`);
   return codeFiles(project).flatMap((path) => {
@@ -330,15 +325,12 @@ export function codeRefs(project: Project, scope: Scope): CodeRef[] {
       .filter((i) => exact.test(i.text))
       .map((i): CodeRef => {
         const line = lineOf(i.start);
-        const from = Math.max(1, line - CONTEXT_LINES);
         return {
           ref: i.text,
           target: resolve(i.text, '', scope),
           path,
           line,
           text: lines[line - 1].trim().slice(0, 200),
-          from,
-          context: lines.slice(from - 1, line + CONTEXT_LINES),
         };
       });
   });

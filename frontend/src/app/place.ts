@@ -5,10 +5,10 @@
 import { knownHost, type Host, type RepoId } from './source/forge';
 
 /** A page of the explorer. */
-export type Page = 'specs' | 'references' | 'issues' | 'structures';
+export type Page = 'specs' | 'issues' | 'structures';
 
 /** The pages, in the order of the rail (spec 000106). */
-export const PAGES: readonly Page[] = ['specs', 'references', 'issues', 'structures'];
+export const PAGES: readonly Page[] = ['specs', 'issues', 'structures'];
 
 /** One place of the explorer: a repository, a ref, a page and an open object. */
 export interface Place extends RepoId {
@@ -83,18 +83,12 @@ export function parsePlace(url: string): Place | null {
     : { ...top, id: tail[1], item };
 }
 
-function itemPart(page: Page, item: string): string {
-  return page === 'references'
-    ? item.split('/').map(encodeURIComponent).join('/')
-    : encodeURIComponent(item);
-}
-
 /** The URL path of a place (spec 000009). The page `specs` is the default, so the path leaves it out. */
 export function placeUrl(place: Place): string {
   const ref = place.ref === null ? '' : `@${encodeURIComponent(place.ref)}`;
   const page = place.ref !== null && place.page !== 'specs' ? `/${place.page}` : '';
   const id = place.id === null ? '' : `:${place.id}`;
-  const item = place.id !== null && place.item !== null ? `/${itemPart(place.page, place.item)}` : '';
+  const item = place.id !== null && place.item !== null ? `/${encodeURIComponent(place.item)}` : '';
   return `/${place.host}/${place.owner}/${place.repo}${ref}${page}${id}${item}`;
 }
 

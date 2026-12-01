@@ -14,12 +14,10 @@ import { ExplorerComponent } from './explorer.component';
 import { translate } from './i18n';
 import { IssuesComponent } from './issues.component';
 import { PLACE, parsePlace, placeSegments, placeUrl, segmentsPlace } from './place';
-import { RefDetailComponent } from './ref-detail.component';
-import { RefsComponent } from './refs.component';
+import { lastUrl } from './last-repo';
 import { LOG_IN } from './shell-state';
 import { AuthService } from './source/auth.service';
 import { SpecDetailComponent } from './spec-detail.component';
-import { StartComponent } from './start.component';
 import { UmlComponent } from './uml.component';
 import { UmlElementComponent } from './uml-element.component';
 
@@ -63,7 +61,7 @@ const SOURCE = `${PLACE}/:host/:owner/:repo/:ref`;
 /**
  * The last route. A link of the rail is a text path, and the router splits it at each `/`
  * without the URL serializer, so the routes do not match it. This route reads the path again
- * as a URL form of spec 000009. Any other path goes to the start page (spec 000008).
+ * as a URL form of spec 000009. Any other path goes to `/` (spec 000008).
  */
 export const outerForm: RedirectFunction = ({ url }) => {
   const path = '/' + url.map((s) => s.path).join('/');
@@ -71,7 +69,22 @@ export const outerForm: RedirectFunction = ({ url }) => {
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', title: title('start'), component: StartComponent, data: FOCUS },
+  // (spec 000008): no start page. `/` opens the last repository, or the empty page `Specs`
+  // with the hint to the search.
+  {
+    path: '',
+    pathMatch: 'full',
+    canActivate: [
+      () => {
+        const last = lastUrl();
+        return last === null ? true : inject(Router).parseUrl(last);
+      },
+    ],
+    title: title('specs'),
+    component: ExplorerComponent,
+    data: PAGE,
+    children: [{ path: '', component: ListNoneComponent }],
+  },
   {
     path: `${SOURCE}/specs`,
     title: title('specs'),
@@ -80,16 +93,6 @@ export const routes: Routes = [
     children: [
       { path: '', component: ListNoneComponent },
       { path: ':id', component: SpecDetailComponent, data: FOCUS },
-    ],
-  },
-  {
-    path: `${SOURCE}/references`,
-    title: title('refs'),
-    component: RefsComponent,
-    data: PAGE,
-    children: [
-      { path: '', component: ListNoneComponent },
-      { path: ':id/:item', component: RefDetailComponent, data: FOCUS },
     ],
   },
   {

@@ -2,7 +2,7 @@
 id: "000095"
 title: The page Structures shows the structure specs
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
@@ -20,7 +20,7 @@ scope:
 
 # The page Structures shows the structure specs
 
-The navigation must have the entry `Structures` next to `Specs` and `References`. The page must list the specs below `specs/structures/` at the selected ref, grouped by area and topic and sorted by number. When the ref has no structure spec, the page must show the empty state `No structures`.
+The navigation must have the entry `Structures` next to `Specs` and `Issues`. The page must list the specs below `specs/structures/` at the selected ref, grouped by area and topic and sorted by number. When the ref has no structure spec, the page must show the empty state `No structures`.
 
 Reason: The model of the app belongs to the same ref as its rules, so the reader picks both with one repository and ref picker.
 
