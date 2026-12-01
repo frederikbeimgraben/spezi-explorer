@@ -53,7 +53,7 @@ specs/
 | [000026](/specs/requirements/functional/references/specs/000026_spec-mentions.md) | The detail lists the specs that name each other | approved |
 | [000104](/specs/requirements/functional/references/specs/000104_protocol-links.md) | The detail lists the protocols of a rule and the rules of a protocol | approved |
 | [000105](/specs/requirements/functional/references/specs/000105_other-repository.md) | A reference to a different repository opens that repository | approved |
-| [000109](/specs/requirements/functional/sources/access/000109_login-when-needed.md) | The login comes only when the source needs it | draft |
+| [000109](/specs/requirements/functional/sources/access/000109_login-when-needed.md) | The login comes only when the source needs it | approved |
 | [000108](/specs/requirements/functional/sources/hosts/000108_forges.md) | The explorer reads GitHub, GitLab and Codeberg | draft |
 | [000004](/specs/requirements/functional/sources/refs/000004_ref-kinds.md) | A source is a repository and a ref | approved |
 | [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | draft |
