@@ -2,7 +2,7 @@
 id: "000003"
 title: The repository picker puts the repositories of the user first
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
