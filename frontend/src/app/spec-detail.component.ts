@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   ColumnsComponent,
   NoteComponent,
@@ -22,11 +22,12 @@ import {
   ScreenSheetDirective,
 } from '@stupa-makers/ui-kit/screens';
 import { withBadges } from './badges';
-import { shownStatus, type Mention, type PathRef, type Rule } from './catalog';
+import { shownStatus, structureOf, type Mention, type PathRef, type Rule } from './catalog';
 import { DataService } from './data.service';
 import { STATUS_KIND } from './explorer.component';
 import { I18n } from './i18n';
 import { schemaFields } from './model';
+import { StructureDiagramComponent } from './structure-diagram.component';
 import { elementsForRule } from './structures';
 
 /**
@@ -52,6 +53,12 @@ const empty = (heading: string): LoadState<readonly ListRow[]> => ({
 const rowsOr = (rows: readonly ListRow[], heading: string): LoadState<readonly ListRow[]> =>
   rows.length ? { state: 'ready', data: rows } : empty(heading);
 
+/** The rule text before and after the first Mermaid block, or the whole text. */
+export function splitDiagram(body: string, draw: boolean): { before: string; after: string | null } {
+  const m = draw ? /^(`{3,}|~{3,})\s*mermaid[^\n]*\n[\s\S]*?^\1[ \t]*$\n?/m.exec(body) : null;
+  return m ? { before: body.slice(0, m.index), after: body.slice(m.index + m[0].length) } : { before: body, after: null };
+}
+
 @Component({
   selector: 'app-spec-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,6 +72,7 @@ const rowsOr = (rows: readonly ListRow[], heading: string): LoadState<readonly L
     ScreenBodyDirective,
     ScreenSheetDirective,
     SectionComponent,
+    StructureDiagramComponent,
     TableComponent,
   ],
   template: `
@@ -98,11 +106,22 @@ const rowsOr = (rows: readonly ListRow[], heading: string): LoadState<readonly L
             <ng-container ngProjectAs="[main]">
               <app-section [heading]="t('rule')" [hideHeading]="true">
                 <app-markdown-view
-                  [src]="body()"
+                  [src]="parts().before"
                   [headingOffset]="2"
                   [imageSrc]="null"
                   [mailto]="false"
                 />
+                @if (structure(); as st) {
+                  @if (parts().after !== null) {
+                    <app-structure-diagram [structure]="st" (pick)="pick(st.rule.id, $event)" />
+                    <app-markdown-view
+                      [src]="parts().after ?? ''"
+                      [headingOffset]="2"
+                      [imageSrc]="null"
+                      [mailto]="false"
+                    />
+                  }
+                }
               </app-section>
               @if (s.schema != null) {
                 <app-record-section [heading]="t('schema')" [level]="3" [rows]="schemaFile()" />
@@ -157,6 +176,7 @@ const rowsOr = (rows: readonly ListRow[], heading: string): LoadState<readonly L
 })
 export class SpecDetailComponent {
   readonly data = inject(DataService);
+  private readonly router = inject(Router);
   private readonly i18n = inject(I18n);
   readonly t = this.i18n.t;
   /** The rule ID from the URL. */
@@ -172,6 +192,16 @@ export class SpecDetailComponent {
     const scope = this.data.catalog()?.scope;
     return s && scope ? withBadges(s.body, s.repo, scope).replace(/^\s*# [^\n]*\n/, '') : '';
   });
+  /** The structure of a structure spec, or null (spec 000096). */
+  readonly structure = computed(() => {
+    const s = this.spec();
+    return s?.kind === 'structure' ? structureOf(s) : null;
+  });
+  /**
+   * The rule text around the Mermaid block of a structure: the page draws the block in its
+   * place (spec 000096). `after` is null when the text has no drawing.
+   */
+  readonly parts = computed(() => splitDiagram(this.body(), this.structure() !== null));
   readonly statusKind = computed<StatusKind>(() => STATUS_KIND[this.status()] ?? 'muted');
   readonly updated = computed(() => {
     const d = this.spec()?.updated ?? '';
@@ -366,5 +396,10 @@ export class SpecDetailComponent {
   onAction(key: string): void {
     const s = this.spec();
     if (key === 'open' && s) window.open(this.data.blob(s.file), '_blank', 'noopener');
+  }
+
+  /** A click on a box opens the element on the page `Structures` (spec 000098). */
+  pick(id: string, name: string): void {
+    void this.router.navigate(this.data.link('structures', id, name));
   }
 }

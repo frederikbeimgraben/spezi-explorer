@@ -11,10 +11,14 @@ tests:
   - "frontend/src/app/uml-layout.elk.spec.ts:elkLayout.layoutUml"
   - "frontend/src/app/pages.spec.ts:pages.uml"
   - "frontend/src/app/uml.spec.ts:uml.mermaidGraph"
+  - "frontend/src/app/uml.spec.ts:uml.statePoints"
+  - "frontend/src/app/spec-detail.component.spec.ts:SpecDetailComponent.specDiagram"
 implementation:
   - frontend/src/app/uml-layout.ts
   - frontend/src/app/uml.ts
   - frontend/src/app/structures.ts
+  - frontend/src/app/structure-diagram.component.ts
+  - frontend/src/app/spec-detail.component.ts
   - frontend/src/styles.scss
 scope:
   - frontend

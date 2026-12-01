@@ -67,4 +67,17 @@ describe('uml', () => {
     expect(rows[0].outgoing.map((e) => edgeLabel('classes', e))).toEqual(['uses']);
     expect(rows[1].incoming).toHaveLength(1);
   });
+
+  it('statePoints: a point [*] of a state diagram is a dot without its Mermaid ID (spec 000096)', () => {
+    const graph = {
+      nodes: [{ id: 'root_start', name: 'root_start' }, { id: 'draft', name: 'draft' }, { id: 'root_end', name: 'root_end' }],
+      edges: [{ from: 'root_start', to: 'draft', label: '' }, { from: 'draft', to: 'root_end', label: '' }],
+    };
+    expect(umlData('T', graph, new Map(), true).elements.map((e) => [e.name, !!e.point])).toEqual([
+      ['', true],
+      ['draft', false],
+      ['', true],
+    ]);
+    expect(umlData('T', graph, new Map()).elements.every((e) => !e.point)).toBe(true);
+  });
 });

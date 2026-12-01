@@ -25,6 +25,8 @@ export interface UmlElement {
   build?: string;
   networks?: string[];
   initial?: boolean;
+  /** A start or end point `[*]` of a state diagram: a dot without a name. */
+  point?: boolean;
 }
 
 export interface UmlEdge {
@@ -162,12 +164,23 @@ export function drawingKind(diagramKind: string): UmlKind {
   return diagramKind === 'state' ? 'state' : diagramKind === 'component' || diagramKind === 'sequence' ? 'components' : 'classes';
 }
 
-/** The data of the drawing of a Mermaid graph, with the paths of the element table. */
-export function umlData(title: string, graph: Graph, paths: ReadonlyMap<string, string>): UmlData {
+/** Mermaid names the points `[*]` of a state diagram `<parent>_start` and `<parent>_end`. */
+const POINT = /_(start|end)$/;
+
+/**
+ * The data of the drawing of a Mermaid graph, with the paths of the element table. In a state
+ * diagram, a point `[*]` is a dot and not a box with its Mermaid ID.
+ */
+export function umlData(title: string, graph: Graph, paths: ReadonlyMap<string, string>, state = false): UmlData {
+  const point = (id: string, name: string): boolean => state && name === id && POINT.test(id);
   return {
     view: title,
     title,
-    elements: graph.nodes.map((n) => ({ id: n.id, name: n.name, path: paths.get(n.id) ?? paths.get(n.name) ?? '-' })),
+    elements: graph.nodes.map((n) =>
+      point(n.id, n.name)
+        ? { id: n.id, name: '', path: '-', point: true }
+        : { id: n.id, name: n.name, path: paths.get(n.id) ?? paths.get(n.name) ?? '-' },
+    ),
     edges: graph.edges.map((e) => ({ from: e.from, to: e.to, label: e.label })),
   };
 }
