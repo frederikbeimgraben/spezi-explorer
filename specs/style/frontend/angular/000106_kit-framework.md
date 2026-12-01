@@ -16,7 +16,7 @@ scope:
 
 # The frontend runs on the ui-kit framework
 
-The frontend must start the ui-kit framework with `provideFramework`. It must show the `app-framework-shell`. Every list page must be a `app-list-detail-screen`. Every detail must be a `app-detail-screen`. After the login, the shell must show the rail with the person: the login name, the avatar of GitHub and `Abmelden`. Without a login, the rail must show `Anmelden`.
+The frontend must start the ui-kit framework with `provideFramework`. It must show the `app-framework-shell`. Every list page must be a `app-list-detail-screen`. Every detail must be a `app-detail-screen`. After the login, the shell must show the rail with the person: the login name, the avatar of GitHub and `Log out`. Without a login, the rail must show `Log in`.
 
 Reason: STUPA-Workflow builds its pages on the same framework (ui-kit 002200), so both apps look and behave the same, and a kit change reaches both.
 

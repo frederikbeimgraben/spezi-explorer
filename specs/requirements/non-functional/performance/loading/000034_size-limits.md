@@ -18,7 +18,7 @@ scope:
 
 # Large trees and files are refused
 
-The app must show the state `Zu groß` when the forge cuts the tree of a commit. It must not search a file larger than 1 MB for references.
+The app must show the state `Too large` when the forge cuts the tree of a commit. It must not search a file larger than 1 MB for references.
 
 Reason: A large repository must not block the browser.
 

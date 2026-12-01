@@ -25,7 +25,7 @@ scope:
 
 # The page Structures shows the structure specs
 
-The navigation must have the entry `Strukturen` next to `Specs` and `Verweise`. The page must list the specs below `specs/structures/` at the selected ref, grouped by area and topic and sorted by number. When the ref has no structure spec, the page must show the empty state `Keine Strukturen`.
+The navigation must have the entry `Structures` next to `Specs` and `References`. The page must list the specs below `specs/structures/` at the selected ref, grouped by area and topic and sorted by number. When the ref has no structure spec, the page must show the empty state `No structures`.
 
 Reason: The model of the app belongs to the same ref as its rules, so the reader picks both with one repository and ref picker.
 

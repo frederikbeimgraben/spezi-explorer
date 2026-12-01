@@ -12,7 +12,7 @@ scope:
 
 # The user token stays in sessionStorage
 
-The app must keep the user token only in `sessionStorage`. It must not write the token to `localStorage`, IndexedDB, a cookie or a URL. `Abmelden` must delete the token.
+The app must keep the user token only in `sessionStorage`. It must not write the token to `localStorage`, IndexedDB, a cookie or a URL. `Log out` must delete the token.
 
 Reason: The token goes away with the tab, and a reload keeps the login.
 

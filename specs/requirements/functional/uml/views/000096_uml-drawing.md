@@ -23,7 +23,7 @@ scope:
 
 The page must draw the Mermaid block of the section `## Diagram` as an SVG diagram. The app must bundle Mermaid. It must not load Mermaid from a different host. Mermaid must run with `securityLevel: 'strict'`. The diagram must use the colour tokens of ui-kit, so it follows light, dark and very high contrast.
 
-The diagram must zoom with the buttons `+`, `−` and `Einpassen`, with the keyboard and with the mouse wheel. It must move by drag.
+The diagram must zoom with the buttons `+`, `−` and `Fit`, with the keyboard and with the mouse wheel. It must move by drag.
 
 Reason: The kit writes structures in Mermaid (spec github.com/frederikbeimgraben/spezi:000187). The strict level stops a diagram of a foreign repository from running a script.
 

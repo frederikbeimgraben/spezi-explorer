@@ -2,9 +2,9 @@
 id: "000014"
 title: A file with a format error stays in the list
 kind: functional
-status: approved
+status: draft
 owner: frederikbeimgraben
-updated: 2026-11-24
+updated: 2026-12-01
 tests:
   - "backend/tests/test_specindex.py:test_format_error"
   - "backend/tests/test_specindex.py:test_format_error_rules"
@@ -20,7 +20,7 @@ scope:
 
 # A file with a format error stays in the list
 
-A file that breaks the spec format must stay in the list with the status `Fehler`. Its detail
+A file that breaks the spec format must stay in the list with the status `Error`. Its detail
 must show each violation.
 
 Reason: A hidden file looks like a missing rule.

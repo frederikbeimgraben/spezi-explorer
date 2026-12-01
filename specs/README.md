@@ -43,25 +43,25 @@ specs/
 | [000116](/specs/requirements/functional/issues/page/000116_issues-page.md) | The page Issues lists the errors and warnings of the check | approved |
 | [000019](/specs/requirements/functional/references/code/000019_section-references.md) | The detail lists the code references | approved |
 | [000020](/specs/requirements/functional/references/code/000020_line-link.md) | A code reference links to its line | approved |
-| [000021](/specs/requirements/functional/references/code/000021_references-page.md) | The page Verweise lists every reference and filters by spec | approved |
+| [000021](/specs/requirements/functional/references/code/000021_references-page.md) | The page References lists every reference and filters by spec | draft |
 | [000071](/specs/requirements/functional/references/code/000071_reference-context.md) | A broken reference shows its lines | approved |
-| [000072](/specs/requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | approved |
+| [000072](/specs/requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | draft |
 | [000022](/specs/requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | approved |
-| [000023](/specs/requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | approved |
+| [000023](/specs/requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | draft |
 | [000024](/specs/requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | approved |
 | [000025](/specs/requirements/functional/references/paths/000025_scope-paths.md) | The detail lists the scope paths | approved |
 | [000026](/specs/requirements/functional/references/specs/000026_spec-mentions.md) | The detail lists the specs that name each other | approved |
 | [000104](/specs/requirements/functional/references/specs/000104_protocol-links.md) | The detail lists the protocols of a rule and the rules of a protocol | approved |
 | [000105](/specs/requirements/functional/references/specs/000105_other-repository.md) | A reference to a different repository opens that repository | approved |
 | [000109](/specs/requirements/functional/sources/access/000109_login-when-needed.md) | The login comes only when the source needs it | approved |
-| [000108](/specs/requirements/functional/sources/hosts/000108_forges.md) | The explorer reads GitHub, GitLab and Codeberg | approved |
+| [000108](/specs/requirements/functional/sources/hosts/000108_forges.md) | The explorer reads GitHub, GitLab and Codeberg | draft |
 | [000004](/specs/requirements/functional/sources/refs/000004_ref-kinds.md) | A source is a repository and a ref | approved |
-| [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | approved |
+| [000005](/specs/requirements/functional/sources/refs/000005_commit-sha.md) | A commit SHA has 7 to 40 hex characters | draft |
 | [000006](/specs/requirements/functional/sources/refs/000006_resolved-commit.md) | The page shows the commit of the source | approved |
 | [000007](/specs/requirements/functional/sources/refs/000007_branch-refresh.md) | A branch resolves again after 60 seconds | approved |
 | [000008](/specs/requirements/functional/sources/refs/000008_default-source.md) | A URL without a source opens the start page | draft |
 | [000009](/specs/requirements/functional/sources/refs/000009_url-holds-view.md) | The URL holds the source, the page and the open object | approved |
-| [000120](/specs/requirements/functional/sources/refs/000120_current-state.md) | The button Aktueller Stand opens the newest commit | approved |
+| [000120](/specs/requirements/functional/sources/refs/000120_current-state.md) | The button Current state opens the newest commit | draft |
 | [000001](/specs/requirements/functional/sources/repositories/000001_org-allow-list.md) | The explorer reads only repositories of STUPA-MAKERS | removed |
 | [000002](/specs/requirements/functional/sources/repositories/000002_public-only.md) | Private repositories need the login of the user | draft |
 | [000003](/specs/requirements/functional/sources/repositories/000003_repository-picker.md) | The repository picker puts the repositories of the user first | draft |
@@ -77,7 +77,7 @@ specs/
 | [000011](/specs/requirements/functional/specs/list/000011_tree-groups.md) | The list groups by kind, area and topic | approved |
 | [000012](/specs/requirements/functional/specs/list/000012_search.md) | The search finds number, rule ID and title | approved |
 | [000013](/specs/requirements/functional/specs/list/000013_filters.md) | The list filters by status and kind | approved |
-| [000014](/specs/requirements/functional/specs/list/000014_format-error.md) | A file with a format error stays in the list | approved |
+| [000014](/specs/requirements/functional/specs/list/000014_format-error.md) | A file with a format error stays in the list | draft |
 | [000100](/specs/requirements/functional/specs/list/000100_protocol-specs.md) | The list shows the protocol specs | draft |
 | [000101](/specs/requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | draft |
 | [000115](/specs/requirements/functional/specs/list/000115_upstream-rules.md) | The list shows the upstream rules with their origin | draft |
@@ -125,7 +125,7 @@ specs/
 | [000114](/specs/requirements/non-functional/security/login/000114_token-exchange.md) | The server only adds the secret to the token exchange | draft |
 | [000029](/specs/requirements/non-functional/security/network/000029_github-hosts.md) | The server calls only the token endpoint of GitHub | draft |
 | [000030](/specs/requirements/non-functional/security/network/000030_token-server-only.md) | The client secret stays on the server | draft |
-| [000037](/specs/requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and Verweise use list and detail | approved |
+| [000037](/specs/requirements/non-functional/usability/layout/000037_list-detail.md) | The pages Specs and References use list and detail | draft |
 | [000038](/specs/requirements/non-functional/usability/layout/000038_system-theme.md) | The theme follows the system | approved |
 | [000043](/specs/style/backend/python/000043_fastapi.md) | The server is Python with FastAPI | approved |
 | [000041](/specs/style/frontend/angular/000041_ui-kit-only.md) | Pages are built from ui-kit components | approved |

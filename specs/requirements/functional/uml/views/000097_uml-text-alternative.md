@@ -17,7 +17,7 @@ scope:
 
 # Each structure has a list with the same content
 
-Each structure must have the segments `Diagramm` and `Liste`. The list must show the table of the section `## Elements` with element, path and meaning. A screen reader and the keyboard must reach every element in the list. The SVG diagram must have a text name. It must point to the list.
+Each structure must have the segments `Diagram` and `List`. The list must show the table of the section `## Elements` with element, path and meaning. A screen reader and the keyboard must reach every element in the list. The SVG diagram must have a text name. It must point to the list.
 
 Reason: A diagram alone is not a text alternative (WCAG 2.2 1.1.1), and a large diagram is hard to read on a phone.
 
