@@ -2,7 +2,7 @@
 id: "000010"
 title: The list shows every spec file
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:

@@ -73,7 +73,7 @@ specs/
 | [000102](/specs/requirements/functional/specs/detail/000102_protocol-head.md) | The detail of a protocol spec shows version and media type | approved |
 | [000103](/specs/requirements/functional/specs/detail/000103_protocol-schema.md) | The detail shows the schema as a field table and as raw JSON | approved |
 | [000117](/specs/requirements/functional/specs/detail/000117_reference-badges.md) | A reference in the spec text shows as a link badge | approved |
-| [000010](/specs/requirements/functional/specs/list/000010_every-spec-file.md) | The list shows every spec file | draft |
+| [000010](/specs/requirements/functional/specs/list/000010_every-spec-file.md) | The list shows every spec file | approved |
 | [000011](/specs/requirements/functional/specs/list/000011_tree-groups.md) | The list groups by kind, area and topic | approved |
 | [000012](/specs/requirements/functional/specs/list/000012_search.md) | The search finds number, rule ID and title | approved |
 | [000013](/specs/requirements/functional/specs/list/000013_filters.md) | The list filters by status and kind | approved |
