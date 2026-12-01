@@ -2,7 +2,7 @@
 id: "000095"
 title: The page Structures shows the structure specs
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
