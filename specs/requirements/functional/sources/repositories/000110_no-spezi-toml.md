@@ -2,7 +2,7 @@
 id: "000110"
 title: A repository without spezi.toml shows a hint
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null

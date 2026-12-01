@@ -61,7 +61,7 @@ specs/
 | [000001](requirements/functional/sources/repositories/000001_org-allow-list.md) | The explorer reads only repositories of STUPA-MAKERS | removed |
 | [000002](requirements/functional/sources/repositories/000002_public-only.md) | Private repositories need the login of the user | approved |
 | [000003](requirements/functional/sources/repositories/000003_repository-picker.md) | The repository picker puts the repositories of the user first | approved |
-| [000110](requirements/functional/sources/repositories/000110_no-spezi-toml.md) | A repository without spezi.toml shows a hint | draft |
+| [000110](requirements/functional/sources/repositories/000110_no-spezi-toml.md) | A repository without spezi.toml shows a hint | approved |
 | [000015](requirements/functional/specs/detail/000015_front-matter.md) | The detail shows the front matter | approved |
 | [000016](requirements/functional/specs/detail/000016_body.md) | The detail renders the rule text | approved |
 | [000017](requirements/functional/specs/detail/000017_file-link.md) | The detail links to the spec file | draft |
