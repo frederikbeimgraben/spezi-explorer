@@ -47,7 +47,7 @@ specs/
 | [000071](/specs/requirements/functional/references/code/000071_reference-context.md) | A broken reference shows its lines | approved |
 | [000072](/specs/requirements/functional/references/code/000072_reference-search.md) | The search finds rule ID and path of a reference | draft |
 | [000022](/specs/requirements/functional/references/paths/000022_implementation-paths.md) | The detail lists the implementation paths | approved |
-| [000023](/specs/requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | draft |
+| [000023](/specs/requirements/functional/references/paths/000023_not-implemented.md) | A spec without implementation shows it | approved |
 | [000024](/specs/requirements/functional/references/paths/000024_tests.md) | The detail lists the tests | approved |
 | [000025](/specs/requirements/functional/references/paths/000025_scope-paths.md) | The detail lists the scope paths | approved |
 | [000026](/specs/requirements/functional/references/specs/000026_spec-mentions.md) | The detail lists the specs that name each other | approved |
