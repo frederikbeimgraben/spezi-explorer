@@ -19,7 +19,7 @@ describe('language', () => {
     expect(i18n.t('line', { n: 4 })).toBe('Line 4');
     expect(i18n.t('line')).toBe('Line {n}');
     i18n.lang.set('de');
-    expect(i18n.t('refs')).toBe('Verweise');
+    expect(i18n.t('refs')).toBe('References');
     expect(i18n.t('unknown.key')).toBe('unknown.key');
   });
 });

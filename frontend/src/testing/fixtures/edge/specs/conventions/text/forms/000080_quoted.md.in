@@ -1,0 +1,15 @@
+---
+id: "000080"
+title: "A quoted title: with a colon"
+kind: convention
+status: "approved"
+owner: someone
+updated: "2026-10-01"
+implementation: ~
+scope:
+  - spezi.toml
+---
+
+# A quoted title: with a colon
+
+A title must be clear.

@@ -1,0 +1,15 @@
+forge = "github"
+base_ref = "origin/main"
+code_dirs = ["src", "tests"]
+code_suffixes = [".py", ".ts"]
+max_elements = 25
+ste = true
+own = []
+repo = "github.com/example/kinds"
+
+[features]
+mcp = false
+agents = true
+claude = false
+ci = false
+skills = false

@@ -1,0 +1,15 @@
+---
+id: "000011"
+title: An own rule
+kind: workflow
+status: approved
+owner: someone
+updated: 2026-04-01
+implementation: null
+scope:
+  - src
+---
+
+# An own rule
+
+The team must review each change.

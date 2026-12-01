@@ -1,0 +1,15 @@
+---
+id: '000040'
+title: Bad date
+kind: functional
+status: draft
+owner: someone
+updated: 1.2.2026
+implementation: null
+scope:
+  - src
+---
+
+# Bad date
+
+The code must follow this rule.

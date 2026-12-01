@@ -1,0 +1,15 @@
+﻿---
+id: "000084"
+title: A file with a BOM
+kind: convention
+status: approved
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A file with a BOM
+
+A file must not start with a BOM.

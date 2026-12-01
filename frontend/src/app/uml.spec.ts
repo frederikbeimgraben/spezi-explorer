@@ -1,131 +1,70 @@
-import type { Spec } from './model';
-import {
-  attributeText,
-  biggestModule,
-  classModules,
-  elementLines,
-  elementsForSpec,
-  filterClasses,
-  kindOf,
-  specsForPath,
-  umlRows,
-  viewLabel,
-  type UmlData,
-  type UmlView,
-} from './uml';
+import { demoCatalog } from '../testing/demo';
+import { elementsForRule, graphOf, groupStructures, pathCovers, rulesForPath } from './structures';
+import { drawingKind, edgeLabel, umlData, umlRows } from './uml';
 
-function spec(id: string, implementation: string[] | null): Spec {
-  return {
-    id,
-    num: id.slice(-6),
-    file: `specs/${id}.md`,
-    title: id,
-    kind: 'style',
-    status: 'approved',
-    owner: 'o',
-    updated: '2026-11-11',
-    replacedBy: null,
-    tests: [],
-    implementation: implementation?.map((path) => ({ path, exists: true })) ?? null,
-    scope: [],
-    body: '',
-    errors: [],
-    codeRefs: [],
-    mentions: [],
-    mentionedBy: [],
-    replaces: [],
-    version: null,
-    mediaType: null,
-    schema: null,
-    schemaFile: null,
-    protocols: [],
-    usedBy: [],
-  };
-}
-
-const CLASSES: UmlData = {
-  view: 'classes',
-  title: 'Database models',
-  elements: [
-    { id: 'Vote', name: 'Vote', path: 'backend/app/modules/voting/models.py', module: 'voting', attributes: [{ name: 'id', type: 'UUID', primaryKey: true, nullable: false }] },
-    { id: 'Ballot', name: 'Ballot', path: 'backend/app/modules/voting/models.py', module: 'voting', attributes: [{ name: 'note', type: 'TEXT', nullable: true }] },
-    { id: 'Meeting', name: 'Meeting', path: 'backend/app/modules/meetings/models.py', module: 'meetings' },
-    { id: 'Ticket', name: 'Ticket', path: 'backend/app/modules/tickets/models.py', module: 'tickets' },
-  ],
-  edges: [
-    { from: 'Ballot', to: 'Vote', column: 'vote_id', multiplicity: '*' },
-    { from: 'Vote', to: 'Meeting', column: 'meeting_id', multiplicity: '*' },
-  ],
-};
-
-const view = (key: string, data: UmlData | null = CLASSES): UmlView => ({ key, file: `specs/uml/${key}.json`, data, errors: [] });
+const catalog = demoCatalog();
 
 describe('uml', () => {
-  it('kindOf: a file without a fixed name is a state view (spec 000095)', () => {
-    expect(kindOf(view('components'))).toBe('components');
-    expect(kindOf(view('vote-status'))).toBe('state');
-    const t = (k: string): string => `T:${k}`;
-    expect(viewLabel(view('classes'), t)).toBe('T:uml.classes');
-    expect(viewLabel(view('vote-status', { ...CLASSES, title: 'Vote' }), t)).toBe('Vote');
+  it('specsForPath: the rules whose implementation holds the path or a folder above it (spec 000098)', () => {
+    expect(rulesForPath(catalog.rules, 'src/a.ts').map((r) => r.id)).toEqual(['000004', '000007', '000010', '000020']);
+    expect(rulesForPath(catalog.rules, '-')).toEqual([]);
+    expect(pathCovers('src/', 'src/a.ts')).toBe(true);
+    expect(pathCovers('sr', 'src/a.ts')).toBe(false);
   });
 
-  it('filterClasses: one module and the classes linked to it (spec 000096)', () => {
-    const shown = filterClasses(CLASSES, 'voting');
-    expect(shown.elements.map((e) => e.id)).toEqual(['Vote', 'Ballot', 'Meeting']);
-    expect(shown.edges).toHaveLength(2);
-    expect(filterClasses(CLASSES, '')).toBe(CLASSES);
-    expect(classModules(CLASSES)).toEqual(['meetings', 'tickets', 'voting']);
-    expect(biggestModule(CLASSES)).toBe('voting');
+  it('elementsForSpec: the elements below a path of the implementation of a rule (spec 000099)', () => {
+    const hits = elementsForRule(catalog.structures, catalog.byId.get('000007')!);
+    expect(hits.map((h) => [h.structure.rule.id, h.element.name])).toEqual([['000020', 'Project']]);
+    expect(elementsForRule(catalog.structures, catalog.byId.get('000005')!)).toEqual([]);
   });
 
-  it('umlRows: each element with the lines at it (spec 000097)', () => {
-    const rows = umlRows('classes', CLASSES);
-    expect(rows.map((r) => r.element.id)).toEqual(['Ballot', 'Meeting', 'Ticket', 'Vote']);
-    const vote = rows.find((r) => r.element.id === 'Vote');
-    expect(vote?.outgoing.map((e) => e.to)).toEqual(['Meeting']);
-    expect(vote?.incoming.map((e) => e.from)).toEqual(['Ballot']);
-    expect(vote?.lines).toEqual(['id: UUID {PK}']);
-    const layered = umlRows('components', {
-      view: 'components',
-      title: 'M',
-      elements: [
-        { id: 'b', name: 'b', path: 'b', layer: 2 },
-        { id: 'a', name: 'a', path: 'a', layer: 5 },
-      ],
+  it('structureList: groups the structure specs by area and topic, sorted by number (spec 000095)', () => {
+    expect(groupStructures(catalog.structures).map((g) => [g.label, g.structures.map((s) => s.rule.id)])).toEqual([
+      ['model · specs', ['000020']],
+    ]);
+    expect(catalog.structures[0].elements).toEqual([
+      { name: 'Project', path: 'src/a.ts', meaning: 'The project.' },
+      { name: 'Spec', path: '-', meaning: 'One rule.' },
+    ]);
+  });
+
+  it('kindOf: the drawing of each diagram kind of the kit (spec 000096)', () => {
+    expect(['class', 'state', 'sequence', 'entity', 'component'].map(drawingKind)).toEqual([
+      'classes',
+      'state',
+      'components',
+      'classes',
+      'components',
+    ]);
+  });
+
+  it('mermaidGraph: the nodes and lines of the Mermaid data (spec 000096)', () => {
+    const unified = {
+      getData: () => ({
+        nodes: [{ id: 'A', label: '<b>A</b>' }, { id: 'B' }, { id: 'G', isGroup: true }],
+        edges: [{ start: 'A', end: 'B', label: 'uses' }, { start: 'A', end: 'G' }],
+      }),
+    };
+    expect(graphOf('class', unified)).toEqual({
+      nodes: [{ id: 'A', name: 'A' }, { id: 'B', name: 'B' }],
+      edges: [{ from: 'A', to: 'B', label: 'uses' }],
     });
-    expect(layered.map((r) => r.element.id)).toEqual(['b', 'a']);
+    const sequence = {
+      getActorKeys: () => ['a', 'b'],
+      getActor: (id: string) => ({ description: id.toUpperCase() }),
+      getMessages: () => [{ from: 'a', to: 'b', message: 'hello' }, { message: 'note' }],
+    };
+    expect(graphOf('sequence', sequence)).toEqual({
+      nodes: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }],
+      edges: [{ from: 'a', to: 'b', label: 'hello' }],
+    });
   });
 
-  it('attributeText: the text of a box and its lines', () => {
-    expect(attributeText({ name: 'note', type: 'TEXT', nullable: true })).toBe('note: TEXT [0..1]');
-    expect(elementLines('deployment', { id: 'api', name: 'api', path: 'x', build: 'backend', networks: ['a', 'b'] })).toEqual([
-      'build: backend',
-      'networks: a, b',
-    ]);
-    expect(elementLines('deployment', { id: 'db', name: 'db', path: 'x', image: 'postgres:16', networks: ['a'] })).toEqual([
-      'postgres:16',
-    ]);
-    expect(elementLines('components', { id: 'm', name: 'm', path: 'x', layer: 1 })).toEqual([]);
-  });
-
-  it('specsForPath: a spec whose implementation holds the path or a folder above it (spec 000098)', () => {
-    const specs = [
-      spec('S/a/b/000001', ['backend/app/modules/voting']),
-      spec('S/a/b/000002', ['backend/app/modules/voting/models.py']),
-      spec('S/a/b/000003', ['backend/app/modules/votingx']),
-      spec('S/a/b/000004', null),
-    ];
-    expect(specsForPath(specs, 'backend/app/modules/voting/models.py').map((s) => s.id)).toEqual([
-      'S/a/b/000001',
-      'S/a/b/000002',
-    ]);
-  });
-
-  it('elementsForSpec: the elements below the implementation of a spec (spec 000099)', () => {
-    const views = [view('classes'), view('broken', null)];
-    const hits = elementsForSpec(views, spec('S/a/b/000001', ['backend/app/modules/voting/', 'backend']));
-    expect(hits.map((h) => h.element.id)).toEqual(['Vote', 'Ballot']);
-    expect(elementsForSpec(views, spec('S/a/b/000002', ['backend']))).toEqual([]);
-    expect(elementsForSpec(views, spec('S/a/b/000003', null))).toEqual([]);
+  it('umlRows: the list holds each element with its lines (spec 000097)', () => {
+    const data = umlData('T', { nodes: [{ id: 'A', name: 'A' }, { id: 'B', name: 'B' }], edges: [{ from: 'A', to: 'B', label: 'uses' }] }, new Map([['A', 'src/a.ts']]));
+    expect(data.elements.map((e) => e.path)).toEqual(['src/a.ts', '-']);
+    const rows = umlRows('classes', data);
+    expect(rows[0].outgoing.map((e) => edgeLabel('classes', e))).toEqual(['uses']);
+    expect(rows[1].incoming).toHaveLength(1);
   });
 });

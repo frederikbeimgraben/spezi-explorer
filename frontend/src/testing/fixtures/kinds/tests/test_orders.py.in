@@ -1,0 +1,5 @@
+"""The tests of the orders (spec 000001)."""
+
+
+def test_create():
+    """Create an order."""

@@ -1,0 +1,9 @@
+# Prose
+
+This readme has a line break
+inside a sentence. It names the rule 000050 without
+a reference, and (spec 000050) with one.
+
+<!-- spezi:begin -->
+A broken
+marker region.

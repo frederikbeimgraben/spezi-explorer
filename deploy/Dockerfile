@@ -1,4 +1,4 @@
-# The Spec-Explorer as one container: the API and the built frontend on port 8000.
+# The Spezi Explorer as one container: the token exchange and the built app on port 8000.
 # Build from the repository root: docker build -f deploy/Dockerfile .
 # The ui-kit submodule must be checked out (git submodule update --init).
 

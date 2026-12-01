@@ -1,0 +1,21 @@
+---
+id: "000060"
+title: Wrong heads
+kind: structure
+status: approved
+owner: someone
+updated: 2026-03-01
+diagram: class
+implementation: null
+scope:
+  - src
+---
+
+# Wrong heads
+
+The code must agree with the diagram.
+
+## Elements
+
+## Diagram
+

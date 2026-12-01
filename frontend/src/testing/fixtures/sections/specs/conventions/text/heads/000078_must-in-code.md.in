@@ -1,0 +1,21 @@
+---
+id: "000078"
+title: Must in code
+kind: convention
+status: removed
+owner: someone
+updated: 2026-03-01
+
+scope:
+  - src
+---
+
+# Must in code
+
+A text is short, `must`.
+
+```
+must
+```
+
+The word mustard is no rule.

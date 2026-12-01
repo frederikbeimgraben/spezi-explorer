@@ -1,0 +1,10 @@
+base_ref = "main"
+code_dirs = []
+ste = false
+
+[features]
+agents = false
+mcp = false
+claude = false
+ci = false
+skills = false

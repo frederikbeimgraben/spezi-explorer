@@ -5,7 +5,14 @@ kind: functional
 status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
-implementation: null
+tests:
+  - "frontend/src/app/pages.spec.ts:pages.issues"
+  - "frontend/src/app/pages.spec.ts:pages.baseUnchecked"
+  - "frontend/src/app/catalog.spec.ts:catalog.issues"
+  - "frontend/src/app/source/gitview.spec.ts:GitView.baseUnknown"
+implementation:
+  - frontend/src/app/issues.component.ts
+  - frontend/src/app/source/gitview.ts
 scope:
   - frontend
 ---
@@ -14,6 +21,8 @@ scope:
 
 The navigation must have the entry `Issues`. The page must list each error and each warning that `spezi check` gives at the source, with file, line, message and the rule of the check. Errors must come first. Each entry must link to its line on the forge at the commit SHA.
 
-Reason: The reader sees the problems of a repository without a local `spezi check`.
+Some forges have no API for the merge base, for example Codeberg. On such a forge, the app cannot check the numbers that the base branch gave to a different spec (spec github.com/frederikbeimgraben/spezi:000123). Then the page must show a note above the list that this check did not run.
+
+Reason: The reader sees the problems of a repository without a local `spezi check`. The note tells the reader that the list can be shorter than the list of a local `spezi check`.
 
 Test: Unit test of the page, and the comparison with spezi (spec 000118).

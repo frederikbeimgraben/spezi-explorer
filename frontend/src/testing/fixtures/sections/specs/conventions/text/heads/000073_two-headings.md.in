@@ -1,0 +1,18 @@
+---
+id: "000073"
+title: Two headings
+kind: convention
+status: approved
+owner: someone
+updated: 2026-03-01
+
+implementation: null
+scope:
+  - src
+---
+
+# Two headings
+
+## More
+
+A text must be short.

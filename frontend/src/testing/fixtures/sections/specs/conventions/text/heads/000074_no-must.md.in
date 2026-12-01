@@ -1,0 +1,18 @@
+---
+id: "000074"
+title: Without the word
+kind: convention
+status: approved
+owner: someone
+updated: 2026-03-01
+
+implementation: null
+scope:
+  - src
+---
+
+# Without the word
+
+A text is short.
+
+Reason: It must be.

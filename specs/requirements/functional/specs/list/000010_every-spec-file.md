@@ -6,11 +6,10 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_every_spec_file"
+  - "frontend/src/app/catalog.spec.ts:catalog.everySpecFile"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
 scope:
-  - backend
   - frontend
 ---
 

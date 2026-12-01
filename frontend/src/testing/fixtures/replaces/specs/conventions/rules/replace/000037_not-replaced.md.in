@@ -1,0 +1,17 @@
+---
+id: "000037"
+title: Not replaced
+kind: convention
+status: approved
+owner: someone
+updated: 2026-06-01
+replaced_by:
+  - "000036"
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Not replaced
+
+A rule must be clear.

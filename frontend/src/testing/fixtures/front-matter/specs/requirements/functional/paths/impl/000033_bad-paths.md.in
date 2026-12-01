@@ -1,0 +1,21 @@
+---
+id: "000033"
+title: Bad paths
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation:
+  - src/missing.py
+  - ../outside.py
+  - /etc/passwd
+  - src/./app.py
+  - src
+scope:
+  - src/../src
+  - nothing/here
+---
+
+# Bad paths
+
+The code must follow this rule.

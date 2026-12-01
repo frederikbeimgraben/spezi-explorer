@@ -1,0 +1,37 @@
+---
+id: "000016"
+title: A list of references
+kind: convention
+status: approved
+owner: someone
+updated: 2026-04-01
+implementation: null
+scope:
+  - src
+---
+
+# A list of references
+
+A text must name rules the right way (spec 000010).
+
+The next items are wrong: (spec 000999), (spec 000012), (spec 000013) and (spec 000015).
+
+The rules of the copy: (spec github.com/example/rules:000001, github.com/example/rules:000002), (spec github.com/example/rules:000003), (spec github.com/example/rules:000004), (spec github.com/example/rules:000005) and (spec github.com/example/rules:000999).
+
+Old forms: §000010 and § github.com/example/rules:000001 and §C/text/refs/000010.
+
+Bad lists: (spec 000010 and more), (spec 000010,000011), (spec 000010;  000014) and the placeholder (spec <number>).
+
+At a ref: (spec @v1:000020), (spec @v1:000021), (spec @v1:000022), (spec @v1:000023), (spec @v1:000024), (spec @nope:000010) and (spec @work:000014).
+
+Foreign at a ref: (spec github.com/example/rules@v1:000003) and (spec github.com/example/rules@v9:000003).
+
+The long form github.com/example/rules:C/text/style/000001 is wrong in Markdown.
+
+Bare numbers: 000010, 000777, github.com/example/rules:000001, @v1:000020 and 000002.
+
+Code: `(spec 000999)` and the block below do not count.
+
+```
+(spec 000998)
+```

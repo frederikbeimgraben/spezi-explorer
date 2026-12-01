@@ -12,8 +12,8 @@ jobs:
   spezi:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: cachix/install-nix-action@v31
-      - run: nix run github:frederikbeimgraben/spezi/0e3ca75b022e2b4bfbbfe3aa064b398c5ecbcb87 -- check
+      - run: nix run github:frederikbeimgraben/spezi/097dffae3c88a8de0399caedc6dc0a19df08f786 -- check

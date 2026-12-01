@@ -1,0 +1,25 @@
+---
+id: "000036"
+title: Tests
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+tests:
+  - tests/test_app.py
+  - tests/missing.py:test_a
+  - ../tests/test_app.py:test_good
+  - tests/test_app.py:test_good
+  - tests/test_app.py:test_async
+  - tests/test_app.py:TestApp.test_gone
+  - tests/app.spec.ts:checkName
+  - tests/app.spec.ts:check
+  - "tests/test_app.py:9bad"
+implementation: null
+scope:
+  - src
+---
+
+# Tests
+
+The code must follow this rule.

@@ -1,0 +1,15 @@
+---
+id: "000083"
+title: Ünïcödé — the “title”
+kind: convention
+status: approved
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Ünïcödé — the “title”
+
+A title must be UTF-8 (spec 000080).

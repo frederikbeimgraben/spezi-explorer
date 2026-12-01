@@ -1,0 +1,10 @@
+code_dirs = []
+ste = true
+repo = "github.com/example/prose"
+
+[features]
+mcp = false
+agents = false
+claude = false
+ci = false
+skills = false

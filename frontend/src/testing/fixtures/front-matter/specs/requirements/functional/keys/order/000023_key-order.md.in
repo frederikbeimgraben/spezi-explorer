@@ -1,0 +1,15 @@
+---
+id: "000023"
+title: Key order
+status: approved
+kind: functional
+owner: someone
+updated: 2026-02-01
+scope:
+  - src
+implementation: null
+---
+
+# Key order
+
+The code must follow this rule.

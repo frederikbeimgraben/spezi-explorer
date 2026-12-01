@@ -1,0 +1,15 @@
+---
+id: "000007"
+title: The imports are sorted
+kind: style
+status: approved
+owner: someone
+updated: 2026-01-07
+implementation: null
+scope:
+  - src
+---
+
+# The imports are sorted
+
+The imports of a module must be in the order of the alphabet.

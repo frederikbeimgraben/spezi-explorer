@@ -1,0 +1,38 @@
+# Specs
+
+The binding rules of this project. The kind folders of `specs/` hold the rules of the project, `specs/.upstream/` the rules of different repositories and `specs/.templates/` the templates. The command `spezi install` writes this file. Do not change it by hand (spec 000007).
+
+A new spec starts with `spezi new <kind> <area>/<topic> <name> "<title>" --scope <path>` (spec 000008).
+
+## Tree
+
+```
+specs/
+  conventions/
+    text/  refs, status
+  workflow/
+    own/  rules
+  .upstream/
+    github.com/example/rules/
+```
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000010](conventions/text/refs/000010_references.md) | The references | approved |
+| [000016](conventions/text/refs/000016_reference-list.md) | A list of references | approved |
+| [000012](conventions/text/status/000012_removed.md) | A removed rule | removed |
+| [000013](conventions/text/status/000013_replaced.md) | A replaced rule | replaced |
+| [000014](conventions/text/status/000014_replacing.md) | A replacing rule | approved |
+| [000015](conventions/text/status/000015_bad-status.md) | A rule with a bad status | None |
+| [000011](workflow/own/rules/000011_own-rule.md) | An own rule | approved |
+
+## Upstream
+
+The rules of different repositories that apply to this project (spec 000049).
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [github.com/example/rules:000001](.upstream/github.com/example/rules/conventions/text/style/000001_short.md) | A text is short | approved |
+| [github.com/example/rules:000002](.upstream/github.com/example/rules/conventions/text/style/000002_draft.md) | A draft rule | draft |

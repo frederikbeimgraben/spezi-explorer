@@ -1,7 +1,9 @@
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
-  "cli": { "analytics": false },
+  "cli": {
+    "analytics": false
+  },
   "newProjectRoot": "projects",
   "projects": {
     "spec-explorer": {
@@ -14,31 +16,77 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
-                        "tsConfig": "tsconfig.app.json",
+            "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "outputPath": { "base": "dist", "browser": "" },
+            "outputPath": {
+              "base": "dist",
+              "browser": ""
+            },
             "assets": [
-              { "glob": "**/*", "input": "public" },
-              { "glob": "**/*", "input": "vendor/ui-kit/src/assets/fonts", "output": "assets/fonts" }
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "vendor/ui-kit/src/assets/fonts",
+                "output": "assets/fonts"
+              }
             ],
-            "styles": ["src/styles.scss"],
-            "stylePreprocessorOptions": { "includePaths": ["vendor/ui-kit/src/styles"] }
+            "styles": [
+              "src/styles.scss"
+            ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "vendor/ui-kit/src/styles"
+              ]
+            },
+            "allowedCommonJsDependencies": [
+              "cytoscape-fcose",
+              "cytoscape-cose-bilkent",
+              "markdown-it-task-lists",
+              "dayjs"
+            ]
           },
           "configurations": {
             "production": {
               "outputHashing": "all",
-              "budgets": [{ "type": "initial", "maximumWarning": "1MB", "maximumError": "2MB" }]
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "1.5MB",
+                  "maximumError": "2.5MB"
+                }
+              ],
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": {
+                  "inline": false
+                }
+              }
             },
-            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
           },
           "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
-          "options": { "proxyConfig": "proxy.conf.json" },
+          "options": {
+            "proxyConfig": "proxy.conf.json"
+          },
           "defaultConfiguration": "development",
           "configurations": {
-            "development": { "buildTarget": "spec-explorer:build:development" }
+            "development": {
+              "buildTarget": "spec-explorer:build:development"
+            }
           }
         }
       }

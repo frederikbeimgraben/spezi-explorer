@@ -6,13 +6,13 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_protocol_specs"
+  - "frontend/src/app/catalog.spec.ts:catalog.protocolSpecs"
+  - "frontend/src/app/model.spec.ts:filterSpecs.statusAndKind"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
   - frontend/src/app/model.ts
   - frontend/src/app/i18n.ts
 scope:
-  - backend
   - frontend
 ---
 

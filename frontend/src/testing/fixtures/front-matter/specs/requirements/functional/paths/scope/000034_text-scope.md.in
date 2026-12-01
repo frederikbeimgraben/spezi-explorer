@@ -1,0 +1,14 @@
+---
+id: "000034"
+title: Text scope
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope: src
+---
+
+# Text scope
+
+The code must follow this rule.

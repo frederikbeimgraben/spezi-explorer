@@ -1,0 +1,15 @@
+---
+id: "000089"
+title: A rule in a folder with a quote
+kind: convention
+status: approved
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - "it's"
+---
+
+# A rule in a folder with a quote
+
+A folder must have no quote.

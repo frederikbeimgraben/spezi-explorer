@@ -1,0 +1,16 @@
+---
+id: "000013"
+title: A replaced rule
+kind: convention
+status: replaced
+owner: someone
+updated: 2026-04-01
+replaced_by:
+  - "000014"
+scope:
+  - src
+---
+
+# A replaced rule
+
+A text must be blue.

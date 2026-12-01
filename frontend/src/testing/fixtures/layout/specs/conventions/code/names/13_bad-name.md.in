@@ -1,0 +1,15 @@
+---
+id: "000013"
+title: A rule with a short number
+kind: convention
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A rule with a short number
+
+A file must have a good name.

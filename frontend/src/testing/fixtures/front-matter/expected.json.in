@@ -1,0 +1,454 @@
+{
+  "check": {
+    "specs": 21,
+    "upstream": 0,
+    "errors": [
+      {
+        "file": "specs/conventions/code/links/000041_convention-links.md",
+        "line": 8,
+        "message": "protocols goes with an F or NF spec only",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/keys/000026_no-version.md",
+        "line": 1,
+        "message": "a protocol spec must have version",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/keys/000026_no-version.md",
+        "line": 1,
+        "message": "a protocol spec must have media_type",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/keys/000026_no-version.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Transport, ## Schema, ## Example, ## Compatibility",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/keys/000027_bad-version.md",
+        "line": 8,
+        "message": "version must be a whole number from 1",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/keys/000027_bad-version.md",
+        "line": 9,
+        "message": "media_type 'JSON' is no media type",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/keys/000027_bad-version.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Transport, ## Schema, ## Example, ## Compatibility",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/kind/000025_kind-keys.md",
+        "line": 8,
+        "message": "version goes with kind protocol only",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/kind/000025_kind-keys.md",
+        "line": 9,
+        "message": "media_type goes with kind protocol only",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/kind/000025_kind-keys.md",
+        "line": 10,
+        "message": "diagram goes with kind structure only",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/missing/000021_missing-keys.md",
+        "line": 1,
+        "message": "the front matter has no key owner",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/missing/000021_missing-keys.md",
+        "line": 1,
+        "message": "the front matter has no key scope",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/order/000023_key-order.md",
+        "line": 4,
+        "message": "front matter key 'status' is not in its place; the order is id, title, kind, status, owner, updated, implementation, scope",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/unknown/000022_unknown-key.md",
+        "line": 5,
+        "message": "front matter key 'priority' is no key of a spec",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/values/000024_bad-values.md",
+        "line": 2,
+        "message": "id must be the quoted number of the file name",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/values/000024_bad-values.md",
+        "line": 4,
+        "message": "kind 'style' does not match the folder",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/values/000024_bad-values.md",
+        "line": 5,
+        "message": "status 'done' is not a valid status",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/values/000024_bad-values.md",
+        "line": 7,
+        "message": "updated must be YYYY-MM-DD",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/values/000040_bad-date.md",
+        "line": 2,
+        "message": "id must be the quoted number of the file name",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/keys/values/000040_bad-date.md",
+        "line": 7,
+        "message": "updated must be YYYY-MM-DD",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/links/kinds/000037_links-in-convention.md",
+        "line": 8,
+        "message": "protocols must be a list of spec numbers",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/links/kinds/000037_links-in-convention.md",
+        "line": 10,
+        "message": "structures entry '000099' names no spec; use the number",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/links/kinds/000037_links-in-convention.md",
+        "line": 11,
+        "message": "structures entry '000021' names no structure spec",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/links/kinds/000037_links-in-convention.md",
+        "line": 14,
+        "message": "structures entry '000039' is not in force",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/links/kinds/000037_links-in-convention.md",
+        "line": 9,
+        "message": "structures lists a spec two times",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/impl/000030_empty-implementation.md",
+        "line": 8,
+        "message": "implementation must be a list of paths or null",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/impl/000031_text-implementation.md",
+        "line": 8,
+        "message": "implementation must be a list of paths or null",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/impl/000032_removed-implementation.md",
+        "line": 8,
+        "message": "implementation goes with status draft or approved only",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/impl/000033_bad-paths.md",
+        "line": 9,
+        "message": "implementation path 'src/missing.py' does not exist",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/impl/000033_bad-paths.md",
+        "line": 10,
+        "message": "implementation path '../outside.py' is not a path in the repository",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/impl/000033_bad-paths.md",
+        "line": 11,
+        "message": "implementation path '/etc/passwd' is not a path in the repository",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/impl/000033_bad-paths.md",
+        "line": 16,
+        "message": "scope path 'nothing/here' does not exist",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/scope/000034_text-scope.md",
+        "line": 9,
+        "message": "scope must be a list of paths",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/scope/000035_empty-scope.md",
+        "line": 9,
+        "message": "scope must be a list of paths",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/tests/000036_tests.md",
+        "line": 9,
+        "message": "tests entry 'tests/test_app.py' names no test file",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/tests/000036_tests.md",
+        "line": 10,
+        "message": "tests entry 'tests/missing.py:test_a' names no test file",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/tests/000036_tests.md",
+        "line": 11,
+        "message": "tests entry '../tests/test_app.py:test_good' names no test file",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/tests/000036_tests.md",
+        "line": 17,
+        "message": "tests entry 'tests/test_app.py:9bad' names no test file",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/keys/000028_bad-diagram.md",
+        "line": 8,
+        "message": "diagram must be one of class, state, sequence, entity, component",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/keys/000028_bad-diagram.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Diagram, ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/keys/000029_no-diagram.md",
+        "line": 1,
+        "message": "a structure spec must have diagram",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/keys/000029_no-diagram.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Diagram, ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/links/000038_good-structure.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Diagram, ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/links/000039_removed-structure.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Diagram, ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 3,
+        "message": "000007 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 5,
+        "message": "000008 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 52,
+        "message": "000049 names no rule of the project",
+        "rule": null
+      }
+    ],
+    "warnings": [
+      {
+        "file": "specs/requirements/functional/paths/tests/000036_tests.md",
+        "line": 14,
+        "message": "tests entry 'tests/test_app.py:TestApp.test_gone' names no test function",
+        "rule": null
+      },
+      {
+        "file": "specs/requirements/functional/paths/tests/000036_tests.md",
+        "line": 15,
+        "message": "tests entry 'tests/app.spec.ts:check' names no test function",
+        "rule": null
+      }
+    ],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "000041",
+      "status": "approved",
+      "title": "Convention links",
+      "path": "specs/conventions/code/links/000041_convention-links.md"
+    },
+    {
+      "kind": "P",
+      "id": "000026",
+      "status": "draft",
+      "title": "No version",
+      "path": "specs/protocols/api/keys/000026_no-version.md"
+    },
+    {
+      "kind": "P",
+      "id": "000027",
+      "status": "draft",
+      "title": "Bad version",
+      "path": "specs/protocols/api/keys/000027_bad-version.md"
+    },
+    {
+      "kind": "F",
+      "id": "000025",
+      "status": "approved",
+      "title": "Kind keys",
+      "path": "specs/requirements/functional/keys/kind/000025_kind-keys.md"
+    },
+    {
+      "kind": "F",
+      "id": "000021",
+      "status": "approved",
+      "title": "Missing keys",
+      "path": "specs/requirements/functional/keys/missing/000021_missing-keys.md"
+    },
+    {
+      "kind": "F",
+      "id": "000023",
+      "status": "approved",
+      "title": "Key order",
+      "path": "specs/requirements/functional/keys/order/000023_key-order.md"
+    },
+    {
+      "kind": "F",
+      "id": "000022",
+      "status": "approved",
+      "title": "Unknown key",
+      "path": "specs/requirements/functional/keys/unknown/000022_unknown-key.md"
+    },
+    {
+      "kind": "F",
+      "id": "000024",
+      "status": null,
+      "title": "Bad values",
+      "path": "specs/requirements/functional/keys/values/000024_bad-values.md"
+    },
+    {
+      "kind": "F",
+      "id": "000040",
+      "status": "draft",
+      "title": "Bad date",
+      "path": "specs/requirements/functional/keys/values/000040_bad-date.md"
+    },
+    {
+      "kind": "F",
+      "id": "000037",
+      "status": "approved",
+      "title": "Links",
+      "path": "specs/requirements/functional/links/kinds/000037_links-in-convention.md"
+    },
+    {
+      "kind": "F",
+      "id": "000030",
+      "status": "approved",
+      "title": "Empty implementation",
+      "path": "specs/requirements/functional/paths/impl/000030_empty-implementation.md"
+    },
+    {
+      "kind": "F",
+      "id": "000031",
+      "status": "approved",
+      "title": "Text implementation",
+      "path": "specs/requirements/functional/paths/impl/000031_text-implementation.md"
+    },
+    {
+      "kind": "F",
+      "id": "000032",
+      "status": "removed",
+      "title": "Removed implementation",
+      "path": "specs/requirements/functional/paths/impl/000032_removed-implementation.md"
+    },
+    {
+      "kind": "F",
+      "id": "000033",
+      "status": "approved",
+      "title": "Bad paths",
+      "path": "specs/requirements/functional/paths/impl/000033_bad-paths.md"
+    },
+    {
+      "kind": "F",
+      "id": "000034",
+      "status": "approved",
+      "title": "Text scope",
+      "path": "specs/requirements/functional/paths/scope/000034_text-scope.md"
+    },
+    {
+      "kind": "F",
+      "id": "000035",
+      "status": "approved",
+      "title": "Empty scope",
+      "path": "specs/requirements/functional/paths/scope/000035_empty-scope.md"
+    },
+    {
+      "kind": "F",
+      "id": "000036",
+      "status": "approved",
+      "title": "Tests",
+      "path": "specs/requirements/functional/paths/tests/000036_tests.md"
+    },
+    {
+      "kind": "U",
+      "id": "000028",
+      "status": "draft",
+      "title": "Bad diagram",
+      "path": "specs/structures/model/keys/000028_bad-diagram.md"
+    },
+    {
+      "kind": "U",
+      "id": "000029",
+      "status": "draft",
+      "title": "No diagram",
+      "path": "specs/structures/model/keys/000029_no-diagram.md"
+    },
+    {
+      "kind": "U",
+      "id": "000038",
+      "status": "draft",
+      "title": "Good structure",
+      "path": "specs/structures/model/links/000038_good-structure.md"
+    },
+    {
+      "kind": "U",
+      "id": "000039",
+      "status": "removed",
+      "title": "Removed structure",
+      "path": "specs/structures/model/links/000039_removed-structure.md"
+    }
+  ]
+}

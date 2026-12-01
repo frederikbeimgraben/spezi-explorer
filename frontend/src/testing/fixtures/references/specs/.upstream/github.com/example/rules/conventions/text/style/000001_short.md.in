@@ -1,0 +1,15 @@
+---
+id: "000001"
+title: A text is short
+kind: convention
+status: approved
+owner: someone
+updated: 2026-04-01
+implementation: null
+scope:
+  - src
+---
+
+# A text is short
+
+A text must be short.

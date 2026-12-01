@@ -1,0 +1,15 @@
+---
+id: "000001"
+title: A rule of b
+kind: convention
+status: approved
+owner: someone
+updated: 2026-11-01
+implementation: null
+scope:
+  - src
+---
+
+# A rule of b
+
+A rule must hold (spec 000001).

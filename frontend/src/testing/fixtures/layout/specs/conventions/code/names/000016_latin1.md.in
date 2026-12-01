@@ -1,0 +1,15 @@
+---
+id: "000016"
+title: Latin
+kind: convention
+status: approved
+owner: sé
+updated: 2026-02-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Latin
+
+A file must be UTF-8.

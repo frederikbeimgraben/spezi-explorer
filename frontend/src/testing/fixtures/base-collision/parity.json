@@ -1,0 +1,19 @@
+{
+  "history": [
+    {
+      "delete": [
+        "specs/conventions/team/work/000070_branch-rule.md"
+      ]
+    },
+    {
+      "branch": "main",
+      "delete": [
+        "specs/conventions/team/work/000070_branch-rule.md"
+      ],
+      "write": {
+        "specs/conventions/team/base/000070_base-rule.md": "---\nid: \"000070\"\ntitle: A rule of the base branch\nkind: convention\nstatus: approved\nowner: someone\nupdated: 2026-09-01\nimplementation: null\nscope:\n  - spezi.toml\n---\n\n# A rule of the base branch\n\nThe team must follow this rule.\n"
+      }
+    }
+  ],
+  "head": 1
+}

@@ -1,226 +1,212 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
+import { Router, UrlSerializer, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { provideUiKit } from '@stupa-makers/ui-kit';
 import { screen } from '@testing-library/angular';
+import { DEMO_COMMIT, demoSnapshot } from '../testing/demo';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
-import type { SourceIndex, Spec } from './model';
-import { routes } from './routes';
+import { PlaceUrlSerializer, routes } from './routes';
 import { OTHER, SourceService, SourceSheetComponent } from './source.component';
+import type { LoadResult, SourceInput } from './source/loader';
+import { SourceService as Loader } from './source/source.service';
 
-const SHA = '1234567'.padEnd(40, 'a');
-
-function spec(id: string, title: string, extra: Partial<Spec> = {}): Spec {
-  return {
-    id,
-    num: id.slice(-6),
-    file: `specs/${id}.md`,
-    title,
-    kind: 'functional',
-    status: 'approved',
-    owner: 'o',
-    updated: '2026-11-06',
-    replacedBy: null,
-    tests: [],
-    implementation: [],
-    scope: [],
-    body: 'It must work.',
-    errors: [],
-    codeRefs: [],
-    mentions: [],
-    mentionedBy: [],
-    replaces: [],
-    version: null,
-    mediaType: null,
-    schema: null,
-    schemaFile: null,
-    protocols: [],
-    usedBy: [],
-    ...extra,
-  };
-}
-
-const INDEX: SourceIndex = {
-  repo: 'STUPA-Workflow',
-  ref: 'main',
-  sha: SHA,
-  specs: [
-    spec('F/a/b/000001', 'First rule', {
-      mentions: ['F/a/b/000002'],
-      replaces: ['F/a/b/000003'],
-      tests: [{ entry: 'x.py:test_a', path: 'x.py', fn: 'test_a', line: 3, exists: true }],
-      implementation: [{ path: 'backend', exists: true }, { path: 'backend/app/modules/voting', exists: true }],
-      codeRefs: [{ ref: 'F/a/b/000001', path: 'backend/x.py', line: 5, text: '', from: 1, context: ['a'] }],
-    }),
-    spec('F/a/b/000002', 'Second rule', { status: 'draft', mentionedBy: ['F/a/b/000001'] }),
-    spec('F/a/b/000003', 'Old rule', { status: 'replaced', replacedBy: 'F/a/b/000001' }),
-  ],
-  broken: [{ ref: 'F/a/b/000099', path: 'frontend/y.ts', line: 2, text: '', from: 1, context: ['x', 'y'] }],
-  uml: [
-    {
-      key: 'components',
-      file: 'specs/uml/components.json',
-      errors: [],
-      data: {
-        view: 'components',
-        title: 'Backend modules',
-        elements: [
-          { id: 'admin', name: 'admin', path: 'backend/app/modules/admin', layer: 1 },
-          { id: 'voting', name: 'voting', path: 'backend/app/modules/voting', layer: 3 },
-        ],
-        edges: [{ from: 'admin', to: 'voting', count: 4 }],
-      },
+jest.mock('mermaid', () => ({
+  __esModule: true,
+  default: {
+    initialize: () => undefined,
+    mermaidAPI: {
+      getDiagramFromText: async () => ({
+        type: 'class',
+        db: {
+          getData: () => ({
+            nodes: [
+              { id: 'Project', label: 'Project' },
+              { id: 'Spec', label: 'Spec' },
+            ],
+            edges: [{ start: 'Project', end: 'Spec', label: 'loads' }],
+          }),
+        },
+      }),
     },
-    { key: 'classes', file: 'specs/uml/classes.json', errors: ["key 'title' is missing"], data: null },
-  ],
-};
+  },
+}));
 
-let http: HttpTestingController;
+const BASE = `/github.com/o/demo@${DEMO_COMMIT}`;
+const NEWER = 'c'.repeat(40);
 
-async function open(url: string): Promise<RouterTestingHarness> {
-  const harness = await RouterTestingHarness.create();
+/** A loader that gives the demo project for each source, or a fixed state. */
+class FakeLoader {
+  readonly result = signal<LoadResult | null>(null);
+  state: LoadResult | null = null;
+  head = DEMO_COMMIT;
+  readonly opened: SourceInput[] = [];
+  async open(input: SourceInput): Promise<LoadResult> {
+    this.opened.push(input);
+    const snapshot = demoSnapshot({}, this.head);
+    const commit = /^[0-9a-f]{40}$/.test(input.ref) ? input.ref : snapshot.commit;
+    const result = this.state ?? { state: 'ok' as const, snapshot: { ...snapshot, commit } };
+    this.result.set(result);
+    return result;
+  }
+  async refNames(): Promise<{ branches: string[]; tags: string[] }> {
+    return { branches: ['main', 'dev'], tags: ['v1'] };
+  }
+  async pickerRepos(): Promise<[]> {
+    return [];
+  }
+  async specExists(_id: unknown, _commit: string, number: string): Promise<boolean> {
+    return number !== '000005';
+  }
+  forget(): void {}
+}
+
+let loader: FakeLoader;
+
+async function open(url: string, reuse?: RouterTestingHarness): Promise<RouterTestingHarness> {
+  const harness = reuse ?? (await RouterTestingHarness.create());
   await harness.navigateByUrl(url);
-  settle(harness);
-  return harness;
-}
-
-function settle(harness: RouterTestingHarness, index: SourceIndex = INDEX): void {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
+    await harness.fixture.whenStable();
     harness.detectChanges();
-    answer(index);
   }
-  harness.detectChanges();
-}
-
-function answer(index: SourceIndex = INDEX): void {
-  for (const r of http.match('/api/repos')) r.flush({ repos: ['ui-kit', 'STUPA-Workflow'], default: 'STUPA-Workflow' });
-  for (const r of http.match((q) => q.url.endsWith('/refs'))) {
-    r.flush({ repo: 'STUPA-Workflow', defaultBranch: 'main', branches: ['main', 'dev'], tags: ['v1'] });
-  }
-  for (const r of http.match((q) => q.url.endsWith('/index'))) r.flush(index);
+  return harness;
 }
 
 describe('pages', () => {
   beforeEach(() => {
+    loader = new FakeLoader();
     TestBed.configureTestingModule({
       providers: [
         provideRouter(routes, withComponentInputBinding()),
-        provideHttpClient(),
-        provideHttpClientTesting(),
         provideUiKit(),
+        { provide: UrlSerializer, useClass: PlaceUrlSerializer },
+        { provide: Loader, useValue: loader },
       ],
     });
     TestBed.inject(I18n).lang.set('de');
-    http = TestBed.inject(HttpTestingController);
   });
 
-  it('listsSpecs: groups, status and detail with every section', async () => {
-    await open('/STUPA-Workflow/main/F/a/b/000001');
-    expect(screen.getAllByText('First rule').length).toBeGreaterThan(0);
+  it('fullSha: after the load, the URL holds the full commit SHA (spec 000006, 000009)', async () => {
+    await open('/github.com/o/demo@main:000004');
+    expect(loader.opened[0]).toEqual({ host: 'github.com', owner: 'o', repo: 'demo', ref: 'main' });
+    expect(TestBed.inject(Router).url).toBe(`${BASE}:000004`);
+    expect(TestBed.inject(DataService).sha()).toBe(DEMO_COMMIT);
+  });
+
+  it('defaultBranch: a URL without a ref opens the default branch (spec 000009)', async () => {
+    await open('/github.com/o/demo');
+    expect(loader.opened[0].ref).toBe('');
+    expect(TestBed.inject(Router).url).toBe(BASE);
+  });
+
+  it('listsSpecs: groups, status and detail with its sections (spec 000010, 000011, 000037)', async () => {
+    await open(`${BASE}:000004`);
+    expect(screen.getAllByText('A source is a repository and a ref').length).toBeGreaterThan(0);
     expect(screen.getByText('Entwurf')).toBeTruthy();
     expect(screen.getByText('Umsetzung')).toBeTruthy();
-    expect(screen.getByText('test_a')).toBeTruthy();
-    expect(screen.getByText('x.py:5')).toBeTruthy();
-    expect(screen.getAllByText(/Ersetzt · F\/a\/b\/000003|Nennt · F\/a\/b\/000002/).length).toBe(2);
-    const data = TestBed.inject(DataService);
-    expect(data.sha()).toBe(SHA);
+    expect(screen.getByText('refs.kinds')).toBeTruthy();
+    expect(screen.getByText('a.ts:3')).toBeTruthy();
+    expect(screen.getAllByText(/Nennt · 000005/).length).toBe(1);
+  });
+
+  it('upstreamRule: the list shows an upstream rule with its long ID (spec 000115)', async () => {
+    await open(`${BASE}:github.com/o/kit:000017`);
+    expect(screen.getAllByText('github.com/o/kit:000017').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Code refers to a rule').length).toBeGreaterThan(0);
   });
 
   it('missingSpec: an unknown rule ID shows an empty state', async () => {
-    const harness = await open('/STUPA-Workflow/main/F/a/b/000777');
-    harness.detectChanges();
+    await open(`${BASE}:000777`);
     expect(screen.getByText('Diese Spec gibt es an diesem Stand nicht')).toBeTruthy();
   });
 
-  it('replacedNote: a replaced spec links to the new spec', async () => {
-    await open('/STUPA-Workflow/main/F/a/b/000003');
-    expect(screen.getByText('Ersetzt durch')).toBeTruthy();
+  it('replacedNote: a replaced spec links to the new spec (spec 000018)', async () => {
+    await open(`${BASE}:000007`);
+    expect(screen.getByText(/Ersetzt · 000006/)).toBeTruthy();
   });
 
-  it('loadError: a missing source shows Diesen Stand gibt es nicht', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/STUPA-Workflow/nope');
-    harness.detectChanges();
-    for (const r of http.match((q) => q.url.endsWith('/index'))) r.flush('', { status: 404, statusText: 'x' });
-    harness.detectChanges();
-    expect(screen.getByText('Diesen Stand gibt es nicht')).toBeTruthy();
-    TestBed.inject(DataService).reload();
-    for (const r of http.match((q) => q.url.endsWith('/index'))) r.flush('', { status: 413, statusText: 'x' });
-    harness.detectChanges();
-    expect(screen.getByText('Das Repository ist zu groß')).toBeTruthy();
+  it('noProject: a repository without spezi.toml shows No spezi project (spec 000110)', async () => {
+    loader.state = { state: 'no-project', url: 'https://github.com/o/demo', commit: DEMO_COMMIT, head: { branch: 'main', commit: DEMO_COMMIT } };
+    await open(BASE);
+    expect(screen.getAllByText('No spezi project').length).toBeGreaterThan(0);
   });
 
-  it('references: the list has both groups and the detail shows the code', async () => {
-    const harness = await open('/verweise/STUPA-Workflow/main/0');
-    harness.detectChanges();
-    expect(screen.getAllByText('Ohne Spec').length).toBe(2);
+  it('hostNotSupported: a different host shows Host not supported (spec 000108)', async () => {
+    loader.state = { state: 'host-not-supported' };
+    await open(BASE);
+    expect(screen.getAllByText('Host not supported').length).toBeGreaterThan(0);
+  });
+
+  it('references: both groups, the code and the spec of a reference (spec 000021, 000071)', async () => {
+    const harness = await open(`${BASE}/references:000099/src/a.ts/8`);
+    expect(screen.getAllByText('Ohne Spec').length).toBeGreaterThan(0);
     expect(screen.getByText('Mit Spec')).toBeTruthy();
-    expect(screen.getByText('Zeile 2')).toBeTruthy();
-    await harness.navigateByUrl('/verweise/STUPA-Workflow/main/1');
-    harness.detectChanges();
-    expect(screen.getByText('First rule')).toBeTruthy();
-    expect(screen.getByText('Zeile 5')).toBeTruthy();
+    expect(screen.getByText('Zeile 8')).toBeTruthy();
+    await open(`${BASE}/references:000004/src/a.ts/3`, harness);
+    expect(screen.getAllByText('A source is a repository and a ref').length).toBeGreaterThan(0);
   });
 
-  it('noReferences: a source without a reference says so', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/verweise/STUPA-Workflow/main');
-    settle(harness, { ...INDEX, specs: [], broken: [] });
-    expect(screen.getAllByText('Kein Verweis mit §').length).toBeGreaterThan(0);
+  it('issues: the errors first, each with a link to its line (spec 000116)', async () => {
+    await open(`${BASE}/issues`);
+    expect(screen.getAllByText('Fehler').length).toBeGreaterThan(0);
+    const link = screen.getByText('no front matter').closest('a');
+    expect(link?.getAttribute('href')).toBe(
+      `https://github.com/o/demo/blob/${DEMO_COMMIT}/specs/requirements/functional/sources/refs/000008_broken.md#L1`,
+    );
   });
 
-  it('uml: the view, the list and the detail with its specs (spec 000095, 000097, (spec 000098))', async () => {
-    const harness = await open('/STUPA-Workflow/main/uml/components');
+  it('baseUnchecked: a note tells when the forge could not check the base branch (spec 000116)', async () => {
+    loader.state = { state: 'ok', snapshot: { ...demoSnapshot(), baseUnchecked: true } };
+    await open(`${BASE}/issues`);
+    expect(screen.getByText(/keine API für die Merge-Base/)).toBeTruthy();
+  });
+
+  it('uml: the list of structures, the diagram, the list and the element (spec 000095, 000096, 000097, 000098)', async () => {
+    const harness = await open(`${BASE}/structures`);
+    expect(screen.getByText('The model of a spec')).toBeTruthy();
+    await open(`${BASE}/structures:000020`, harness);
+    for (let i = 0; i < 20 && !document.querySelector('[role=img]'); i++) {
+      await new Promise((r) => setTimeout(r, 50));
+      harness.detectChanges();
+    }
+    expect(screen.queryByText('Die Datei verletzt das UML-Format')).toBeNull();
+    expect(screen.getByRole('img', { name: /The model of a spec/ })).toBeTruthy();
+    await open(`${BASE}/structures:000020/Project`, harness);
+    expect(screen.getAllByText('The project.').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('A source is a repository and a ref').length).toBeGreaterThan(0);
+  });
+
+  it('umlNone: a ref without structure specs shows No structures (spec 000095)', async () => {
+    loader.state = {
+      state: 'ok',
+      snapshot: demoSnapshot({ 'specs/structures/model/specs/000020_model.md': null }),
+    };
+    await open(`${BASE}/structures`);
+    expect(screen.getAllByText('No structures').length).toBeGreaterThan(0);
+  });
+
+  it('currentVersion: the button opens the same object at the newest commit (spec 000120)', async () => {
+    loader.head = NEWER;
+    const harness = await open(`${BASE}:000004`);
+    const button = screen.getByRole('button', { name: 'Current version' });
+    button.click();
     await harness.fixture.whenStable();
-    harness.detectChanges();
-    expect(screen.getAllByText('Komponenten').length).toBeGreaterThan(0);
-    expect(screen.getByRole('img', { name: /Diagramm Komponenten mit 2 Elementen/ })).toBeTruthy();
-    screen.getByRole('radio', { name: 'Liste' }).click();
-    harness.detectChanges();
-    expect(screen.getByText('→ voting · 4')).toBeTruthy();
-    await harness.navigateByUrl('/STUPA-Workflow/main/uml/components/voting');
-    harness.detectChanges();
-    expect(screen.getAllByText('Schicht 3').length).toBeGreaterThan(0);
-    expect(screen.getByText('← admin')).toBeTruthy();
-    expect(screen.getByText('First rule')).toBeTruthy();
+    expect(TestBed.inject(Router).url).toBe(`/github.com/o/demo@${NEWER}:000004`);
   });
 
-  it('umlBroken: a broken file shows the file and the error (spec 000095)', async () => {
-    await open('/STUPA-Workflow/main/uml/classes');
-    expect(screen.getByText('Die Datei verletzt das UML-Format')).toBeTruthy();
-    expect(screen.getByText("key 'title' is missing")).toBeTruthy();
+  it('currentVersionDisabled: the button is disabled when the spec does not exist there (spec 000120)', async () => {
+    loader.head = NEWER;
+    await open(`${BASE}:000005`);
+    expect((screen.getByRole('button', { name: 'Current version' }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('umlNone: a ref without specs/uml shows Keine UML-Daten', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/STUPA-Workflow/main/uml');
-    settle(harness, { ...INDEX, uml: [] });
-    expect(screen.getAllByText('Keine UML-Daten').length).toBeGreaterThan(0);
-  });
-
-  it('umlFirstView: the page without a view opens the first view', async () => {
-    const harness = await RouterTestingHarness.create();
-    await harness.navigateByUrl('/STUPA-Workflow/main/uml');
-    settle(harness);
-    await harness.fixture.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/STUPA-Workflow/main/uml/components');
-  });
-
-  it('specUml: the detail of a spec lists its UML elements (spec 000099)', async () => {
-    await open('/STUPA-Workflow/main/F/a/b/000001');
-    expect(screen.getByText('UML')).toBeTruthy();
-    expect(screen.getByText('voting')).toBeTruthy();
-  });
-
-  it('source: the chips switch the ref and the sheet opens a SHA (spec 000004)', async () => {
-    const harness = await open('/STUPA-Workflow/main');
+  it('source: the chips switch the ref and the sheet opens a SHA (spec 000004, 000006)', async () => {
+    const harness = await open(BASE);
     const source = TestBed.inject(SourceService);
-    const chips = source.scope().chips;
-    expect(chips[1]!.options.map((o) => o.value)).toEqual(['main', 'v1', OTHER]);
-    expect(source.refText()).toBe('main · 1234567');
+    expect(source.refText()).toBe(DEMO_COMMIT.slice(0, 7));
+    expect(source.scope().chips[1]!.options.map((o) => o.value)).toEqual(['main', 'v1', OTHER]);
     source.change('specs', { key: 'ref', value: OTHER });
     expect(source.sheet()).toBe('specs');
     const sheet = TestBed.createComponent(SourceSheetComponent).componentInstance;
@@ -230,11 +216,7 @@ describe('pages', () => {
     expect(sheet.options()?.map((o) => o.value)).toEqual(['abcdef1']);
     sheet.pick('abcdef1');
     await harness.fixture.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/STUPA-Workflow/abcdef1');
+    expect(loader.opened.at(-1)?.ref).toBe('abcdef1');
     expect(source.sheet()).toBeNull();
-    source.change('specs', { key: 'repo', value: 'ui-kit' });
-    http.expectOne('/api/repos/ui-kit/refs').flush({ repo: 'ui-kit', defaultBranch: 'development', branches: [], tags: [] });
-    await harness.fixture.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/ui-kit/development');
   });
 });

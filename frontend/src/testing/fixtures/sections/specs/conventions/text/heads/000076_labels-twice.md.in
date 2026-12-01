@@ -1,0 +1,20 @@
+---
+id: "000076"
+title: Labels twice
+kind: convention
+status: approved
+owner: someone
+updated: 2026-03-01
+
+implementation: null
+scope:
+  - src
+---
+
+# Labels twice
+
+A text must be short.
+
+Reason: A.
+
+Reason: B.

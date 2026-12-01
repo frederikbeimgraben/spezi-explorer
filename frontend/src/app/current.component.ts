@@ -1,0 +1,70 @@
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { ButtonComponent, NoteComponent } from '@stupa-makers/ui-kit';
+import { DataService } from './data.service';
+import { I18n } from './i18n';
+import { placeLink, type Place } from './place';
+import { SourceService } from './source/source.service';
+
+/**
+ * The place of the open object at the newest commit of the default branch (spec 000120).
+ * An upstream rule keeps its long ID; the item stays with it.
+ */
+export function currentPlace(place: Place, head: string): Place {
+  return { ...place, ref: head };
+}
+
+/** The number of a spec of the project in an ID, or null for an upstream rule or no ID. */
+export function ownNumber(id: string | null): string | null {
+  return id !== null && /^[0-9]{6}$/.test(id) ? id : null;
+}
+
+/**
+ * The button `Current version`: it shows when the open commit is not the newest commit of the
+ * default branch, and opens the same page and object there. It is disabled when the spec ID
+ * does not exist at that commit (spec 000120).
+ */
+@Component({
+  selector: 'app-current-version',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [NoteComponent, ButtonComponent],
+  template: `
+    @if (head(); as h) {
+      <app-note icon="clock">
+        {{ t('oldVersion') }}
+        <app-button noteAction variant="text" size="sm" [disabled]="!exists()" (click)="open(h)">
+          {{ t('currentVersion') }}
+        </app-button>
+      </app-note>
+    }
+  `,
+})
+export class CurrentVersionComponent {
+  private readonly data = inject(DataService);
+  private readonly source = inject(SourceService);
+  private readonly router = inject(Router);
+  readonly t = inject(I18n).t;
+  readonly exists = signal(true);
+
+  /** The newest commit of the default branch when the page shows a different commit. */
+  readonly head = computed(() => {
+    const s = this.data.snapshot();
+    return s && s.commit !== s.head.commit ? s.head.commit : null;
+  });
+
+  constructor() {
+    effect(() => {
+      const head = this.head();
+      const place = this.data.place();
+      const number = ownNumber(place?.id ?? null);
+      this.exists.set(true);
+      if (head === null || place === null || number === null) return;
+      void this.source.specExists(place, head, number).then((found) => this.exists.set(found));
+    });
+  }
+
+  open(head: string): void {
+    const place = this.data.place();
+    if (place && this.exists()) void this.router.navigate(placeLink(currentPlace(place, head)));
+  }
+}

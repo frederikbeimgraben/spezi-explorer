@@ -1,0 +1,37 @@
+---
+id: "000004"
+title: The order model
+kind: structure
+status: approved
+owner: someone
+updated: 2026-01-04
+diagram: class
+implementation:
+  - src/orders.py
+scope:
+  - src
+---
+
+# The order model
+
+The code must agree with the diagram.
+
+## Diagram
+
+```mermaid
+classDiagram
+  class Order {
+    +id: int
+  }
+  class Line {
+    +count: int
+  }
+  Order "1" *-- "1..*" Line : holds
+```
+
+## Elements
+
+| Element | Path | Meaning |
+| --- | --- | --- |
+| `Order` | src/orders.py | One order. |
+| `Line` | - | One line of an order. |

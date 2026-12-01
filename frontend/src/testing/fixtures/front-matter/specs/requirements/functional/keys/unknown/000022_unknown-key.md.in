@@ -1,0 +1,16 @@
+---
+id: "000022"
+title: Unknown key
+kind: functional
+priority: high
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope:
+  - src
+---
+
+# Unknown key
+
+The code must follow this rule.

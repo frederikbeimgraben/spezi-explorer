@@ -1,0 +1,8 @@
+code_dirs = ["docs"]
+
+[features]
+agents = true
+mcp = false
+claude = false
+ci = false
+skills = false

@@ -1,0 +1,30 @@
+base_ref = "origin/main"
+code_dirs = []
+ste = false
+repo = "github.com/example/up"
+
+[features]
+mcp = false
+agents = true
+claude = false
+ci = false
+skills = false
+
+[upstream."github.com/example/rules"]
+ref = "main"
+transitive = ["github.com/example/deep", "github.com/example/absent"]
+
+[upstream."github.com/example/changed"]
+ref = "main"
+
+[upstream."github.com/example/nocopy"]
+ref = "main"
+
+[upstream."github.com/example/noref"]
+
+[upstream."github.com/example/parts"]
+ref = "v2"
+include = ["conventions", "agents/"]
+
+[upstream."Example/Bad"]
+ref = "main"

@@ -1,0 +1,156 @@
+{
+  "check": {
+    "specs": 5,
+    "upstream": 0,
+    "errors": [
+      {
+        "file": "specs/notes.txt",
+        "line": 1,
+        "message": "specs/ holds only rules and README.md",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/000017_data.txt",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/misc/data.txt",
+        "line": 1,
+        "message": "not below a kind folder",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/Code_Area/names/000013_bad-folder.md",
+        "line": 1,
+        "message": "folder 'Code_Area' has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/000011_too-shallow.md",
+        "line": 1,
+        "message": "must be <area>/<topic>/<file> below the kind folder",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/000014_Upper.md",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/000015_no-front.md",
+        "line": 1,
+        "message": "no front matter",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/000016_latin1.md",
+        "line": 6,
+        "message": "not UTF-8",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/000020_open.md",
+        "line": 1,
+        "message": "no front matter",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/13_bad-name.md",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/extra/000012_deep.md",
+        "line": 1,
+        "message": "must be <area>/<topic>/<file> below the kind folder",
+        "rule": null
+      },
+      {
+        "file": "specs/misc/000010_loose.md",
+        "line": 1,
+        "message": "not below a kind folder",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/13_bad-name.md",
+        "line": 2,
+        "message": "id must be the quoted number of the file name",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 3,
+        "message": "000007 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 5,
+        "message": "000008 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 28,
+        "message": "000049 names no rule of the project",
+        "rule": null
+      }
+    ],
+    "warnings": [
+      {
+        "file": "specs/conventions/code/names/000020_open.md",
+        "line": 1,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/code/names/000020_open.md",
+        "line": 2,
+        "message": "a line break must not stand inside a sentence",
+        "rule": null
+      }
+    ],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "000013",
+      "status": "approved",
+      "title": "A rule in a bad folder",
+      "path": "specs/conventions/Code_Area/names/000013_bad-folder.md"
+    },
+    {
+      "kind": "C",
+      "id": "000014",
+      "status": "approved",
+      "title": "A rule with a capital letter",
+      "path": "specs/conventions/code/names/000014_Upper.md"
+    },
+    {
+      "kind": "C",
+      "id": "000018",
+      "status": "approved",
+      "title": "A good rule",
+      "path": "specs/conventions/code/names/000018_good.md"
+    },
+    {
+      "kind": "C",
+      "id": "000019",
+      "status": "approved",
+      "title": "A rule with CRLF",
+      "path": "specs/conventions/code/names/000019_crlf.md"
+    },
+    {
+      "kind": "C",
+      "id": "13_bad",
+      "status": "approved",
+      "title": "A rule with a short number",
+      "path": "specs/conventions/code/names/13_bad-name.md"
+    }
+  ]
+}

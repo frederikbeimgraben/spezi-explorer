@@ -1,0 +1,262 @@
+{
+  "check": {
+    "specs": 16,
+    "upstream": 0,
+    "errors": [
+      {
+        "file": "specs/conventions/rules/replace/000030_empty-replaces.md",
+        "line": 8,
+        "message": "replaces must be a list of rule IDs",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000031_removed-replaces.md",
+        "line": 8,
+        "message": "replaces goes with status draft or approved only",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000033_bad-entries.md",
+        "line": 9,
+        "message": "replaces entry '33' is not a short form",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000033_bad-entries.md",
+        "line": 10,
+        "message": "replaces entry '000033' names the spec itself",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000033_bad-entries.md",
+        "line": 11,
+        "message": "replaces entry 'github.com/example/other:000001' names no rule in specs/.upstream/",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000033_bad-entries.md",
+        "line": 12,
+        "message": "replaces entry '000099' names no spec",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000033_bad-entries.md",
+        "line": 13,
+        "message": "replaces entry '000034' names a rule without status replaced",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000035_replaced-elsewhere.md",
+        "line": 8,
+        "message": "replaced_by must name 000033",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000037_not-replaced.md",
+        "line": 8,
+        "message": "replaced_by goes with status replaced only",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000038_unnamed.md",
+        "line": 5,
+        "message": "status replaced, but no spec in force names it in replaces",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000039_wrong-by.md",
+        "line": 5,
+        "message": "status replaced, but no spec in force names it in replaces",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000042_replaced-text.md",
+        "line": 5,
+        "message": "status replaced, but no spec in force names it in replaces",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000038_unnamed.md",
+        "line": 8,
+        "message": "replaced_by must be a list of rule numbers",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000042_replaced-text.md",
+        "line": 8,
+        "message": "replaced_by must be a list of rule numbers",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000039_wrong-by.md",
+        "line": 9,
+        "message": "replaced_by entry '000099' names no spec of this repository",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000039_wrong-by.md",
+        "line": 1,
+        "message": "000034 is not in force or does not name it in replaces",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/replace/000039_wrong-by.md",
+        "line": 1,
+        "message": "000036 is not in force or does not name it in replaces",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/numbers/000041_b.md",
+        "line": 1,
+        "message": "number used by specs/conventions/rules/numbers/000041_a.md",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/rules/other/000040_second.md",
+        "line": 1,
+        "message": "number used by specs/conventions/rules/numbers/000040_first.md",
+        "rule": null
+      },
+      {
+        "file": "specs/workflow/rules/numbers/000041_c.md",
+        "line": 1,
+        "message": "number used by specs/conventions/rules/numbers/000041_a.md",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 3,
+        "message": "000007 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 5,
+        "message": "000008 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 40,
+        "message": "000049 names no rule of the project",
+        "rule": null
+      }
+    ],
+    "warnings": [],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "000040",
+      "status": "approved",
+      "title": "First",
+      "path": "specs/conventions/rules/numbers/000040_first.md"
+    },
+    {
+      "kind": "C",
+      "id": "000041",
+      "status": "approved",
+      "title": "A",
+      "path": "specs/conventions/rules/numbers/000041_a.md"
+    },
+    {
+      "kind": "C",
+      "id": "000041",
+      "status": "approved",
+      "title": "B",
+      "path": "specs/conventions/rules/numbers/000041_b.md"
+    },
+    {
+      "kind": "C",
+      "id": "000040",
+      "status": "draft",
+      "title": "Second",
+      "path": "specs/conventions/rules/other/000040_second.md"
+    },
+    {
+      "kind": "C",
+      "id": "000030",
+      "status": "approved",
+      "title": "Empty replaces",
+      "path": "specs/conventions/rules/replace/000030_empty-replaces.md"
+    },
+    {
+      "kind": "C",
+      "id": "000031",
+      "status": "removed",
+      "title": "Removed replaces",
+      "path": "specs/conventions/rules/replace/000031_removed-replaces.md"
+    },
+    {
+      "kind": "C",
+      "id": "000032",
+      "status": "approved",
+      "title": "A target",
+      "path": "specs/conventions/rules/replace/000032_target.md"
+    },
+    {
+      "kind": "C",
+      "id": "000033",
+      "status": "approved",
+      "title": "Bad entries",
+      "path": "specs/conventions/rules/replace/000033_bad-entries.md"
+    },
+    {
+      "kind": "C",
+      "id": "000034",
+      "status": "approved",
+      "title": "In force",
+      "path": "specs/conventions/rules/replace/000034_in-force.md"
+    },
+    {
+      "kind": "C",
+      "id": "000035",
+      "status": "replaced",
+      "title": "Replaced elsewhere",
+      "path": "specs/conventions/rules/replace/000035_replaced-elsewhere.md"
+    },
+    {
+      "kind": "C",
+      "id": "000036",
+      "status": "draft",
+      "title": "Replacing",
+      "path": "specs/conventions/rules/replace/000036_replacing.md"
+    },
+    {
+      "kind": "C",
+      "id": "000037",
+      "status": "approved",
+      "title": "Not replaced",
+      "path": "specs/conventions/rules/replace/000037_not-replaced.md"
+    },
+    {
+      "kind": "C",
+      "id": "000038",
+      "status": "replaced",
+      "title": "Unnamed",
+      "path": "specs/conventions/rules/replace/000038_unnamed.md"
+    },
+    {
+      "kind": "C",
+      "id": "000039",
+      "status": "replaced",
+      "title": "Wrong by",
+      "path": "specs/conventions/rules/replace/000039_wrong-by.md"
+    },
+    {
+      "kind": "C",
+      "id": "000042",
+      "status": "replaced",
+      "title": "Replaced with text",
+      "path": "specs/conventions/rules/replace/000042_replaced-text.md"
+    },
+    {
+      "kind": "W",
+      "id": "000041",
+      "status": "approved",
+      "title": "C",
+      "path": "specs/workflow/rules/numbers/000041_c.md"
+    }
+  ]
+}

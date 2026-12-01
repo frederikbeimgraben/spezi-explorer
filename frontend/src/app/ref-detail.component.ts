@@ -14,11 +14,12 @@ import {
 } from '@stupa-makers/ui-kit/screens';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
-import { codeExcerpt, type RefRow } from './model';
+import type { CodeRef } from './catalog';
+import { codeExcerpt, refOfItem } from './model';
 
 /**
- * The detail of one reference: the lines around it, its spec and its file.
- * (spec 000071)
+ * The detail of one reference: the lines around it, its spec and its file (spec 000020,
+ * 000021, 000071, 000105).
  */
 @Component({
   selector: 'app-ref-detail',
@@ -52,22 +53,23 @@ import { codeExcerpt, type RefRow } from './model';
 export class RefDetailComponent {
   readonly data = inject(DataService);
   readonly t = inject(I18n).t;
-  /** The position of the reference in the list, from the URL. */
-  readonly n = input('');
-  readonly ref = computed(() => this.data.refs()[Number(this.n())] ?? null);
+  /** The reference and its `<file>/<line>` from the URL (spec 000009). */
+  readonly id = input('');
+  readonly item = input('');
+  readonly ref = computed(() => refOfItem(this.data.catalog()?.codeRefs ?? [], this.id(), this.item()));
   readonly spec = computed(() => {
-    const r = this.ref();
-    return r?.ok && !r.repo ? (this.data.byId().get(r.ref) ?? null) : null;
+    const id = this.ref()?.target.id;
+    return id ? (this.data.byId().get(id) ?? null) : null;
   });
   readonly code = computed(() => {
     const r = this.ref();
     return r ? codeExcerpt(r) : '';
   });
 
-  readonly state = computed<LoadState<RefRow>>(() => {
+  readonly state = computed<LoadState<CodeRef>>(() => {
     const r = this.ref();
     if (r) return { state: 'ready', data: r };
-    if (!this.data.index()) return { state: 'loading' };
+    if (!this.data.catalog()) return { state: 'loading' };
     return { state: 'empty', heading: this.t('refMissing'), icon: 'link' };
   });
 
@@ -75,8 +77,8 @@ export class RefDetailComponent {
     const r = this.ref();
     if (!r) return { title: '' };
     return {
-      title: r.repo ? `${r.repo}:${r.ref}` : r.ref,
-      status: r.ok
+      title: r.ref,
+      status: r.target.ok
         ? { label: this.t('withSpec'), kind: 'accent' }
         : { label: this.t('withoutSpec'), kind: 'error' },
       meta: [{ label: this.t('line', { n: r.line }) }],
@@ -97,13 +99,9 @@ export class RefDetailComponent {
         data: [{ id: s.id, title: s.title, meta: [s.id], link: { commands: this.data.specLink(s.id) } }],
       };
     }
-    if (r?.repo) {
-      return {
-        state: 'ready',
-        data: [
-          { id: r.ref, title: r.ref, meta: [r.repo], link: { commands: this.data.externalLink(r.repo, r.ref) } },
-        ],
-      };
+    const link = r && r.target.id === null ? this.data.targetLink(r.target) : null;
+    if (r && link) {
+      return { state: 'ready', data: [{ id: r.ref, title: r.ref, code: 'title', link: { commands: link } }] };
     }
     return null;
   });

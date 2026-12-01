@@ -6,18 +6,24 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_cache.py:test_index_cache"
-  - "backend/tests/test_github.py:test_tarball_index"
+  - "frontend/src/app/source/loader.spec.ts:loader.oneLoad"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.oneTreeRequest"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.tokenHosts"
+  - "frontend/src/app/source/gitlab.spec.ts:GitLabClient.treePages"
+  - "frontend/src/app/source/codeberg.spec.ts:CodebergClient.treePages"
 implementation:
-  - backend/app/cache.py
-  - backend/app/github.py
+  - frontend/src/app/source/loader.ts
+  - frontend/src/app/source/cache.ts
+  - frontend/src/app/source/github.ts
+  - frontend/src/app/source/gitlab.ts
+  - frontend/src/app/source/codeberg.ts
 scope:
-  - backend
+  - frontend
 ---
 
 # One commit is loaded once
 
-The app must load the tree of a commit with one request to the API of the forge. It must load each needed file at the commit SHA, from `raw.githubusercontent.com` on GitHub and from the API on GitLab and Codeberg. It must build the index once and keep it by commit SHA.
+The app must load the tree of a commit with one request to the API of GitHub. On GitLab and Codeberg, the API gives the tree only in pages, so the app must use one request for each page. It must load each needed file at the commit SHA. On GitHub without a login, it must load the file from `raw.githubusercontent.com`. On GitHub with a login, it must load the file from the contents API, because `raw.githubusercontent.com` refuses a cross-origin request with a token. On GitLab and Codeberg, it must load the file from the API. It must build the index once and keep it by commit SHA.
 
 Reason: The files at a commit never change, so one download serves every later view.
 

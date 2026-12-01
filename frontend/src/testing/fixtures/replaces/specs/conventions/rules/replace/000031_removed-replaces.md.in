@@ -1,0 +1,16 @@
+---
+id: "000031"
+title: Removed replaces
+kind: convention
+status: removed
+owner: someone
+updated: 2026-06-01
+replaces:
+  - "000032"
+scope:
+  - spezi.toml
+---
+
+# Removed replaces
+
+A rule must be clear.

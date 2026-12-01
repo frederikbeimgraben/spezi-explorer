@@ -7,9 +7,9 @@ owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
   - "frontend/src/app/uml.spec.ts:uml.elementsForSpec"
-  - "frontend/src/app/pages.spec.ts:pages.specUml"
+  - "frontend/src/app/spec-detail.component.spec.ts:SpecDetailComponent.structures"
 implementation:
-  - frontend/src/app/uml.ts
+  - frontend/src/app/structures.ts
   - frontend/src/app/spec-detail.component.ts
 scope:
   - frontend

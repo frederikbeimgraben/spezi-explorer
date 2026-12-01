@@ -1,0 +1,18 @@
+---
+id: "000039"
+title: Wrong by
+kind: convention
+status: replaced
+owner: someone
+updated: 2026-06-01
+replaced_by:
+  - "000099"
+  - "000034"
+  - "000036"
+scope:
+  - spezi.toml
+---
+
+# Wrong by
+
+A rule must be clear.

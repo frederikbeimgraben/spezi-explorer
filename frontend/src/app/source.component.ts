@@ -1,9 +1,9 @@
-import { HttpClient } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
   Injectable,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -12,48 +12,85 @@ import { SelectSheetComponent, type SelectSheetOption } from '@stupa-makers/ui-k
 import type { ScreenScope } from '@stupa-makers/ui-kit/screens';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
-import { SHA_RE, type RepoRefs } from './model';
+import { placeFromInput, placeLink, type Page } from './place';
+import { isSha, repoKey } from './source/forge';
+import type { PickerRepo } from './source/repos';
+import { SourceService as Loader } from './source/source.service';
+import { AuthService } from './source/auth.service';
 
 /** The value of the ref chip that opens the sheet. */
 export const OTHER = '\u0000other';
 
-/** The page that the source chips switch. */
-export type SourcePage = 'specs' | 'refs' | 'uml';
+/** The branches and the tags of the repository that the page shows. */
+interface RepoRefs {
+  readonly key: string;
+  readonly defaultBranch: string;
+  readonly branches: readonly string[];
+  readonly tags: readonly string[];
+}
 
 /**
- * The source of a page: the chips `Repo` and `Stand` of the list screen and the sheet for any
- * branch, tag or commit SHA. (spec 000004)
+ * The source of a page: the chips `Repo` and `Ref` of the list screen and the sheet for any
+ * branch, tag or commit SHA (spec 000003, 000004, 000006).
  */
 @Injectable({ providedIn: 'root' })
 export class SourceService {
   private readonly data = inject(DataService);
   private readonly router = inject(Router);
-  private readonly http = inject(HttpClient);
+  private readonly loader = inject(Loader);
+  private readonly auth = inject(AuthService);
   private readonly t = inject(I18n).t;
 
-  /** The sheet "Stand wählen" is open, for this page. */
-  readonly sheet = signal<SourcePage | null>(null);
+  /** The sheet "Choose ref" is open, for this page. */
+  readonly sheet = signal<Page | null>(null);
+  /** The refs of the current repository, loaded once per repository. */
+  readonly repoRefs = signal<RepoRefs | null>(null);
+  /** The repositories of the picker after the login (spec 000003). */
+  readonly picker = signal<readonly PickerRepo[]>([]);
+
+  private readonly repoName = computed(() => {
+    const p = this.data.place();
+    return p ? `${p.host}/${p.owner}/${p.repo}` : '';
+  });
+
+  constructor() {
+    effect(() => {
+      const p = this.data.place();
+      const head = this.data.snapshot()?.head;
+      if (!p || !head) return;
+      const key = repoKey(p);
+      if (this.repoRefs()?.key === key) return;
+      void this.loader.refNames(p).then(
+        (r) => this.repoRefs.set({ key, defaultBranch: head.branch, ...r }),
+        () => undefined,
+      );
+    });
+    effect(() => {
+      if (this.auth.token() === null) this.picker.set([]);
+      else void this.loader.pickerRepos().then((r) => this.picker.set(r), () => this.picker.set([]));
+    });
+  }
 
   private readonly repoOptions = computed(() => {
-    const repos = this.data.repos();
-    const list = repos.includes(this.data.repo()) ? repos : [this.data.repo(), ...repos];
+    const current = this.repoName();
+    const repos = this.picker().map((r) => `github.com/${r.fullName}`);
+    const list = !current || repos.includes(current) ? repos : [current, ...repos];
     return list.map((r) => ({ value: r, label: r }));
   });
   private readonly refOptions = computed(() => {
-    const refs = this.data.repoRefs();
-    const list = [refs?.defaultBranch ?? '', this.data.ref(), ...(refs?.tags.slice(0, 4) ?? [])];
+    const refs = this.repoRefs();
+    const ref = this.data.place()?.ref ?? '';
+    const shown = isSha(ref) ? '' : ref;
+    const list = [refs?.defaultBranch ?? '', shown, ...(refs?.tags.slice(0, 4) ?? [])];
     const unique = [...new Set(list.filter(Boolean))];
     return [
       ...unique.map((r) => ({ value: r, label: r })),
       { value: OTHER, label: this.t('otherRef') },
     ];
   });
-  /** (spec 000006): the ref and the first 7 characters of its commit. */
-  readonly refText = computed(() => {
-    const sha = this.data.sha().slice(0, 7);
-    return sha ? `${this.data.ref()} · ${sha}` : this.data.ref();
-  });
-  /** The scope of the list screen: the chips `Repo` and `Stand`. */
+  /** The first 7 characters of the commit (spec 000006). */
+  readonly refText = computed(() => this.data.sha().slice(0, 7) || (this.data.place()?.ref ?? ''));
+  /** The scope of the list screen: the chips `Repo` and `Ref`. */
   readonly scope = computed<ScreenScope>(() => ({
     label: this.t('source'),
     chips: [
@@ -62,43 +99,36 @@ export class SourceService {
         label: this.t('repo'),
         icon: 'package',
         options: this.repoOptions(),
-        value: this.data.repo(),
+        value: this.repoName(),
       },
       {
         key: 'ref',
         label: this.t('ref'),
         icon: 'flow',
         options: this.refOptions(),
-        value: this.data.ref(),
+        value: '',
         text: this.refText(),
       },
     ],
   }));
 
   /** A chip of the scope got a new value. */
-  change(page: SourcePage, e: { readonly key: string; readonly value: string }): void {
-    if (e.key === 'repo') this.setRepo(page, e.value);
+  change(page: Page, e: { readonly key: string; readonly value: string }): void {
+    if (e.key === 'repo') this.openRepo(page, e.value);
     else if (e.value === OTHER) this.sheet.set(page);
-    else if (e.value !== this.data.ref()) this.go(page, this.data.repo(), e.value);
+    else this.go(page, e.value);
   }
 
-  private setRepo(page: SourcePage, repo: string): void {
-    if (repo === this.data.repo()) return;
-    this.http.get<RepoRefs>(`/api/repos/${encodeURIComponent(repo)}/refs`).subscribe({
-      next: (r) => this.go(page, r.repo, r.defaultBranch),
-      error: () => undefined,
-    });
+  private openRepo(page: Page, repo: string): void {
+    const place = placeFromInput(repo);
+    if (place && repo !== this.repoName()) void this.router.navigate(placeLink({ ...place, page }));
   }
 
-  go(page: SourcePage, repo: string, ref: string): void {
+  /** Open a ref of the current repository on a page. */
+  go(page: Page, ref: string): void {
     this.sheet.set(null);
-    const base =
-      page === 'refs'
-        ? ['/verweise', repo, ref]
-        : page === 'uml'
-          ? ['/', repo, ref, 'uml']
-          : ['/', repo, ref];
-    void this.router.navigate(base);
+    const p = this.data.place();
+    if (p) void this.router.navigate(placeLink({ ...p, ref, page, id: null, item: null }));
   }
 }
 
@@ -116,7 +146,7 @@ export class SourceService {
       (openChange)="$event || source.sheet.set(null)"
       [heading]="t('chooseRef')"
       [options]="options()"
-      [value]="data.ref()"
+      [value]="data.place()?.ref ?? ''"
       [search]="{ placeholder: t('searchRef') }"
       [(query)]="query"
       [listLabel]="t('refList')"
@@ -137,7 +167,7 @@ export class SourceSheetComponent {
    * and the commit when the search is a SHA of 7 to 40 hex characters.
    */
   readonly options = computed<readonly SelectSheetOption[] | null>(() => {
-    const refs = this.data.repoRefs();
+    const refs = this.source.repoRefs();
     if (!refs) return null;
     const q = this.query().trim().toLowerCase();
     const branches = [refs.defaultBranch, ...refs.branches.filter((b) => b !== refs.defaultBranch)];
@@ -145,13 +175,13 @@ export class SourceSheetComponent {
       ...branches.map((b) => ({ value: b, label: b, sub: this.t('branch') })),
       ...refs.tags.map((x) => ({ value: x, label: x, sub: this.t('tag') })),
     ].filter((o) => o.label.toLowerCase().includes(q));
-    const sha = SHA_RE.test(q) ? [{ value: q, label: q, sub: this.t('commit') }] : [];
+    const sha = isSha(q) ? [{ value: q, label: q, sub: this.t('commit') }] : [];
     return [...sha, ...rows].slice(0, 100);
   });
 
   pick(value: string | readonly string[]): void {
     const page = this.source.sheet() ?? 'specs';
     this.query.set('');
-    this.source.go(page, this.data.repo(), String(value));
+    this.source.go(page, String(value));
   }
 }

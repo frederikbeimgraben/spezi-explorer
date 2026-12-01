@@ -14,8 +14,7 @@ scope:
 
 # The explorer is one container
 
-The explorer must run as one container that serves the frontend and the API on one port. The
-configuration must come only from environment variables.
+The explorer must run as one container that serves the frontend and the API on one port. The configuration must come only from environment variables.
 
 Reason: One container keeps the deploy in nixos-stupa to one service.
 

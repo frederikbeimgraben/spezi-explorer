@@ -1,0 +1,12 @@
+base_ref = "origin/main"
+code_dirs = []
+max_elements = 3
+ste = false
+repo = "github.com/example/sections"
+
+[features]
+mcp = false
+agents = false
+claude = false
+ci = false
+skills = false

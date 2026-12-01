@@ -1,0 +1,34 @@
+---
+id: "000071"
+title: A good decision
+kind: decision
+status: approved
+owner: someone
+updated: 2026-03-01
+
+implementation: null
+scope:
+  - src
+---
+
+# A good decision
+
+## Context
+
+The context.
+
+## Decision
+
+We must choose.
+
+```text
+# not a heading
+```
+
+## Alternatives
+
+None.
+
+## Consequences
+
+Some.

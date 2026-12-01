@@ -1,0 +1,40 @@
+---
+id: "000053"
+title: Text with table
+kind: protocol
+status: approved
+owner: someone
+updated: 2026-03-01
+version: 1
+media_type: text/csv
+implementation: null
+scope:
+  - src
+---
+
+# Text with table
+
+
+The sender must send this file.
+
+## Transport
+
+| Part | Value |
+| --- | --- |
+| Medium | File |
+
+## Schema
+
+| Column | Meaning |
+| --- | --- |
+| a | The first. |
+
+## Example
+
+```
+a,b
+```
+
+## Compatibility
+
+A reader must ignore more columns.

@@ -1,0 +1,22 @@
+---
+id: "000033"
+title: Bad entries
+kind: convention
+status: approved
+owner: someone
+updated: 2026-06-01
+replaces:
+  - "33"
+  - "000033"
+  - github.com/example/other:000001
+  - "000099"
+  - "000034"
+  - "000035"
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Bad entries
+
+A rule must be clear.

@@ -1,0 +1,25 @@
+---
+id: "000062"
+title: No mermaid
+kind: structure
+status: approved
+owner: someone
+updated: 2026-03-01
+diagram: class
+implementation: null
+scope:
+  - src
+---
+
+# No mermaid
+
+The code must agree with the diagram.
+
+## Diagram
+
+```text
+classDiagram
+```
+
+## Elements
+

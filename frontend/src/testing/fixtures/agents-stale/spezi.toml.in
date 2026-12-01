@@ -1,0 +1,9 @@
+code_dirs = []
+ste = false
+
+[features]
+mcp = false
+agents = true
+claude = false
+ci = false
+skills = false

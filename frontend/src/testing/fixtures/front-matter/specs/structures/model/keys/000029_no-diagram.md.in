@@ -1,0 +1,15 @@
+---
+id: "000029"
+title: No diagram
+kind: structure
+status: draft
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope:
+  - src
+---
+
+# No diagram
+
+The code must follow this rule.

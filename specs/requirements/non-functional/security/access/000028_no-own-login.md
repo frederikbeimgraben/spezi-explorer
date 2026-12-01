@@ -6,7 +6,7 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_api.py:test_no_cookie"
+  - "backend/tests/test_main.py:test_no_cookie"
 implementation:
   - backend/app/main.py
 scope:

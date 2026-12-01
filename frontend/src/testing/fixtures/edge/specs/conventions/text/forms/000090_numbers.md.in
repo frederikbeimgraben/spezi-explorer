@@ -1,0 +1,17 @@
+---
+id: "000090"
+title: Emphasis and numbers
+kind: convention
+status: approved
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Emphasis and numbers
+
+A rule must name **000080** and _000083_ and 000080-x and x000080 and 0000801 and v000080 and #000080.
+
+Is it 1,000,000 or 1.000080? It must be (spec 000080, 000083).

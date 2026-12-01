@@ -1,0 +1,16 @@
+---
+id: "000085"
+title: A file with CRLF
+kind: convention
+status: approved
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A file with CRLF
+
+A file must have one line
+end (spec 000999).

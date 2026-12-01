@@ -14,8 +14,7 @@ scope:
 
 # The pages Specs and References use list and detail
 
-The pages `Specs` and `References` must use the list/detail layout of the ui-kit. On a phone, the
-list and the detail must show one at a time.
+The pages `Specs` and `References` must use the list/detail layout of the ui-kit. On a phone, the list and the detail must show one at a time.
 
 Reason: All apps on the ui-kit use the same layout for a list and its detail.
 

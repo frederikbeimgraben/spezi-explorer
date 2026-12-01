@@ -1,0 +1,484 @@
+{
+  "check": {
+    "specs": 28,
+    "upstream": 0,
+    "errors": [
+      {
+        "file": "specs/protocols/api/msg/000052_text-with-schema.schema.json",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000055_wrong-dialect.schema.json",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000056_list-schema.schema.json",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000057_no-json-block.schema.json",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000058_good.schema.json",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/orphan/000059_orphan.schema.json",
+        "line": 1,
+        "message": "file name has the wrong form",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/heads/000072_title-mismatch.md",
+        "line": 1,
+        "message": "the body must have one # heading equal to the title",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/heads/000073_two-headings.md",
+        "line": 1,
+        "message": "the body must have one # heading equal to the title",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/heads/000074_no-must.md",
+        "line": 1,
+        "message": "the rule text has no must or must not",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/heads/000075_labels.md",
+        "line": 1,
+        "message": "labels must be Reason, then Test, once each",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/heads/000076_labels-twice.md",
+        "line": 1,
+        "message": "labels must be Reason, then Test, once each",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/heads/000077_no-heading.md",
+        "line": 1,
+        "message": "the body must have one # heading equal to the title",
+        "rule": null
+      },
+      {
+        "file": "specs/conventions/text/heads/000079_draft-must.md",
+        "line": 1,
+        "message": "the rule text has no must or must not",
+        "rule": null
+      },
+      {
+        "file": "specs/decisions/arch/choice/000070_missing-section.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Context, ## Decision, ## Alternatives, ## Consequences",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000050_wrong-heads.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Transport, ## Schema, ## Example, ## Compatibility",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000051_no-example-block.md",
+        "line": 1,
+        "message": "## Example must hold at least one code block",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000052_text-with-schema.md",
+        "line": 1,
+        "message": "a format that is not JSON has no schema file",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000052_text-with-schema.md",
+        "line": 1,
+        "message": "## Schema of a format that is not JSON must hold a table",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000054_missing-schema.md",
+        "line": 1,
+        "message": "the schema file 000054_missing-schema.schema.json is missing",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000055_wrong-dialect.md",
+        "line": 1,
+        "message": "000055_wrong-dialect.schema.json must set $schema to https://json-schema.org/draft/2020-12/schema",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000056_list-schema.md",
+        "line": 1,
+        "message": "000056_list-schema.schema.json must set $schema to https://json-schema.org/draft/2020-12/schema",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/msg/000057_no-json-block.md",
+        "line": 1,
+        "message": "## Example has no json code block",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000060_wrong-heads.md",
+        "line": 1,
+        "message": "the body must have the # title, then ## Diagram, ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000061_two-blocks.md",
+        "line": 1,
+        "message": "## Diagram must hold exactly one mermaid code block",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000062_no-mermaid.md",
+        "line": 1,
+        "message": "## Diagram must hold exactly one mermaid code block",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000063_wrong-start.md",
+        "line": 1,
+        "message": "a state diagram must start with stateDiagram-v2",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000063_wrong-start.md",
+        "line": 1,
+        "message": "the diagram must not hold styles, colors or click actions",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000063_wrong-start.md",
+        "line": 1,
+        "message": "## Elements must hold the table | Element | Path | Meaning |",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000064_rows.md",
+        "line": 1,
+        "message": "the diagram must not hold styles, colors or click actions",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000064_rows.md",
+        "line": 1,
+        "message": "4 elements; a diagram has at most 3",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000064_rows.md",
+        "line": 34,
+        "message": "element 'Item' of the table is not in the diagram",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000064_rows.md",
+        "line": 36,
+        "message": "element 'Shop' of the table is not in the diagram",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000064_rows.md",
+        "line": 34,
+        "message": "path 'src/missing.py' of element 'Item' does not exist",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000064_rows.md",
+        "line": 25,
+        "message": "element 'Customer' of the diagram has no row in ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000065_states.md",
+        "line": 1,
+        "message": "the diagram must not hold styles, colors or click actions",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000065_states.md",
+        "line": 24,
+        "message": "element 'Closed' of the diagram has no row in ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000066_sequence.md",
+        "line": 26,
+        "message": "element 'Gone' of the diagram has no row in ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000066_sequence.md",
+        "line": 25,
+        "message": "element 'Server-' of the diagram has no row in ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000066_sequence.md",
+        "line": 23,
+        "message": "element 'User' of the diagram has no row in ## Elements",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000068_bad-table.md",
+        "line": 1,
+        "message": "the diagram must not hold styles, colors or click actions",
+        "rule": null
+      },
+      {
+        "file": "specs/structures/model/parts/000068_bad-table.md",
+        "line": 1,
+        "message": "## Elements must hold the table | Element | Path | Meaning |",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/orphan/000059_orphan.schema.json",
+        "line": 1,
+        "message": "no protocol spec owns this schema file",
+        "rule": null
+      },
+      {
+        "file": "specs/protocols/api/orphan/extra.schema.json",
+        "line": 1,
+        "message": "no protocol spec owns this schema file",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 3,
+        "message": "000007 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 5,
+        "message": "000008 names no rule of the project",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": 56,
+        "message": "000049 names no rule of the project",
+        "rule": null
+      }
+    ],
+    "warnings": [],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "000072",
+      "status": "approved",
+      "title": "The real title",
+      "path": "specs/conventions/text/heads/000072_title-mismatch.md"
+    },
+    {
+      "kind": "C",
+      "id": "000073",
+      "status": "approved",
+      "title": "Two headings",
+      "path": "specs/conventions/text/heads/000073_two-headings.md"
+    },
+    {
+      "kind": "C",
+      "id": "000074",
+      "status": "approved",
+      "title": "Without the word",
+      "path": "specs/conventions/text/heads/000074_no-must.md"
+    },
+    {
+      "kind": "C",
+      "id": "000075",
+      "status": "approved",
+      "title": "Labels",
+      "path": "specs/conventions/text/heads/000075_labels.md"
+    },
+    {
+      "kind": "C",
+      "id": "000076",
+      "status": "approved",
+      "title": "Labels twice",
+      "path": "specs/conventions/text/heads/000076_labels-twice.md"
+    },
+    {
+      "kind": "C",
+      "id": "000077",
+      "status": "approved",
+      "title": "No heading",
+      "path": "specs/conventions/text/heads/000077_no-heading.md"
+    },
+    {
+      "kind": "C",
+      "id": "000078",
+      "status": "removed",
+      "title": "Must in code",
+      "path": "specs/conventions/text/heads/000078_must-in-code.md"
+    },
+    {
+      "kind": "C",
+      "id": "000079",
+      "status": "draft",
+      "title": "A draft in capitals",
+      "path": "specs/conventions/text/heads/000079_draft-must.md"
+    },
+    {
+      "kind": "D",
+      "id": "000070",
+      "status": "approved",
+      "title": "A decision",
+      "path": "specs/decisions/arch/choice/000070_missing-section.md"
+    },
+    {
+      "kind": "D",
+      "id": "000071",
+      "status": "approved",
+      "title": "A good decision",
+      "path": "specs/decisions/arch/choice/000071_good.md"
+    },
+    {
+      "kind": "P",
+      "id": "000050",
+      "status": "approved",
+      "title": "Wrong heads",
+      "path": "specs/protocols/api/msg/000050_wrong-heads.md"
+    },
+    {
+      "kind": "P",
+      "id": "000051",
+      "status": "approved",
+      "title": "No example block",
+      "path": "specs/protocols/api/msg/000051_no-example-block.md"
+    },
+    {
+      "kind": "P",
+      "id": "000052",
+      "status": "approved",
+      "title": "Text with schema",
+      "path": "specs/protocols/api/msg/000052_text-with-schema.md"
+    },
+    {
+      "kind": "P",
+      "id": "000053",
+      "status": "approved",
+      "title": "Text with table",
+      "path": "specs/protocols/api/msg/000053_text-with-table.md"
+    },
+    {
+      "kind": "P",
+      "id": "000054",
+      "status": "approved",
+      "title": "Missing schema",
+      "path": "specs/protocols/api/msg/000054_missing-schema.md"
+    },
+    {
+      "kind": "P",
+      "id": "000055",
+      "status": "approved",
+      "title": "Wrong dialect",
+      "path": "specs/protocols/api/msg/000055_wrong-dialect.md"
+    },
+    {
+      "kind": "P",
+      "id": "000056",
+      "status": "approved",
+      "title": "List schema",
+      "path": "specs/protocols/api/msg/000056_list-schema.md"
+    },
+    {
+      "kind": "P",
+      "id": "000057",
+      "status": "approved",
+      "title": "No json block",
+      "path": "specs/protocols/api/msg/000057_no-json-block.md"
+    },
+    {
+      "kind": "P",
+      "id": "000058",
+      "status": "approved",
+      "title": "Good message",
+      "path": "specs/protocols/api/msg/000058_good.md"
+    },
+    {
+      "kind": "U",
+      "id": "000060",
+      "status": "approved",
+      "title": "Wrong heads",
+      "path": "specs/structures/model/parts/000060_wrong-heads.md"
+    },
+    {
+      "kind": "U",
+      "id": "000061",
+      "status": "approved",
+      "title": "Two blocks",
+      "path": "specs/structures/model/parts/000061_two-blocks.md"
+    },
+    {
+      "kind": "U",
+      "id": "000062",
+      "status": "approved",
+      "title": "No mermaid",
+      "path": "specs/structures/model/parts/000062_no-mermaid.md"
+    },
+    {
+      "kind": "U",
+      "id": "000063",
+      "status": "approved",
+      "title": "Wrong start",
+      "path": "specs/structures/model/parts/000063_wrong-start.md"
+    },
+    {
+      "kind": "U",
+      "id": "000064",
+      "status": "approved",
+      "title": "Rows",
+      "path": "specs/structures/model/parts/000064_rows.md"
+    },
+    {
+      "kind": "U",
+      "id": "000065",
+      "status": "approved",
+      "title": "States",
+      "path": "specs/structures/model/parts/000065_states.md"
+    },
+    {
+      "kind": "U",
+      "id": "000066",
+      "status": "approved",
+      "title": "Sequence",
+      "path": "specs/structures/model/parts/000066_sequence.md"
+    },
+    {
+      "kind": "U",
+      "id": "000067",
+      "status": "approved",
+      "title": "Entity",
+      "path": "specs/structures/model/parts/000067_entity.md"
+    },
+    {
+      "kind": "U",
+      "id": "000068",
+      "status": "approved",
+      "title": "Bad table",
+      "path": "specs/structures/model/parts/000068_bad-table.md"
+    }
+  ]
+}

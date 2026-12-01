@@ -1,0 +1,15 @@
+---
+id: "000070"
+title: A rule of the branch
+kind: convention
+status: approved
+owner: someone
+updated: 2026-09-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A rule of the branch
+
+The team must follow this rule.

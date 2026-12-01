@@ -15,7 +15,6 @@ scope:
 
 # The detail shows the front matter
 
-The detail must show the rule ID, the title, the kind, the status, the owner and the date of
-`updated`.
+The detail must show the rule ID, the title, the kind, the status, the owner and the date of `updated`.
 
 Test: Unit test of the detail page.

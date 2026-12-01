@@ -1,0 +1,18 @@
+---
+id: "000041"
+title: Convention links
+kind: convention
+status: approved
+owner: someone
+updated: 2026-02-01
+protocols:
+  - "000026"
+  - "000027"
+implementation: null
+scope:
+  - src
+---
+
+# Convention links
+
+The code must follow this rule.

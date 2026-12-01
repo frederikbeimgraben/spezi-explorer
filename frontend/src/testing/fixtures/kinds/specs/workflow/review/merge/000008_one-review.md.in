@@ -1,0 +1,15 @@
+---
+id: "000008"
+title: A change has one review
+kind: workflow
+status: approved
+owner: someone
+updated: 2026-01-08
+implementation: null
+scope:
+  - src
+---
+
+# A change has one review
+
+A change must have one review before the merge (spec 000006, 000007).

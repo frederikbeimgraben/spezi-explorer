@@ -15,7 +15,6 @@ scope:
 
 # The detail of a protocol spec shows version and media type
 
-The head of the detail of a protocol spec must show `version` as `v<version>` and `media_type`
-in the line of the front matter.
+The head of the detail of a protocol spec must show `version` as `v<version>` and `media_type` in the line of the front matter.
 
 Test: Unit test of the detail page.

@@ -1,0 +1,37 @@
+---
+id: "000056"
+title: List schema
+kind: protocol
+status: approved
+owner: someone
+updated: 2026-03-01
+version: 1
+media_type: application/json
+implementation: null
+scope:
+  - src
+---
+
+# List schema
+
+The sender must send this message.
+
+## Transport
+
+| Part | Value |
+| --- | --- |
+| Medium | HTTP |
+
+## Schema
+
+x
+
+## Example
+
+```json
+{}
+```
+
+## Compatibility
+
+A receiver must ignore unknown keys.

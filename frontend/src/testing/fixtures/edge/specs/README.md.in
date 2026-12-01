@@ -1,0 +1,36 @@
+# Specs
+
+The binding rules of this project. The kind folders of `specs/` hold the rules of the project, `specs/.upstream/` the rules of different repositories and `specs/.templates/` the templates. The command `spezi install` writes this file. Do not change it by hand (spec 000007).
+
+A new spec starts with `spezi new <kind> <area>/<topic> <name> "<title>" --scope <path>` (spec 000008).
+
+## Tree
+
+```
+specs/
+  conventions/
+    My Area/  x
+    it's/     x
+    text/     forms
+```
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000088](conventions/My Area/x/000088_space.md) | A rule in a folder with a space | approved |
+| [000089](conventions/it's/x/000089_quote.md) | A rule in a folder with a quote | approved |
+| [000080](conventions/text/forms/000080_quoted.md) | A quoted title: with a colon | approved |
+| [000081](conventions/text/forms/000081_single.md) | Single # quoted | approved |
+| [000082](conventions/text/forms/000082_list-title.md) | ('A list title',) | None |
+| [000083](conventions/text/forms/000083_unicode.md) | Ünïcödé — the “title” | approved |
+| [000085](conventions/text/forms/000085_crlf.md) | A file with CRLF | approved |
+| [000086](conventions/text/forms/000086_cr.md) | A file with CR | approved |
+| [000087](conventions/text/forms/000087_tabs.md) | Tabs and spaces | approved |
+| [000090](conventions/text/forms/000090_numbers.md) | Emphasis and numbers | approved |
+
+## Upstream
+
+The rules of different repositories that apply to this project (spec 000049).
+
+No rules.

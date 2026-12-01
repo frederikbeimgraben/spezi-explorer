@@ -1,0 +1,31 @@
+---
+id: "000061"
+title: Two blocks
+kind: structure
+status: approved
+owner: someone
+updated: 2026-03-01
+diagram: class
+implementation: null
+scope:
+  - src
+---
+
+# Two blocks
+
+The code must agree with the diagram.
+
+## Diagram
+
+```mermaid
+classDiagram
+  class A
+```
+
+```mermaid
+classDiagram
+  class B
+```
+
+## Elements
+

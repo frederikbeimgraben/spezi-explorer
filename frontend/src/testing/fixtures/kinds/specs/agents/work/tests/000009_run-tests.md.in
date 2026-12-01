@@ -1,0 +1,15 @@
+---
+id: "000009"
+title: An agent runs the tests
+kind: agent
+status: approved
+owner: someone
+updated: 2026-01-09
+implementation: null
+scope:
+  - tests
+---
+
+# An agent runs the tests
+
+An agent must run the tests before it stops.

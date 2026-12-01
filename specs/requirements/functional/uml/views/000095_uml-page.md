@@ -6,20 +6,15 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_umlindex.py:test_views_in_order"
-  - "backend/tests/test_umlindex.py:test_no_uml_folder"
-  - "backend/tests/test_umlindex.py:test_format_error_keeps_the_file"
-  - "frontend/src/app/pages.spec.ts:pages.umlBroken"
+  - "frontend/src/app/pages.spec.ts:pages.uml"
   - "frontend/src/app/pages.spec.ts:pages.umlNone"
-  - "frontend/src/app/pages.spec.ts:pages.umlFirstView"
+  - "frontend/src/app/uml.spec.ts:uml.structureList"
   - "frontend/src/app/uml.spec.ts:uml.kindOf"
 implementation:
-  - backend/app/umlindex.py
+  - frontend/src/app/structures.ts
   - frontend/src/app/routes.ts
-  - frontend/src/app/app.ts
   - frontend/src/app/uml.component.ts
 scope:
-  - backend
   - frontend
 ---
 

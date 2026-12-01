@@ -6,9 +6,9 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_github_hosts"
+  - "backend/tests/test_main.py:test_github_hosts"
 implementation:
-  - backend/app/github.py
+  - backend/app/token.py
 scope:
   - backend
 ---

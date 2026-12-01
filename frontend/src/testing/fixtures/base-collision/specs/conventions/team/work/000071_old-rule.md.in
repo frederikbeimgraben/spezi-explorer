@@ -1,0 +1,15 @@
+---
+id: "000071"
+title: An old rule
+kind: convention
+status: approved
+owner: someone
+updated: 2026-09-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# An old rule
+
+The team must follow this rule.

@@ -1,0 +1,193 @@
+{
+  "check": {
+    "specs": 0,
+    "upstream": 7,
+    "errors": [
+      {
+        "file": "specs/.upstream/github.com/example/rules/conventions/text/000008_shallow.md",
+        "line": 1,
+        "message": "must be <area>/<topic>/<file> below the kind folder",
+        "rule": null
+      },
+      {
+        "file": "specs/.upstream/github.com/example/rules/conventions/text/style/000009_no-front.md",
+        "line": 1,
+        "message": "no front matter",
+        "rule": null
+      },
+      {
+        "file": "specs/.upstream/github.com/example/other",
+        "line": null,
+        "message": "no repository of this name in spezi.toml or in a list transitive",
+        "rule": null
+      },
+      {
+        "file": "spezi.toml",
+        "line": 29,
+        "message": "upstream 'Example/Bad' is not <host>/<group>/.../<repo>",
+        "rule": null
+      },
+      {
+        "file": "spezi.toml",
+        "line": 23,
+        "message": "upstream 'github.com/example/noref' must have ref",
+        "rule": null
+      },
+      {
+        "file": "spezi.toml",
+        "line": 29,
+        "message": "upstream 'Example/Bad' has no copy in specs/.upstream/; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.toml",
+        "line": 20,
+        "message": "upstream 'github.com/example/nocopy' has no copy in specs/.upstream/; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.toml",
+        "line": 8,
+        "message": "include 'agents' of 'github.com/example/parts' is not in the copy; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "specs/.upstream/github.com/example/parts/notes.txt",
+        "line": 1,
+        "message": "not in include of spezi.toml; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "specs/.upstream/github.com/example/parts/workflow/team/review/000002_review.md",
+        "line": 1,
+        "message": "not in include of spezi.toml; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.toml",
+        "line": 15,
+        "message": "transitive 'github.com/example/absent' of 'github.com/example/rules' is not in specs/.upstream/github.com/example/rules/spezi.lock",
+        "rule": null
+      },
+      {
+        "file": "specs/.upstream/github.com/example/deep/spezi.lock",
+        "line": 1,
+        "message": "the copy of a transitive upstream must not hold it; run spezi install",
+        "rule": null
+      },
+      {
+        "file": ".gitattributes",
+        "line": 1,
+        "message": "the line 'specs/.upstream/** -text' is missing; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.lock",
+        "line": 1,
+        "message": "no entry for 'Example/Bad'; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.lock",
+        "line": 1,
+        "message": "no entry for 'github.com/example/nocopy'; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.lock",
+        "line": 15,
+        "message": "'github.com/example/gone' is not in spezi.toml or in a list transitive; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.lock",
+        "line": 9,
+        "message": "'github.com/example/deep' does not agree with the spezi.lock of github.com/example/rules; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.lock",
+        "line": 21,
+        "message": "'github.com/example/noref' does not agree with ref or include in spezi.toml; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "spezi.lock",
+        "line": 27,
+        "message": "'github.com/example/parts' does not agree with ref or include in spezi.toml; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "specs/.upstream/github.com/example/changed",
+        "line": null,
+        "message": "the copy does not agree with its hash in spezi.lock; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "specs/README.md",
+        "line": null,
+        "message": "the index is not current; run spezi install",
+        "rule": null
+      },
+      {
+        "file": "AGENTS.md",
+        "line": 1,
+        "message": "the rules for agents are not current; run spezi install",
+        "rule": null
+      }
+    ],
+    "warnings": [],
+    "changed": []
+  },
+  "list": [
+    {
+      "kind": "C",
+      "id": "github.com/example/changed:000001",
+      "status": "approved",
+      "title": "A rule of changed",
+      "path": "specs/.upstream/github.com/example/changed/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/deep:000001",
+      "status": "approved",
+      "title": "A rule of deep",
+      "path": "specs/.upstream/github.com/example/deep/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/noref:000001",
+      "status": "approved",
+      "title": "A rule of noref",
+      "path": "specs/.upstream/github.com/example/noref/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/other:000001",
+      "status": "approved",
+      "title": "A rule of other",
+      "path": "specs/.upstream/github.com/example/other/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/parts:000001",
+      "status": "approved",
+      "title": "A rule of parts",
+      "path": "specs/.upstream/github.com/example/parts/conventions/text/style/000001_rule.md"
+    },
+    {
+      "kind": "W",
+      "id": "github.com/example/parts:000002",
+      "status": "approved",
+      "title": "A review rule of parts",
+      "path": "specs/.upstream/github.com/example/parts/workflow/team/review/000002_review.md"
+    },
+    {
+      "kind": "C",
+      "id": "github.com/example/rules:000001",
+      "status": "approved",
+      "title": "A rule of rules",
+      "path": "specs/.upstream/github.com/example/rules/conventions/text/style/000001_rule.md"
+    }
+  ]
+}

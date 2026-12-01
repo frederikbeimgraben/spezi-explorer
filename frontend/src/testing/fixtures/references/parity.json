@@ -1,0 +1,14 @@
+{
+  "history": [
+    {
+      "tag": "v1",
+      "write": {
+        "specs/conventions/old/rules/000020_approved.md": "---\nid: \"000020\"\ntitle: An old rule\nkind: convention\nstatus: approved\nowner: someone\nupdated: 2025-01-01\nimplementation: null\nscope:\n  - src\n---\n\n# An old rule\n\nA text must be old.\n",
+        "specs/conventions/old/rules/000021_removed.md": "---\nid: \"000021\"\ntitle: A removed old rule\nkind: convention\nstatus: removed\nowner: someone\nupdated: 2025-01-01\nscope:\n  - src\n---\n\n# A removed old rule\n\nA text must be older.\n",
+        "specs/conventions/old/rules/000022_weird.md": "---\nid: \"000022\"\ntitle: A weird old rule\nkind: convention\nstatus: weird\nowner: someone\nupdated: 2025-01-01\nscope:\n  - src\n---\n\n# A weird old rule\n\nA text must be weird.\n",
+        "specs/conventions/old/rules/000023_no-status.md": "---\nid: \"000023\"\ntitle: An old rule without status\nkind: convention\nowner: someone\nupdated: 2025-01-01\nscope:\n  - src\n---\n\n# An old rule without status\n\nA text must be plain.\n",
+        "specs/.upstream/github.com/example/rules/conventions/text/style/000024_copy.md": "---\nid: \"000024\"\ntitle: Only in the copy\nkind: convention\nstatus: approved\nowner: someone\nupdated: 2025-01-01\nscope:\n  - src\n---\n\n# Only in the copy\n\nA copy must not count.\n"
+      }
+    }
+  ]
+}

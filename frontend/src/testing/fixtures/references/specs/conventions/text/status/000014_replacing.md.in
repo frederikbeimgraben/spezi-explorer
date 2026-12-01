@@ -1,0 +1,17 @@
+---
+id: "000014"
+title: A replacing rule
+kind: convention
+status: approved
+owner: someone
+updated: 2026-04-01
+replaces:
+  - "000013"
+implementation: null
+scope:
+  - src
+---
+
+# A replacing rule
+
+A text must be green.

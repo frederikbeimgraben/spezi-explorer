@@ -1,10 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import type { FilterDef, ListGroup, ListQuery, LoadState, StatusKind } from '@stupa-makers/ui-kit';
 import { ListDetailScreenComponent } from '@stupa-makers/ui-kit/screens';
+import { shownStatus, type Rule } from './catalog';
+import { CurrentVersionComponent } from './current.component';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
-import { KINDS, STATUSES, filterSpecs, groupSpecs, statusOf, type Spec } from './model';
+import { KINDS, ORIGINS, STATUSES, filterSpecs, groupSpecs } from './model';
 import { SourceService } from './source.component';
+import { sourceState } from './states';
 
 export const STATUS_KIND: Record<string, StatusKind> = {
   draft: 'warn',
@@ -14,11 +17,6 @@ export const STATUS_KIND: Record<string, StatusKind> = {
   error: 'error',
 };
 
-/** The text of a failed load by its HTTP status. */
-export function errorKey(status: number): string {
-  return status === 404 ? 'notFound' : status === 413 ? 'tooLarge' : 'loadFailed';
-}
-
 /** The value of one filter of a list query, or the empty string. */
 export function queryValue(q: ListQuery, key: string): string {
   const v = q.filters[key];
@@ -26,15 +24,15 @@ export function queryValue(q: ListQuery, key: string): string {
 }
 
 /**
- * The page `Specs`: the list of every spec at the source and the detail of one, on the
- * list/detail screen of the kit. (spec 000010), (spec 000011),
- * (spec 000012), (spec 000013), (spec 000037)
+ * The page `Specs`: every rule at the source and the detail of one, on the list/detail screen
+ * of the kit (spec 000010, 000011, 000012, 000013, 000037, 000100, 000115).
  */
 @Component({
   selector: 'app-explorer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ListDetailScreenComponent],
+  imports: [ListDetailScreenComponent, CurrentVersionComponent],
   template: `
+    <app-current-version />
     <app-list-detail-screen
       [head]="{ title: t('specs') }"
       [scope]="source.scope()"
@@ -54,52 +52,34 @@ export class ExplorerComponent {
   readonly source = inject(SourceService);
   readonly t = inject(I18n).t;
 
-  /** Route parameters. */
-  readonly repo = input('');
-  readonly ref = input('');
-
   readonly q = signal('');
   readonly status = signal('');
   readonly kind = signal('');
+  readonly origin = signal('');
+
+  private options(values: readonly string[], prefix: string): { value: string; label: string }[] {
+    return [{ value: '', label: this.t('all') }, ...values.map((v) => ({ value: v, label: this.t(prefix + v) }))];
+  }
 
   readonly filters = computed<readonly FilterDef[]>(() => [
-    {
-      key: 'status',
-      label: this.t('status'),
-      kind: 'single',
-      value: null,
-      options: [
-        { value: '', label: this.t('all') },
-        ...STATUSES.map((v) => ({ value: v, label: this.t(`status.${v}`) })),
-      ],
-    },
-    {
-      key: 'kind',
-      label: this.t('kind'),
-      kind: 'single',
-      value: null,
-      options: [
-        { value: '', label: this.t('all') },
-        ...KINDS.map((v) => ({ value: v, label: this.t(`kind.${v}`) })),
-      ],
-    },
+    { key: 'status', label: this.t('status'), kind: 'single', value: null, options: this.options(STATUSES, 'status.') },
+    { key: 'kind', label: this.t('kind'), kind: 'single', value: null, options: this.options(KINDS, 'kind.') },
+    { key: 'origin', label: this.t('origin'), kind: 'single', value: null, options: this.options(ORIGINS, '') },
   ]);
-  readonly filtered = computed(() => !!(this.q() || this.status() || this.kind()));
+  readonly filtered = computed(() => !!(this.q() || this.status() || this.kind() || this.origin()));
   readonly groups = computed(() =>
     groupSpecs(
-      filterSpecs(this.data.index()?.specs ?? [], {
+      filterSpecs(this.data.catalog()?.rules ?? [], {
         q: this.q(),
         status: this.status(),
         kind: this.kind(),
+        origin: this.origin(),
       }),
     ),
   );
   readonly rows = computed<LoadState<readonly ListGroup[]>>(() => {
-    const failed = this.data.error();
-    if (failed) {
-      return { state: 'error', message: this.t(errorKey(failed)), retry: () => this.data.reload() };
-    }
-    if (!this.data.index()) return { state: 'loading' };
+    const before = sourceState<readonly ListGroup[]>(this.data, this.t);
+    if (before) return before;
     const groups = this.groups();
     if (!groups.length) {
       return this.filtered()
@@ -110,29 +90,23 @@ export class ExplorerComponent {
       state: 'ready',
       data: groups.map((g) => ({
         key: g.key,
-        label: `${this.t('kind.' + g.kind)} · ${g.topic}`,
-        rows: g.specs.map((s) => this.row(s)),
+        label: [g.repo, this.t('kind.' + g.kind), g.topic].filter(Boolean).join(' · '),
+        rows: g.rules.map((r) => this.row(r)),
       })),
     };
   });
 
-  constructor() {
-    effect(() => {
-      if (this.repo() && this.ref()) this.data.select(this.repo(), this.ref());
-    });
-  }
-
-  private row(s: Spec): ListGroup['rows'][number] {
-    const status = this.data.status(s);
+  private row(r: Rule): ListGroup['rows'][number] {
+    const status = shownStatus(r);
     return {
-      id: s.id,
-      title: s.title,
-      meta: [`${s.num} · ${s.id.split('/').slice(0, -1).join('/')}`],
+      id: r.id,
+      title: r.title,
+      meta: [r.id],
       code: 'meta',
-      link: { commands: this.data.specLink(s.id) },
+      link: { commands: this.data.specLink(r.id) },
       ...(status === 'approved'
         ? {}
-        : { status: { label: this.t(`status.${status}`), kind: STATUS_KIND[statusOf(s)] ?? 'muted' } }),
+        : { status: { label: this.t(`status.${status || 'error'}`), kind: STATUS_KIND[status] ?? 'error' } }),
     };
   }
 
@@ -140,5 +114,6 @@ export class ExplorerComponent {
     this.q.set(q.search);
     this.status.set(queryValue(q, 'status'));
     this.kind.set(queryValue(q, 'kind'));
+    this.origin.set(queryValue(q, 'origin'));
   }
 }

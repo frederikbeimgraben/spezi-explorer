@@ -1,0 +1,37 @@
+---
+id: "000064"
+title: Rows
+kind: structure
+status: approved
+owner: someone
+updated: 2026-03-01
+diagram: class
+implementation: null
+scope:
+  - src
+---
+
+# Rows
+
+The code must agree with the diagram.
+
+## Diagram
+
+```mermaid
+classDiagram
+  class Order
+  class Line
+  Order *-- Line
+  Order --> Customer
+  click Order call cb()
+```
+
+## Elements
+
+| Element | Path | Meaning |
+| --- | --- | --- |
+| `Order` | src/model.py | An order. |
+| `Item` | src/missing.py | Not drawn. |
+| `Line` | - | A line. |
+| `Shop` | src | A shop. |
+

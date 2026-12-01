@@ -1,0 +1,18 @@
+---
+id: "000025"
+title: Kind keys
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+version: 2
+media_type: application/json
+diagram: class
+implementation: null
+scope:
+  - src
+---
+
+# Kind keys
+
+The code must follow this rule.

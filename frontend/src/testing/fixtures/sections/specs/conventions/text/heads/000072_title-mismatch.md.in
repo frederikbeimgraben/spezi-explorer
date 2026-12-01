@@ -1,0 +1,16 @@
+---
+id: "000072"
+title: The real title
+kind: convention
+status: approved
+owner: someone
+updated: 2026-03-01
+
+implementation: null
+scope:
+  - src
+---
+
+# Another title
+
+A text must be short.
