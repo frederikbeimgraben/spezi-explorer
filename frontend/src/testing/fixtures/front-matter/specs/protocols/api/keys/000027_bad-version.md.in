@@ -1,0 +1,17 @@
+---
+id: "000027"
+title: Bad version
+kind: protocol
+status: draft
+owner: someone
+updated: 2026-02-01
+version: 0
+media_type: JSON
+implementation: null
+scope:
+  - src
+---
+
+# Bad version
+
+The code must follow this rule.

@@ -6,11 +6,11 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_broken_references"
-  - "frontend/src/app/model.spec.ts:references.refRows"
+  - "frontend/src/app/catalog.spec.ts:catalog.sectionReferences"
   - "frontend/src/app/model.spec.ts:references.specFilter"
+  - "frontend/src/app/pages.spec.ts:pages.references"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
   - frontend/src/app/refs.component.ts
 scope:
   - backend

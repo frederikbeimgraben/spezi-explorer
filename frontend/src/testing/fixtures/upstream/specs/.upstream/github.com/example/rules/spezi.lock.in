@@ -1,0 +1,5 @@
+[upstream."github.com/example/deep"]
+ref = "main"
+commit = "2222222222222222222222222222222222222222"
+include = []
+hash = "sha256-AAAA"

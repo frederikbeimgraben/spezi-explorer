@@ -1,0 +1,15 @@
+---
+id: "000040"
+title: Second
+kind: convention
+status: draft
+owner: someone
+updated: 2026-06-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Second
+
+A rule must be clear.

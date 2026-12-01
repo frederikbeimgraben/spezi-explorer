@@ -6,9 +6,9 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_external_references"
+  - "frontend/src/app/catalog.spec.ts:catalog.externalReferences"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
   - frontend/src/app/data.service.ts
 scope:
   - backend

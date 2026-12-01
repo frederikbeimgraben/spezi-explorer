@@ -6,12 +6,12 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_repository_list"
+  - "frontend/src/app/source/repos.spec.ts:repos.userFirst"
 implementation:
-  - backend/app/github.py
+  - frontend/src/app/source/repos.ts
   - frontend/src/app/source.component.ts
+  - frontend/src/app/start.component.ts
 scope:
-  - backend
   - frontend
 ---
 

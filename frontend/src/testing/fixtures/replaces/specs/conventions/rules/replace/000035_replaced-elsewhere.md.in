@@ -1,0 +1,16 @@
+---
+id: "000035"
+title: Replaced elsewhere
+kind: convention
+status: replaced
+owner: someone
+updated: 2026-06-01
+replaced_by:
+  - "000036"
+scope:
+  - spezi.toml
+---
+
+# Replaced elsewhere
+
+A rule must be clear.

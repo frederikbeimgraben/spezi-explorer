@@ -1,0 +1,17 @@
+---
+id: "000010"
+title: The references
+kind: convention
+status: approved
+owner: someone
+updated: 2026-04-01
+replaces:
+  - github.com/example/rules:000004
+implementation: null
+scope:
+  - src
+---
+
+# The references
+
+A reference must name a rule (spec 000011).\n\nReason: The reader must find the rule.

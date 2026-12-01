@@ -1,0 +1,35 @@
+---
+id: "000066"
+title: Sequence
+kind: structure
+status: approved
+owner: someone
+updated: 2026-03-01
+diagram: sequence
+implementation: null
+scope:
+  - src
+---
+
+# Sequence
+
+The code must agree with the diagram.
+
+## Diagram
+
+```mermaid
+sequenceDiagram
+  participant Client
+  actor User
+  Client->>Server: ask
+  Server-->>Client: answer
+  Client-xGone: fail
+```
+
+## Elements
+
+| Element | Path | Meaning |
+| --- | --- | --- |
+| Client | - | A client. |
+| Server | - | A server. |
+

@@ -1,0 +1,14 @@
+---
+id: "000015"
+title: A rule with a bad status
+kind: convention
+status: old
+owner: someone
+updated: 2026-04-01
+scope:
+  - src
+---
+
+# A rule with a bad status
+
+A text must be pink.

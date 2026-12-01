@@ -1,0 +1,50 @@
+# Specs
+
+The binding rules of this project. The kind folders of `specs/` hold the rules of the project, `specs/.upstream/` the rules of different repositories and `specs/.templates/` the templates. The command `spezi install` writes this file. Do not change it by hand (spec 000007).
+
+A new spec starts with `spezi new <kind> <area>/<topic> <name> "<title>" --scope <path>` (spec 000008).
+
+## Tree
+
+```
+specs/
+  requirements/
+    functional/
+      orders/  create
+    non-functional/
+      speed/  answer
+  protocols/
+    api/  orders
+  structures/
+    model/  orders
+  style/
+    python/  imports
+  conventions/
+    code/  names
+  workflow/
+    review/  merge
+  agents/
+    work/  tests
+  decisions/
+    storage/  database
+```
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000009](agents/work/tests/000009_run-tests.md) | An agent runs the tests | approved |
+| [000006](conventions/code/names/000006_short-names.md) | A name is short | approved |
+| [000005](decisions/storage/database/000005_use-sqlite.md) | The service keeps its data in SQLite | approved |
+| [000001](requirements/functional/orders/create/000001_create-order.md) | The service creates an order | approved |
+| [000002](requirements/non-functional/speed/answer/000002_answer-time.md) | The service answers in one second | draft |
+| [000003](protocols/api/orders/000003_order-message.md) | The order message | approved |
+| [000007](style/python/imports/000007_sorted-imports.md) | The imports are sorted | approved |
+| [000004](structures/model/orders/000004_order-model.md) | The order model | approved |
+| [000008](workflow/review/merge/000008_one-review.md) | A change has one review | approved |
+
+## Upstream
+
+The rules of different repositories that apply to this project (spec 000049).
+
+No rules.

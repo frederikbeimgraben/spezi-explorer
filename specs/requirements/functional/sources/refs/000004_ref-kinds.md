@@ -6,13 +6,14 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-11-06
 tests:
-  - "backend/tests/test_github.py:test_ref_kinds"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.refKinds"
+  - "frontend/src/app/source/gitlab.spec.ts:GitLabClient.refKinds"
+  - "frontend/src/app/source/codeberg.spec.ts:CodebergClient.refKinds"
   - "frontend/src/app/pages.spec.ts:pages.source"
 implementation:
-  - backend/app/github.py
+  - frontend/src/app/source/loader.ts
   - frontend/src/app/source.component.ts
 scope:
-  - backend
   - frontend
 ---
 

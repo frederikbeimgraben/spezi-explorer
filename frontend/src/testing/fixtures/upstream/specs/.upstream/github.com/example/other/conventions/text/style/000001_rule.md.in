@@ -1,0 +1,15 @@
+---
+id: "000001"
+title: A rule of other
+kind: convention
+status: approved
+owner: someone
+updated: 2026-05-01
+implementation: null
+scope:
+  - src
+---
+
+# A rule of other
+
+A text must be short.

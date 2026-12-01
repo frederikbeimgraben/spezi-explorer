@@ -6,11 +6,13 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_cache.py:test_cache_limit"
+  - "frontend/src/app/source/cache.spec.ts:SnapshotCache.privateInMemory"
+  - "frontend/src/app/source/cache.spec.ts:SnapshotCache.cacheLimit"
+  - "frontend/src/app/source/loader.spec.ts:loader.privateInMemory"
 implementation:
-  - backend/app/cache.py
+  - frontend/src/app/source/cache.ts
 scope:
-  - backend
+  - frontend
 ---
 
 # The cache keeps private data only in memory

@@ -1,0 +1,7 @@
+# Written by spezi init, install, update, add, remove and configure (000082). Do not edit.
+
+[upstream."github.com/example/rules"]
+ref = "v1"
+commit = "1111111111111111111111111111111111111111"
+include = []
+hash = "sha256-WrTlIiGNtgr72iqw7/xqKe/EEYg/RjHaNHb9JRmHoTY="

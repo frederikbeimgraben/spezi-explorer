@@ -7,10 +7,11 @@ owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
   - "frontend/src/app/routes.spec.ts:routes.defaultSource"
-  - "backend/tests/test_main.py:test_default_source"
+  - "frontend/src/app/place.spec.ts:place"
 implementation:
   - frontend/src/app/routes.ts
-  - backend/app/main.py
+  - frontend/src/app/place.ts
+  - frontend/src/app/start.component.ts
 scope:
   - frontend
 ---

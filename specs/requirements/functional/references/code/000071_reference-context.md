@@ -6,10 +6,10 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-11-06
 tests:
-  - "backend/tests/test_specindex.py:test_reference_context"
+  - "frontend/src/app/catalog.spec.ts:catalog.referenceContext"
   - "frontend/src/app/model.spec.ts:codeExcerpt.excerpt"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
   - frontend/src/app/model.ts
 scope:
   - backend

@@ -1,0 +1,26 @@
+---
+id: "000001"
+title: The service creates an order
+kind: functional
+status: approved
+owner: someone
+updated: 2026-01-01
+tests:
+  - tests/test_orders.py:test_create
+protocols:
+  - "000003"
+structures:
+  - "000004"
+implementation:
+  - src/orders.py
+scope:
+  - src
+---
+
+# The service creates an order
+
+The service must create an order for each valid request (spec 000003).
+
+Reason: A customer needs an order.
+
+Test: The test sends a request and reads the order.

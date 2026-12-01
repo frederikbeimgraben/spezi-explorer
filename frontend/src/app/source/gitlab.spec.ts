@@ -17,7 +17,7 @@ async function failure(work: Promise<unknown>): Promise<ForgeError> {
 }
 
 describe('GitLabClient', () => {
-  it('resolves a branch, a tag or a commit SHA to the full commit SHA', async () => {
+  it('refKinds: resolves a branch, a tag or a commit SHA to the full commit SHA', async () => {
     const { fetch, calls } = fakeFetch({
       [`${BASE}/repository/commits/feature%2Fx`]: reply({ id: SHA }),
       [`${BASE}/repository/commits/bbbbbbb`]: reply({ id: SHA }),
@@ -67,7 +67,7 @@ describe('GitLabClient', () => {
     ]);
   });
 
-  it('gives too-large for a tree with more entries than the limit', async () => {
+  it('treeTooLarge: gives too-large for a tree with more entries than the limit', async () => {
     const page = Array.from({ length: MAX_TREE_ENTRIES / 2 + 1 }, (_, i) => ({ path: `f${i}`, type: 'blob' }));
     const { fetch } = fakeFetch({
       [`${BASE}/repository/tree?*`]: () => reply(page, 200, { 'x-next-page': '2' }),

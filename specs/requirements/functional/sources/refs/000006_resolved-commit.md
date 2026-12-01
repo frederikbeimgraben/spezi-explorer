@@ -6,12 +6,13 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_resolved_commit"
+  - "frontend/src/app/source/loader.spec.ts:loader.resolvedCommit"
+  - "frontend/src/app/pages.spec.ts:pages.fullSha"
 implementation:
-  - backend/app/github.py
+  - frontend/src/app/source/loader.ts
   - frontend/src/app/source.component.ts
+  - frontend/src/app/data.service.ts
 scope:
-  - backend
   - frontend
 ---
 

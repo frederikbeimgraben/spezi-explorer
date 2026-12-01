@@ -1,0 +1,58 @@
+# Specs
+
+The binding rules of this project. The kind folders of `specs/` hold the rules of the project, `specs/.upstream/` the rules of different repositories and `specs/.templates/` the templates. The command `spezi install` writes this file. Do not change it by hand (spec 000007).
+
+A new spec starts with `spezi new <kind> <area>/<topic> <name> "<title>" --scope <path>` (spec 000008).
+
+## Tree
+
+```
+specs/
+  protocols/
+    api/  msg, orphan
+  structures/
+    model/  parts
+  conventions/
+    text/  heads
+  decisions/
+    arch/  choice
+```
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000072](conventions/text/heads/000072_title-mismatch.md) | The real title | approved |
+| [000073](conventions/text/heads/000073_two-headings.md) | Two headings | approved |
+| [000074](conventions/text/heads/000074_no-must.md) | Without the word | approved |
+| [000075](conventions/text/heads/000075_labels.md) | Labels | approved |
+| [000076](conventions/text/heads/000076_labels-twice.md) | Labels twice | approved |
+| [000077](conventions/text/heads/000077_no-heading.md) | No heading | approved |
+| [000078](conventions/text/heads/000078_must-in-code.md) | Must in code | removed |
+| [000079](conventions/text/heads/000079_draft-must.md) | A draft in capitals | draft |
+| [000070](decisions/arch/choice/000070_missing-section.md) | A decision | approved |
+| [000071](decisions/arch/choice/000071_good.md) | A good decision | approved |
+| [000050](protocols/api/msg/000050_wrong-heads.md) | Wrong heads | approved |
+| [000051](protocols/api/msg/000051_no-example-block.md) | No example block | approved |
+| [000052](protocols/api/msg/000052_text-with-schema.md) | Text with schema | approved |
+| [000053](protocols/api/msg/000053_text-with-table.md) | Text with table | approved |
+| [000054](protocols/api/msg/000054_missing-schema.md) | Missing schema | approved |
+| [000055](protocols/api/msg/000055_wrong-dialect.md) | Wrong dialect | approved |
+| [000056](protocols/api/msg/000056_list-schema.md) | List schema | approved |
+| [000057](protocols/api/msg/000057_no-json-block.md) | No json block | approved |
+| [000058](protocols/api/msg/000058_good.md) | Good message | approved |
+| [000060](structures/model/parts/000060_wrong-heads.md) | Wrong heads | approved |
+| [000061](structures/model/parts/000061_two-blocks.md) | Two blocks | approved |
+| [000062](structures/model/parts/000062_no-mermaid.md) | No mermaid | approved |
+| [000063](structures/model/parts/000063_wrong-start.md) | Wrong start | approved |
+| [000064](structures/model/parts/000064_rows.md) | Rows | approved |
+| [000065](structures/model/parts/000065_states.md) | States | approved |
+| [000066](structures/model/parts/000066_sequence.md) | Sequence | approved |
+| [000067](structures/model/parts/000067_entity.md) | Entity | approved |
+| [000068](structures/model/parts/000068_bad-table.md) | Bad table | approved |
+
+## Upstream
+
+The rules of different repositories that apply to this project (spec 000049).
+
+No rules.

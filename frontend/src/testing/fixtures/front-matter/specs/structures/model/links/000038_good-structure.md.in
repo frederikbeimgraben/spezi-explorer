@@ -1,0 +1,16 @@
+---
+id: "000038"
+title: Good structure
+kind: structure
+status: draft
+owner: someone
+updated: 2026-02-01
+diagram: class
+implementation: null
+scope:
+  - src
+---
+
+# Good structure
+
+The code must follow this rule.

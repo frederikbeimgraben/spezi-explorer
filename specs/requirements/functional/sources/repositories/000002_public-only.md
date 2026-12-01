@@ -6,10 +6,15 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_public_only"
+  - "frontend/src/app/source/loader.spec.ts:loader.privateLogin"
+  - "frontend/src/app/source/loader.spec.ts:loader.privateToken"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.tokenHosts"
 implementation:
-  - backend/app/github.py
+  - frontend/src/app/source/github.ts
+  - frontend/src/app/source/login.ts
+  - frontend/src/app/source/auth.service.ts
 scope:
+  - frontend
   - backend
 ---
 

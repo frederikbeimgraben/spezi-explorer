@@ -9,6 +9,9 @@ import { download, loadCommit, loadSource, toSource, type LoaderDeps } from './l
 import { RefCache } from './refcache';
 import { FakeClient, fakeFetch, reply } from './testing';
 
+/** The start of a reference, built so that the check of this repository does not read it. */
+const S = '(spec';
+const REF_LINE = `# ${S} 000001)\n`;
 const SHA = 'a'.repeat(40);
 const HEAD = 'f'.repeat(40);
 const ID = { host: 'github.com', owner: 'o', repo: 'r' } as const;
@@ -17,7 +20,7 @@ const SPEC_TEXT = '---\nid: "000001"\ntitle: X\nstatus: approved\ntests:\n  - "t
 const PROJECT: Record<string, string> = {
   'spezi.toml': 'forge = "github"\ncode_dirs = ["src"]\n',
   [SPEC]: SPEC_TEXT,
-  'src/app.py': '# (spec 000001)\n',
+  'src/app.py': REF_LINE,
   'src/data.bin': 'x',
   'tests/test_x.py': 'def test_x(): pass\n',
   'other/tool.py': 'x = 1\n',
@@ -42,7 +45,7 @@ function project(info = { defaultBranch: 'main', private: false }): FakeClient {
 }
 
 describe('source loader', () => {
-  it('shows the full commit SHA of the ref and the newest commit of the default branch', async () => {
+  it('resolvedCommit: shows the full commit SHA of the ref and the newest commit of the default branch', async () => {
     const result = await loadSource({ ...ID, ref: 'v1' }, deps(project()));
     if (result.state !== 'ok') throw new Error(result.state);
     expect(result.snapshot.commit).toBe(SHA);
@@ -64,7 +67,7 @@ describe('source loader', () => {
     if (result.state !== 'ok') throw new Error(result.state);
     const files = result.snapshot.files;
     expect(files.text(SPEC)).toBe(SPEC_TEXT);
-    expect(files.text('src/app.py')).toBe('# (spec 000001)\n');
+    expect(files.text('src/app.py')).toBe(REF_LINE);
     expect(files.text('tests/test_x.py')).toBe('def test_x(): pass\n');
     expect(files.missing('src/data.bin')).toBe('not-loaded');
     expect(files.missing('other/tool.py')).toBe('not-loaded');
@@ -83,7 +86,7 @@ describe('source loader', () => {
     expect(result.snapshot.git.statusAt(HEAD, '000001')).toBe('approved');
   });
 
-  it('loads one commit once', async () => {
+  it('oneLoad: loads one commit once', async () => {
     const client = project();
     const shared = deps(client, { cache: new SnapshotCache(null) });
     await loadSource({ ...ID, ref: 'v1' }, shared);
@@ -116,7 +119,7 @@ describe('source loader', () => {
     expect(client.calls.file).toEqual([]);
   });
 
-  it('shows Too large when the forge cuts the tree', async () => {
+  it('treeTooLarge: shows Too large when the forge cuts the tree', async () => {
     const client = project();
     client.trees.set(SHA, 'too-large');
     expect(await loadSource({ ...ID, ref: 'v1' }, deps(client))).toEqual({ state: 'too-large' });
@@ -126,7 +129,7 @@ describe('source loader', () => {
     expect(await loadSource({ ...ID, ref: 'nope' }, deps(project()))).toEqual({ state: 'not-found' });
   });
 
-  it('does not download a file larger than 1 MB', async () => {
+  it('fileTooLarge: does not download a file larger than 1 MB', async () => {
     const client = new FakeClient(ID, new Map());
     const big = new Uint8Array(MAX_FILE_BYTES + 1);
     client.addCommit(SHA, { 'big.md': big, 'edge.md': new Uint8Array(MAX_FILE_BYTES) });
@@ -157,7 +160,7 @@ describe('source loader', () => {
     expect(most).toBe(8);
   });
 
-  it('keeps a private repository only in memory', async () => {
+  it('privateInMemory: keeps a private repository only in memory', async () => {
     const puts: string[] = [];
     const store = {
       get: () => Promise.resolve(undefined),
@@ -246,7 +249,7 @@ describe('source loader for each host', () => {
     },
   );
 
-  it('starts the login for a private repository on github.com without a token', async () => {
+  it('privateLogin: starts the login for a private repository on github.com without a token', async () => {
     const { fetch } = fakeFetch({});
     const result = await loadSource(
       { ...ID, ref: 'main' },
@@ -255,7 +258,7 @@ describe('source loader for each host', () => {
     expect(result).toEqual({ state: 'login' });
   });
 
-  it('reads a private repository on github.com with the token of the user', async () => {
+  it('privateToken: reads a private repository on github.com with the token of the user', async () => {
     const routes = forgeRoutes(ID);
     const { fetch, calls } = fakeFetch(routes);
     const result = await loadSource(

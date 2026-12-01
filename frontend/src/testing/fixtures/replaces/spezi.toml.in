@@ -1,0 +1,10 @@
+code_dirs = []
+ste = false
+repo = "github.com/example/replaces"
+
+[features]
+mcp = false
+agents = false
+claude = false
+ci = false
+skills = false

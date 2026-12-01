@@ -1,0 +1,17 @@
+---
+id: "000036"
+title: Replacing
+kind: convention
+status: draft
+owner: someone
+updated: 2026-06-01
+replaces:
+  - "000035"
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Replacing
+
+A rule must be clear.

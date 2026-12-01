@@ -1,0 +1,16 @@
+---
+id: "000032"
+title: Removed implementation
+kind: functional
+status: removed
+owner: someone
+updated: 2026-02-01
+implementation:
+  - src/app.py
+scope:
+  - src
+---
+
+# Removed implementation
+
+The code must follow this rule.

@@ -1,0 +1,46 @@
+---
+id: "000051"
+title: A sentence stays on one line
+kind: convention
+status: approved
+owner: someone
+updated: 2026-07-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A sentence stays on one line
+
+A sentence must stay on one line,
+and this line breaks inside the sentence.
+This line ends well.
+This line ends with a colon:
+- an item
+- an other item
+  that continues
+1. A number item
+2) An other number item
+
+A line with a quote "end."
+A line with a bracket (end.)
+A line with emphasis *end*
+the next line.
+
+| A | B |
+| --- | --- |
+| row | row |
+<div>html</div>
+> a quote
+> goes on
+
+    indented code line
+    goes on
+
+```
+code line
+goes on
+```
+
+# A heading without end
+text after the heading

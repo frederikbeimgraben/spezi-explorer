@@ -4,7 +4,7 @@ import { FakeClient } from './testing';
 const ID = { host: 'github.com', owner: 'o', repo: 'r' } as const;
 
 describe('RefCache', () => {
-  it('resolves a branch again when the last resolution is older than 60 seconds', async () => {
+  it('branchRefresh: resolves a branch again when the last resolution is older than 60 seconds', async () => {
     let now = 0;
     const client = new FakeClient(ID, new Map([['main', 'a'.repeat(40)]]));
     const cache = new RefCache(() => now);

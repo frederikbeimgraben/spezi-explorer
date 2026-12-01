@@ -1,0 +1,15 @@
+---
+id: "000031"
+title: Text implementation
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: src/app.py
+scope:
+  - src
+---
+
+# Text implementation
+
+The code must follow this rule.

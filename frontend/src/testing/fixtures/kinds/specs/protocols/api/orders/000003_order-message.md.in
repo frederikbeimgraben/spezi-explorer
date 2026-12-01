@@ -1,0 +1,39 @@
+---
+id: "000003"
+title: The order message
+kind: protocol
+status: approved
+owner: someone
+updated: 2026-01-03
+version: 1
+media_type: application/json
+implementation: null
+scope:
+  - src
+---
+
+# The order message
+
+The client must send the order message to create an order.
+
+## Transport
+
+| Part | Value |
+| --- | --- |
+| Medium | HTTP |
+
+## Schema
+
+The body must match `000003_order-message.schema.json`.
+
+## Example
+
+```json
+{"id": 1}
+```
+
+## Compatibility
+
+A receiver must ignore a key that it does not know.
+
+Reason: The client and the service must agree.

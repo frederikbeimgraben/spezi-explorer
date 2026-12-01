@@ -1,0 +1,8 @@
+"""The app (spec 000010, 000011)."""
+
+# (spec 000999)
+# §000010
+# (spec github.com/example/rules:C/text/style/000001)
+# (spec github.com/example/rules:000003)
+# (spec @nope:000010) and (spec @v1:000021)
+# github.com/example/rules:C/text/style/000001 is fine in code.

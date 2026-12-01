@@ -1,0 +1,51 @@
+---
+id: "000050"
+title: The text follows the rules of simple English
+kind: convention
+status: approved
+owner: someone
+updated: 2026-07-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# The text follows the rules of simple English
+
+A writer must write short sentences, and this sentence is too long because it has many more words than the limit of the rules of simple technical English allows for one sentence.
+
+The file is written by the tool. The data was created and the rows were kept.
+The tool must not stop, and the user must never delete a row. Do not start it; do not stop it.
+
+Check the file, then verify it again, then confirm the result.
+Delete the row and then remove the file and then erase the disk.
+Show the page and display the list.
+
+The following rows hold a warning. A running process shows the setting and a working copy of the string.
+The e.g. form and i.e. form and Dr. Smith and v1.2.3 stay in one sentence.
+
+- A list item must be short.
+- The item is given to the user, and it is taken back.
+
+| Column | Meaning |
+| --- | --- |
+| A cell | The value is set by the tool. The cell must not be empty and must never be long. |
+
+> A quote is read by the user.
+
+`The code is written by the tool.` A link [is created](http://x.invalid/is-created) here.
+<!-- The comment is written by hand. -->
+
+```
+The block is written by the tool. It must not count.
+```
+
+~~~text
+The second block is created too.
+~~~
+
+“Quoted text is shown.” (The bracket is closed.) Is it seen? Yes! It is seen.
+
+Reason: A short sentence is easy to read.
+
+Test: The check finds the long sentence.

@@ -10,10 +10,11 @@ tests:
   - "frontend/src/app/uml-layout.spec.ts:umlLayout.umlGraph"
   - "frontend/src/app/uml-layout.elk.spec.ts:elkLayout.layoutUml"
   - "frontend/src/app/pages.spec.ts:pages.uml"
-  - "frontend/src/app/uml.spec.ts:uml.filterClasses"
+  - "frontend/src/app/uml.spec.ts:uml.mermaidGraph"
 implementation:
   - frontend/src/app/uml-layout.ts
   - frontend/src/app/uml.ts
+  - frontend/src/app/structures.ts
   - frontend/src/styles.scss
 scope:
   - frontend

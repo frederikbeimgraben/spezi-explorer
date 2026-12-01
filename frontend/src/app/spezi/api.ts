@@ -13,6 +13,16 @@ export interface GitView {
    * without a valid status, or null when the commit has no spec file with this number.
    */
   statusAt(commit: string, number: string): string | null;
+  /**
+   * The merge base of the commit of the snapshot and a ref, as `git merge-base HEAD <ref>`, or
+   * null when git cannot find it (spec 000013).
+   */
+  mergeBase(ref: string): string | null;
+  /**
+   * The spec path of each number of the project at a ref or a commit, as `git ls-tree` gives
+   * the files below `specs/`, or null when git cannot read it (spec 000013).
+   */
+  numbersAt(ref: string): ReadonlyMap<string, string> | null;
 }
 
 /** One error or warning, as `spezi check --json` writes it. */

@@ -1,0 +1,24 @@
+{
+  "repos": [
+    {
+      "name": "spezi",
+      "url": "https://github.com/frederikbeimgraben/spezi",
+      "commit": "e0555b13460bb7f452abb1e41c72803a230ff811"
+    },
+    {
+      "name": "spezi-python",
+      "url": "https://github.com/frederikbeimgraben/spezi-python",
+      "commit": "0f49dcbd2f84cac934529e4e54a530a9655e9a79"
+    },
+    {
+      "name": "spezi-functional",
+      "url": "https://github.com/frederikbeimgraben/spezi-functional",
+      "commit": "ee94b4c7256a96ed3af25228809c5eca89dfd46e"
+    },
+    {
+      "name": "spezi-explorer",
+      "url": "https://github.com/frederikbeimgraben/spezi-explorer",
+      "commit": "cc6d39d6569bf5636d208eb54ac0c9a9748e6174"
+    }
+  ]
+}

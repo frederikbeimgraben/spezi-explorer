@@ -1,0 +1,42 @@
+# Specs
+
+The binding rules of this project. The kind folders of `specs/` hold the rules of the project, `specs/.upstream/` the rules of different repositories and `specs/.templates/` the templates. The command `spezi install` writes this file. Do not change it by hand (spec 000007).
+
+A new spec starts with `spezi new <kind> <area>/<topic> <name> "<title>" --scope <path>` (spec 000008).
+
+## Tree
+
+```
+specs/
+  conventions/
+    rules/  numbers, other, replace
+  workflow/
+    rules/  numbers
+```
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000040](conventions/rules/numbers/000040_first.md) | First | approved |
+| [000041](conventions/rules/numbers/000041_a.md) | A | approved |
+| [000041](conventions/rules/numbers/000041_b.md) | B | approved |
+| [000040](conventions/rules/other/000040_second.md) | Second | draft |
+| [000030](conventions/rules/replace/000030_empty-replaces.md) | Empty replaces | approved |
+| [000031](conventions/rules/replace/000031_removed-replaces.md) | Removed replaces | removed |
+| [000032](conventions/rules/replace/000032_target.md) | A target | approved |
+| [000033](conventions/rules/replace/000033_bad-entries.md) | Bad entries | approved |
+| [000034](conventions/rules/replace/000034_in-force.md) | In force | approved |
+| [000035](conventions/rules/replace/000035_replaced-elsewhere.md) | Replaced elsewhere | replaced |
+| [000036](conventions/rules/replace/000036_replacing.md) | Replacing | draft |
+| [000037](conventions/rules/replace/000037_not-replaced.md) | Not replaced | approved |
+| [000038](conventions/rules/replace/000038_unnamed.md) | Unnamed | replaced |
+| [000039](conventions/rules/replace/000039_wrong-by.md) | Wrong by | replaced |
+| [000042](conventions/rules/replace/000042_replaced-text.md) | Replaced with text | replaced |
+| [000041](workflow/rules/numbers/000041_c.md) | C | approved |
+
+## Upstream
+
+The rules of different repositories that apply to this project (spec 000049).
+
+No rules.

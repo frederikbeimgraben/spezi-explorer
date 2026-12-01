@@ -1,0 +1,15 @@
+---
+id: "000042"
+title: Replaced with text
+kind: convention
+status: replaced
+owner: someone
+updated: 2026-06-01
+replaced_by: "000034"
+scope:
+  - spezi.toml
+---
+
+# Replaced with text
+
+A rule must be clear.

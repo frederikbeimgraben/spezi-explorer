@@ -1,0 +1,37 @@
+# Written by spezi init, install, update, add, remove and configure (000082). Do not edit.
+
+[upstream."github.com/example/changed"]
+ref = "main"
+commit = "3333333333333333333333333333333333333333"
+include = []
+hash = "sha256-changedchangedchangedchangedchangedchangedc="
+
+[upstream."github.com/example/deep"]
+via = ["github.com/example/rules"]
+commit = "4444444444444444444444444444444444444444"
+include = []
+hash = "sha256-7uxFVqSvf0PiWC9+8DsZTtrWZ3ZtmUMrTqi9cvOSNk8="
+
+[upstream."github.com/example/gone"]
+ref = "main"
+commit = "5555555555555555555555555555555555555555"
+include = []
+hash = "sha256-AAAA"
+
+[upstream."github.com/example/noref"]
+ref = "main"
+commit = "6666666666666666666666666666666666666666"
+include = []
+hash = "sha256-D1FPlcfiPUVEDjn3cFGv/uhWutyAk28rUsxjgxKUKv4="
+
+[upstream."github.com/example/parts"]
+ref = "v1"
+commit = "7777777777777777777777777777777777777777"
+include = ["conventions"]
+hash = "sha256-P42j9enmgjp1ZQPJJIk3G/hPWMwdV51TDOn8Hm+ue80="
+
+[upstream."github.com/example/rules"]
+ref = "main"
+commit = "8888888888888888888888888888888888888888"
+include = []
+hash = "sha256-hggIXFW87NsDfbA9mPGDtl5bB30xBWWx9T56CQBhZPE="

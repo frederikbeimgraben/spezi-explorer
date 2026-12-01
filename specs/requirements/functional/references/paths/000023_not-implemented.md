@@ -6,7 +6,7 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_not_implemented"
+  - "frontend/src/app/catalog.spec.ts:catalog.notImplemented"
   - "frontend/src/app/spec-detail.component.spec.ts:SpecDetailComponent.notImplemented"
 implementation:
   - frontend/src/app/spec-detail.component.ts

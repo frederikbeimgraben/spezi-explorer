@@ -21,11 +21,13 @@ import {
   ScreenBodyDirective,
   ScreenSheetDirective,
 } from '@stupa-makers/ui-kit/screens';
+import { withBadges } from './badges';
+import { shownStatus, type Mention, type PathRef, type Rule } from './catalog';
 import { DataService } from './data.service';
 import { STATUS_KIND } from './explorer.component';
 import { I18n } from './i18n';
-import { schemaFields, statusOf, type PathRef, type Spec } from './model';
-import { elementsForSpec, viewLabel } from './uml';
+import { schemaFields } from './model';
+import { elementsForRule } from './structures';
 
 /**
  * The detail of one spec: the front matter, the rule text and every reference.
@@ -84,14 +86,19 @@ const rowsOr = (rows: readonly ListRow[], heading: string): LoadState<readonly L
           }
           @if (s.replacedBy; as r) {
             <app-note icon="swap">
-              {{ t('replacedBy') }} <a [routerLink]="data.specLink(r)">{{ r }}</a>
+              {{ t('replacedBy') }}
+              @if (data.targetLink(r.target); as link) {
+                <a [routerLink]="link">{{ r.text }}</a>
+              } @else {
+                {{ r.text }}
+              }
             </app-note>
           }
           <app-columns>
             <ng-container ngProjectAs="[main]">
               <app-section [heading]="t('rule')" [hideHeading]="true">
                 <app-markdown-view
-                  [src]="s.body"
+                  [src]="body()"
                   [headingOffset]="2"
                   [imageSrc]="null"
                   [mailto]="false"
@@ -154,10 +161,16 @@ export class SpecDetailComponent {
   readonly t = this.i18n.t;
   /** The rule ID from the URL. */
   readonly id = input('');
-  readonly spec = computed(() => this.data.byId().get(this.id()) ?? null);
+  readonly spec = computed<Rule | null>(() => this.data.byId().get(this.id()) ?? null);
   readonly status = computed(() => {
     const s = this.spec();
-    return s ? statusOf(s) : '';
+    return s ? shownStatus(s) || 'error' : '';
+  });
+  /** The rule text with a link badge for each reference (spec 000016, 000117). */
+  readonly body = computed(() => {
+    const s = this.spec();
+    const scope = this.data.catalog()?.scope;
+    return s && scope ? withBadges(s.body, s.repo, scope).replace(/^\s*# [^\n]*\n/, '') : '';
   });
   readonly statusKind = computed<StatusKind>(() => STATUS_KIND[this.status()] ?? 'muted');
   readonly updated = computed(() => {
@@ -168,10 +181,10 @@ export class SpecDetailComponent {
   });
 
   /** The load state of the screen: the spec, or the text that it is missing. */
-  readonly state = computed<LoadState<Spec>>(() => {
+  readonly state = computed<LoadState<Rule>>(() => {
     const s = this.spec();
     if (s) return { state: 'ready', data: s };
-    if (!this.data.index()) return { state: 'loading' };
+    if (!this.data.catalog()) return { state: 'loading' };
     return { state: 'empty', heading: this.t('specMissing'), icon: 'file' };
   });
 
@@ -181,6 +194,7 @@ export class SpecDetailComponent {
     if (!s) return { title: '' };
     const meta: MetaChip[] = [
       { label: s.id },
+      ...(s.repo ? [{ label: s.fullId }] : []),
       { label: this.t('kind.' + s.kind) },
       ...(s.version ? [{ label: `v${s.version}` }] : []),
       ...(s.mediaType ? [{ label: s.mediaType }] : []),
@@ -270,25 +284,25 @@ export class SpecDetailComponent {
     };
   });
 
-  /** (spec 000099): the UML elements that the spec implements. */
+  /** (spec 000099): the structure elements below a path of the implementation of the spec. */
   readonly umlHits = computed<readonly ListRow[]>(() => {
     const s = this.spec();
     if (!s) return [];
-    return elementsForSpec(this.data.index()?.uml ?? [], s).map((h) => ({
-      id: `${h.view.key}/${h.element.id}`,
+    return elementsForRule(this.data.catalog()?.structures ?? [], s).map((h) => ({
+      id: `${h.structure.rule.id}/${h.element.name}`,
       title: h.element.name,
-      meta: [viewLabel(h.view, this.t)],
-      link: { commands: ['/', this.data.repo(), this.data.ref(), 'uml', h.view.key, h.element.id] },
+      meta: [h.structure.rule.title],
+      link: { commands: this.data.link('structures', h.structure.rule.id, h.element.name) },
     }));
   });
-  /** (spec 000105): the specs of other repositories that the body names. */
+  /** (spec 000105): the rules of different repositories that the body names. */
   readonly externalLinks = computed<readonly ListRow[]>(() =>
-    (this.spec()?.external ?? []).map((x) => ({
-      id: `${x.repo}:${x.id}`,
-      title: x.id,
-      meta: [x.repo],
-      link: { commands: this.data.externalLink(x.repo, x.id) },
-    })),
+    (this.spec()?.mentions ?? [])
+      .filter((m) => m.target.id === null)
+      .flatMap((m) => {
+        const link = this.data.targetLink(m.target);
+        return link ? [{ id: m.text, title: m.text, code: 'title' as const, link: { commands: link } }] : [];
+      }),
   );
   /** (spec 000026), (spec 000018), (spec 000104) */
   readonly linked = computed<readonly ListRow[]>(() => {
@@ -296,23 +310,26 @@ export class SpecDetailComponent {
     if (!s) return [];
     const get = (how: string, ids: readonly string[]): ListRow[] =>
       ids.flatMap((i) => {
-        const spec = this.data.byId().get(i);
-        return spec
+        const rule = this.data.byId().get(i);
+        return rule
           ? [
               {
-                id: how + spec.id,
-                title: spec.title,
-                meta: [`${this.t(how)} · ${spec.id}`],
-                link: { commands: this.data.specLink(spec.id) },
+                id: how + rule.id,
+                title: rule.title,
+                meta: [`${this.t(how)} · ${rule.id}`],
+                link: { commands: this.data.specLink(rule.id) },
               },
             ]
           : [];
       });
+    const local = (list: readonly Mention[]): string[] =>
+      list.flatMap((m) => (m.target.id === null ? [] : [m.target.id]));
     return [
-      ...get('replaces', s.replaces),
-      ...get('mentions', s.mentions),
+      ...get('replaces', local(s.replaces)),
+      ...get('replacedBy', s.replacedBy ? local([s.replacedBy]) : []),
+      ...get('mentions', local(s.mentions)),
       ...get('mentionedBy', s.mentionedBy),
-      ...get('protocols', s.protocols),
+      ...get('protocols', local(s.protocols)),
       ...get('usedBy', s.usedBy),
     ];
   });

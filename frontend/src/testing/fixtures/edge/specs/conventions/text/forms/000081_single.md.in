@@ -1,0 +1,14 @@
+---
+id: "000081"
+title: 'Single # quoted'
+kind: convention
+status: approved
+owner: [a, b]
+updated: 2026-10-01
+implementation:
+scope: [spezi.toml, src]
+---
+
+# Single # quoted
+
+A title must be clear.

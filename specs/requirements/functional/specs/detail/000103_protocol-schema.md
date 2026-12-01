@@ -6,10 +6,10 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-11-24
 tests:
-  - "backend/tests/test_specindex.py:test_protocol_schema"
+  - "frontend/src/app/catalog.spec.ts:catalog.protocolSchema"
   - "frontend/src/app/model.spec.ts:schemaFields.fieldTable"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
   - frontend/src/app/model.ts
   - frontend/src/app/spec-detail.component.ts
 scope:

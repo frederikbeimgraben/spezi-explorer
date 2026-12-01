@@ -7,8 +7,11 @@ owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
   - "frontend/src/app/routes.spec.ts:routes.urlForm"
+  - "frontend/src/app/place.spec.ts:place"
+  - "frontend/src/app/pages.spec.ts:pages.fullSha"
 implementation:
   - frontend/src/app/routes.ts
+  - frontend/src/app/place.ts
 scope:
   - frontend
 ---

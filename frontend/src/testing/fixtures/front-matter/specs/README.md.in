@@ -1,0 +1,54 @@
+# Specs
+
+The binding rules of this project. The kind folders of `specs/` hold the rules of the project, `specs/.upstream/` the rules of different repositories and `specs/.templates/` the templates. The command `spezi install` writes this file. Do not change it by hand (spec 000007).
+
+A new spec starts with `spezi new <kind> <area>/<topic> <name> "<title>" --scope <path>` (spec 000008).
+
+## Tree
+
+```
+specs/
+  requirements/
+    functional/
+      keys/   kind, missing, order, unknown, values
+      links/  kinds
+      paths/  impl, scope, tests
+  protocols/
+    api/  keys
+  structures/
+    model/  keys, links
+  conventions/
+    code/  links
+```
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000041](conventions/code/links/000041_convention-links.md) | Convention links | approved |
+| [000025](requirements/functional/keys/kind/000025_kind-keys.md) | Kind keys | approved |
+| [000021](requirements/functional/keys/missing/000021_missing-keys.md) | Missing keys | approved |
+| [000023](requirements/functional/keys/order/000023_key-order.md) | Key order | approved |
+| [000022](requirements/functional/keys/unknown/000022_unknown-key.md) | Unknown key | approved |
+| [000024](requirements/functional/keys/values/000024_bad-values.md) | Bad values | None |
+| [000040](requirements/functional/keys/values/000040_bad-date.md) | Bad date | draft |
+| [000037](requirements/functional/links/kinds/000037_links-in-convention.md) | Links | approved |
+| [000030](requirements/functional/paths/impl/000030_empty-implementation.md) | Empty implementation | approved |
+| [000031](requirements/functional/paths/impl/000031_text-implementation.md) | Text implementation | approved |
+| [000032](requirements/functional/paths/impl/000032_removed-implementation.md) | Removed implementation | removed |
+| [000033](requirements/functional/paths/impl/000033_bad-paths.md) | Bad paths | approved |
+| [000034](requirements/functional/paths/scope/000034_text-scope.md) | Text scope | approved |
+| [000035](requirements/functional/paths/scope/000035_empty-scope.md) | Empty scope | approved |
+| [000036](requirements/functional/paths/tests/000036_tests.md) | Tests | approved |
+| [000026](protocols/api/keys/000026_no-version.md) | No version | draft |
+| [000027](protocols/api/keys/000027_bad-version.md) | Bad version | draft |
+| [000028](structures/model/keys/000028_bad-diagram.md) | Bad diagram | draft |
+| [000029](structures/model/keys/000029_no-diagram.md) | No diagram | draft |
+| [000038](structures/model/links/000038_good-structure.md) | Good structure | draft |
+| [000039](structures/model/links/000039_removed-structure.md) | Removed structure | removed |
+
+## Upstream
+
+The rules of different repositories that apply to this project (spec 000049).
+
+No rules.

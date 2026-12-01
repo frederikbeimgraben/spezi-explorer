@@ -152,7 +152,7 @@ export async function loadSource(input: SourceInput, deps: LoaderDeps): Promise<
       return { state: 'no-project', url: repoUrl(source), commit, head };
     }
     const files = new Files(data.tree, data.contents);
-    const git = await buildGitView(files, client, deps.refs, deps.statuses, deps.neededRefs);
+    const git = await buildGitView(files, commit, client, deps.refs, deps.statuses, deps.neededRefs);
     return {
       state: 'ok',
       snapshot: { source, commit, head, private: info.private, files, git },

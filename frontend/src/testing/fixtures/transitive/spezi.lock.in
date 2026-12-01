@@ -1,0 +1,19 @@
+# Written by spezi init, install, update, add, remove and configure (000082). Do not edit.
+
+[upstream."github.com/example/a"]
+ref = "main"
+commit = "1111111111111111111111111111111111111111"
+include = []
+hash = "sha256-jzJYWf+QsMQr8OETCSijqG+CHGYciZZpIhaLPhLAHzc="
+
+[upstream."github.com/example/b"]
+ref = "main"
+commit = "2222222222222222222222222222222222222222"
+include = ["conventions"]
+hash = "sha256-nP/BBT8aYQm6Pb78HnGzqPeeHGP9UKffIY4AU2CE5Z8="
+
+[upstream."github.com/example/u"]
+via = ["github.com/example/a"]
+commit = "cccccccccccccccccccccccccccccccccccccccc"
+include = ["conventions"]
+hash = "sha256-tCSAg9EsffqHImDAhHHZW9GMfpwLjlakb5CAAWFi470="

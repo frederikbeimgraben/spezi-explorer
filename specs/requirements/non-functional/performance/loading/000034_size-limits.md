@@ -6,14 +6,18 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_size_limits"
-  - "backend/tests/test_github.py:test_size_limit_streamed"
-  - "backend/tests/test_specindex.py:test_size_limit"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.treeTooLarge"
+  - "frontend/src/app/source/gitlab.spec.ts:GitLabClient.treeTooLarge"
+  - "frontend/src/app/source/codeberg.spec.ts:CodebergClient.treeTooLarge"
+  - "frontend/src/app/source/loader.spec.ts:loader.fileTooLarge"
+  - "frontend/src/app/source/loader.spec.ts:loader.treeTooLarge"
 implementation:
-  - backend/app/github.py
-  - backend/app/specindex.py
+  - frontend/src/app/source/loader.ts
+  - frontend/src/app/source/github.ts
+  - frontend/src/app/source/gitlab.ts
+  - frontend/src/app/source/codeberg.ts
 scope:
-  - backend
+  - frontend
 ---
 
 # Large trees and files are refused

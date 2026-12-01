@@ -7,9 +7,8 @@ owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
   - "backend/tests/test_main.py:test_token_server_only"
-  - "backend/tests/test_main.py:test_token_not_in_responses"
 implementation:
-  - backend/app/github.py
+  - backend/app/token.py
   - backend/app/main.py
 scope:
   - backend

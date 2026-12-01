@@ -1,192 +1,112 @@
 /**
- * The data of the API and the pure functions of the pages: list filters, list groups and the
- * code excerpt of a reference. The functions hold no state, so the unit tests call them directly.
+ * The pure functions of the pages: list filters, list groups, the code excerpt of a reference,
+ * the links to the forge and the field table of a schema. They hold no state, so the unit tests
+ * call them directly.
  */
+import type { CodeRef, Rule } from './catalog';
+import { shownStatus } from './catalog';
+import type { RepoId } from './source/forge';
 
-import type { UmlView } from './uml';
-
-export interface PathRef {
-  path: string;
-  exists: boolean;
-}
-
-export interface TestRef {
-  entry: string;
-  path: string;
-  fn: string;
-  line: number | null;
-  exists: boolean;
-}
-
-export interface CodeRef {
-  ref: string;
-  /** (spec 000105): the repository of a reference with a repository name. */
-  repo?: string | null;
-  path: string;
-  line: number;
-  text: string;
-  from: number;
-  context: string[];
-}
-
-export interface Spec {
-  id: string;
-  num: string;
-  file: string;
-  title: string;
-  kind: string;
-  status: string;
-  owner: string;
-  updated: string;
-  replacedBy: string | null;
-  tests: TestRef[];
-  implementation: PathRef[] | null;
-  scope: PathRef[];
-  body: string;
-  errors: string[];
-  codeRefs: CodeRef[];
-  mentions: string[];
-  /** (spec 000105): the rule IDs of other repositories that the body names. */
-  external?: ExternalId[];
-  mentionedBy: string[];
-  replaces: string[];
-  /** (spec 000102): `version` and `media_type` of a protocol spec, else null. */
-  version: string | null;
-  mediaType: string | null;
-  /** (spec 000103): the parsed schema file of a protocol spec, else null. */
-  schema: unknown;
-  schemaFile: string | null;
-  /** (spec 000104): the protocol specs of `protocols`, and the reverse. */
-  protocols: string[];
-  usedBy: string[];
-}
-
-export interface SourceIndex {
-  repo: string;
-  ref: string;
-  sha: string;
-  specs: Spec[];
-  broken: CodeRef[];
-  /** (spec 000105): the references to a spec of another repository. */
-  external?: CodeRef[];
-  /** (spec 000095): the views of `specs/uml/`; empty when the source has none. */
-  uml: UmlView[];
-}
-
-/** A rule ID of another repository. */
-export interface ExternalId {
-  repo: string;
-  id: string;
-}
-
-export interface RepoRefs {
-  repo: string;
-  defaultBranch: string;
-  branches: string[];
-  tags: string[];
-}
-
-/** A reference with whether it names a spec at the source. */
-export interface RefRow extends CodeRef {
-  ok: boolean;
-}
-
-export const KINDS = ['functional', 'non-functional', 'style', 'protocol'] as const;
+/** The kinds of the kit, in the order of `specs/README.md`. */
+export const KINDS = [
+  'functional',
+  'non-functional',
+  'protocol',
+  'structure',
+  'style',
+  'convention',
+  'workflow',
+  'agent',
+  'decision',
+] as const;
 export const STATUSES = ['approved', 'draft', 'replaced', 'removed', 'error'] as const;
-export const ORG = 'STUPA-MAKERS';
-export const DEFAULT_REPO = 'STUPA-Workflow';
-
-/** (spec 000005): a commit SHA has 7 to 40 hexadecimal characters. */
-export const SHA_RE = /^[0-9a-fA-F]{7,40}$/;
-/** The form of a rule ID. */
-export const RULE_ID_RE = /^(F|NF|S|P)(\/[a-z0-9-]+)+\/[0-9]{6}$/;
-
-/** (spec 000014): a spec with a format violation has the status `error`. */
-export function statusOf(spec: Spec): string {
-  return spec.errors.length ? 'error' : spec.status;
-}
+export const ORIGINS = ['own', 'upstream'] as const;
 
 export interface SpecFilter {
-  q: string;
-  status: string;
-  kind: string;
+  readonly q: string;
+  readonly status: string;
+  readonly kind: string;
+  /** `''` all, `own` the specs of the project, `upstream` the rules of the copies (spec 000115). */
+  readonly origin: string;
 }
 
 /**
- * (spec 000012) and (spec 000013): the search matches the number, the rule ID
- * and the title, without case. An empty filter shows every status and every kind.
+ * The search matches the number, the rule ID and the title, without case (spec 000012). An
+ * empty filter shows every status, every kind and every origin (spec 000013, 000115).
  */
-export function filterSpecs(specs: readonly Spec[], f: SpecFilter): Spec[] {
+export function filterSpecs(rules: readonly Rule[], f: SpecFilter): Rule[] {
   const q = f.q.trim().toLowerCase();
-  return specs.filter(
-    (s) =>
-      (!f.status || statusOf(s) === f.status) &&
-      (!f.kind || s.kind === f.kind) &&
+  return rules.filter(
+    (r) =>
+      (!f.status || shownStatus(r) === f.status) &&
+      (!f.kind || r.kind === f.kind) &&
+      (!f.origin || (f.origin === 'upstream') === (r.repo !== '')) &&
       (!q ||
-        s.num.includes(q) ||
-        s.id.toLowerCase().includes(q) ||
-        s.title.toLowerCase().includes(q)),
+        r.num.includes(q) ||
+        r.id.toLowerCase().includes(q) ||
+        r.fullId.toLowerCase().includes(q) ||
+        r.title.toLowerCase().includes(q)),
   );
 }
 
 export interface SpecGroup {
-  key: string;
-  kind: string;
-  topic: string;
-  specs: Spec[];
-}
-
-/**
- * (spec 000011): groups by kind, area and topic in the order of the index of
- * `specs/README.md`, which sorts by rule ID. Inside a topic, the specs sort by number.
- */
-export function groupSpecs(specs: readonly Spec[]): SpecGroup[] {
-  const groups = new Map<string, SpecGroup>();
-  for (const s of [...specs].sort((a, b) => cmp(a.id, b.id))) {
-    const parts = s.id.split('/');
-    const key = parts.slice(0, -1).join('/');
-    let group = groups.get(key);
-    if (!group) {
-      group = { key, kind: s.kind, topic: parts.slice(1, -1).join(' / '), specs: [] };
-      groups.set(key, group);
-    }
-    group.specs.push(s);
-  }
-  for (const g of groups.values()) g.specs.sort((a, b) => cmp(a.num, b.num));
-  return [...groups.values()];
+  readonly key: string;
+  readonly repo: string;
+  readonly kind: string;
+  readonly topic: string;
+  readonly rules: readonly Rule[];
 }
 
 function cmp(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
-/** (spec 000021): every reference; the ones without a spec come first. */
-export function refRows(index: SourceIndex | null): RefRow[] {
-  if (!index) return [];
-  const ok = index.specs.flatMap((s) => s.codeRefs.map((r) => ({ ...r, ok: true })));
-  const external = (index.external ?? []).map((r) => ({ ...r, ok: true }));
-  return [...index.broken.map((r) => ({ ...r, ok: false })), ...ok, ...external];
+/**
+ * Groups by origin, kind, area and topic in the order of `specs/README.md`, which sorts by rule
+ * ID. Inside a topic, the specs sort by number (spec 000011).
+ */
+export function groupSpecs(rules: readonly Rule[]): SpecGroup[] {
+  const groups = new Map<string, Rule[]>();
+  for (const r of [...rules].sort((a, b) => cmp(a.repo, b.repo) || cmp(a.fullId, b.fullId))) {
+    const key = `${r.repo}|${r.fullId.split('/').slice(0, -1).join('/')}`;
+    groups.set(key, [...(groups.get(key) ?? []), r]);
+  }
+  return [...groups.entries()].map(([key, list]) => ({
+    key,
+    repo: list[0].repo,
+    kind: list[0].kind,
+    topic: `${list[0].area} / ${list[0].topic}`,
+    rules: [...list].sort((a, b) => cmp(a.num, b.num)),
+  }));
 }
 
 export interface RefFilter {
-  q: string;
+  readonly q: string;
   /** `''` all, `ok` with a spec, `none` without a spec. */
-  spec: string;
+  readonly spec: string;
 }
 
 /**
- * (spec 000021) and (spec 000072): the filter `Spec` limits the list
- * to one group; the search matches the rule ID and the path, without case.
+ * The filter `Spec` limits the list to one group; the search matches the rule ID and the path,
+ * without case (spec 000021, 000072).
  */
-export function filterRefs(rows: readonly RefRow[], f: RefFilter): { row: RefRow; i: number }[] {
+export function filterRefs(rows: readonly CodeRef[], f: RefFilter): CodeRef[] {
   const q = f.q.trim().toLowerCase();
-  return rows
-    .map((row, i) => ({ row, i }))
-    .filter(
-      ({ row }) =>
-        (!f.spec || (f.spec === 'ok') === row.ok) &&
-        (!q || row.ref.toLowerCase().includes(q) || row.path.toLowerCase().includes(q)),
-    );
+  return rows.filter(
+    (row) =>
+      (!f.spec || (f.spec === 'ok') === row.target.ok) &&
+      (!q || row.ref.toLowerCase().includes(q) || row.path.toLowerCase().includes(q)),
+  );
+}
+
+/** The item of a reference in the URL: its file path and its line (spec 000009). */
+export function refItem(ref: Pick<CodeRef, 'path' | 'line'>): string {
+  return `${ref.path}/${ref.line}`;
+}
+
+/** The reference of an item of the URL. */
+export function refOfItem(rows: readonly CodeRef[], id: string, item: string): CodeRef | null {
+  return rows.find((r) => r.ref === id && refItem(r) === item) ?? null;
 }
 
 /**
@@ -207,17 +127,25 @@ export function codeExcerpt(ref: Pick<CodeRef, 'from' | 'context'>): string {
 }
 
 /**
- * (spec 000020), (spec 000017): a link to GitHub at the commit SHA of
- * the source, with the line when one is given.
+ * A link to a file, a folder or a line on the forge at the commit SHA of the source
+ * (spec 000017, 000020, 000022, 000024, 000025).
  */
-export function blobUrl(repo: string, sha: string, path: string, line?: number | null): string {
+export function blobUrl(id: RepoId, sha: string, path: string, line?: number | null): string {
   const file = path
     .split('/')
     .filter((p) => p && p !== '.')
     .map(encodeURIComponent)
     .join('/');
-  const kind = file ? 'blob' : 'tree';
-  return `https://github.com/${ORG}/${encodeURIComponent(repo)}/${kind}/${sha}/${file}${line ? `#L${line}` : ''}`;
+  const base = `https://${id.host}/${id.owner}/${id.repo}`;
+  const anchor = line ? `#L${line}` : '';
+  switch (id.host) {
+    case 'gitlab.com':
+      return `${base}/-/${file ? 'blob' : 'tree'}/${sha}/${file}${anchor}`;
+    case 'codeberg.org':
+      return `${base}/src/commit/${sha}/${file}${anchor}`;
+    default:
+      return `${base}/${file ? 'blob' : 'tree'}/${sha}/${file}${anchor}`;
+  }
 }
 
 /** One row of the field table of a schema. */
@@ -285,13 +213,4 @@ export function schemaFields(schema: unknown): SchemaField[] {
   };
   walk(schema, '');
   return rows;
-}
-
-/**
- * (spec 000105): the ref to open in another repository: the same branch or tag
- * when it has it, else its default branch. Without its refs yet, the same name.
- */
-export function externalRef(ref: string, other: RepoRefs | undefined): string {
-  if (!other) return ref;
-  return other.branches.includes(ref) || other.tags.includes(ref) ? ref : other.defaultBranch;
 }

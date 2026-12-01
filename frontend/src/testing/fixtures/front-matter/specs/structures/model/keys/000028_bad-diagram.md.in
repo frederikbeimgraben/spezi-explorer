@@ -1,0 +1,16 @@
+---
+id: "000028"
+title: Bad diagram
+kind: structure
+status: draft
+owner: someone
+updated: 2026-02-01
+diagram: pie
+implementation: null
+scope:
+  - src
+---
+
+# Bad diagram
+
+The code must follow this rule.

@@ -1,0 +1,11 @@
+[upstream."github.com/example/t"]
+ref = "main"
+commit = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+include = []
+hash = "x"
+
+[upstream."github.com/example/u"]
+ref = "main"
+commit = "cccccccccccccccccccccccccccccccccccccccc"
+include = ["conventions"]
+hash = "x"

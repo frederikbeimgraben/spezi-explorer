@@ -74,6 +74,13 @@ export class GitLabClient implements ForgeClient {
     return commit.id;
   }
 
+  async mergeBase(a: string, b: string): Promise<string | null> {
+    const commit = await json<{ id?: string }>(
+      await this.request(`${this.base}/repository/merge_base?refs[]=${a}&refs[]=${b}`),
+    );
+    return commit.id ?? null;
+  }
+
   async branches(): Promise<string[]> {
     const list = await this.pages<{ name: string }>(`${this.base}/repository/branches?per_page=100`);
     return list.map((b) => b.name);

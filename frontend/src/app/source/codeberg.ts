@@ -69,6 +69,11 @@ export class CodebergClient implements ForgeClient {
     return sha;
   }
 
+  /** The compare API of Forgejo does not give the merge base. */
+  mergeBase(): Promise<string | null> {
+    return Promise.resolve(null);
+  }
+
   async branches(): Promise<string[]> {
     return (await this.pages<{ name: string }>(`${this.base}/branches`)).map((b) => b.name);
   }

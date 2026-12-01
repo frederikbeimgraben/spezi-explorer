@@ -1,0 +1,15 @@
+---
+id: "000041"
+title: B
+kind: convention
+status: approved
+owner: someone
+updated: 2026-06-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# B
+
+A rule must be clear.

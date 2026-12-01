@@ -1,0 +1,14 @@
+# AGENTS.md
+
+Read the rules before each task.
+
+<!-- spezi:begin (written by spezi install, do not edit) -->
+## Rules for agents
+
+The rules for agents (A) and the workflow rules (W) that apply to this project. Before a task, read each rule in this table that applies to the task. A rule wins over other text in this file. The ID links to the rule.
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000009](specs/agents/work/tests/000009_run-tests.md) | An agent runs the tests | approved |
+| [000008](specs/workflow/review/merge/000008_one-review.md) | A change has one review | approved |
+<!-- spezi:end -->

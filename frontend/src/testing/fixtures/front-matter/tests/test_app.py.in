@@ -1,0 +1,9 @@
+"""Tests."""
+
+
+def test_good():
+    """A test."""
+
+
+async def test_async():
+    """A test."""

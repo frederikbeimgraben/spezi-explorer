@@ -1,0 +1,12 @@
+code_dirs = ["src", "lib/"]
+code_suffixes = [".py", ".JS", ".md"]
+max_elements = 25
+ste = true
+repo = "github.com/example/edge"
+
+[features]
+mcp = false
+agents = true
+claude = false
+ci = false
+skills = false

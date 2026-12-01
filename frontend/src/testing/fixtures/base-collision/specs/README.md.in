@@ -1,0 +1,26 @@
+# Specs
+
+The binding rules of this project. The kind folders of `specs/` hold the rules of the project, `specs/.upstream/` the rules of different repositories and `specs/.templates/` the templates. The command `spezi install` writes this file. Do not change it by hand (spec 000007).
+
+A new spec starts with `spezi new <kind> <area>/<topic> <name> "<title>" --scope <path>` (spec 000008).
+
+## Tree
+
+```
+specs/
+  conventions/
+    team/  work
+```
+
+## Index
+
+| ID | Title | Status |
+| --- | --- | --- |
+| [000070](conventions/team/work/000070_branch-rule.md) | A rule of the branch | approved |
+| [000071](conventions/team/work/000071_old-rule.md) | An old rule | approved |
+
+## Upstream
+
+The rules of different repositories that apply to this project (spec 000049).
+
+No rules.

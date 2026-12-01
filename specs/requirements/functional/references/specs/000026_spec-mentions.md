@@ -6,9 +6,9 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_spec_mentions"
+  - "frontend/src/app/catalog.spec.ts:catalog.specMentions"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
   - frontend/src/app/spec-detail.component.ts
 scope:
   - backend

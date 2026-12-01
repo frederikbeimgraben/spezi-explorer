@@ -42,7 +42,7 @@ def policy(nonce: str) -> str:
             " ".join(("connect-src 'self'", *CONNECT_HOSTS)),
             " ".join(("img-src 'self'", *IMAGE_HOSTS)),
             "manifest-src 'self'",
-            "base-uri 'none'",
+            "base-uri 'self'",
             "form-action 'none'",
             "frame-ancestors 'none'",
         )

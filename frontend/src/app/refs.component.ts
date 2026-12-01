@@ -1,21 +1,24 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import type { FilterDef, ListGroup, ListQuery, LoadState } from '@stupa-makers/ui-kit';
 import { ListDetailScreenComponent } from '@stupa-makers/ui-kit/screens';
+import { CurrentVersionComponent } from './current.component';
 import { DataService } from './data.service';
-import { errorKey, queryValue } from './explorer.component';
+import { queryValue } from './explorer.component';
 import { I18n } from './i18n';
-import { filterRefs } from './model';
+import { filterRefs, refItem } from './model';
+import { sourceState } from './states';
 import { SourceService } from './source.component';
 
 /**
- * The page `Verweise`: every `§` reference at the source, the ones without a spec first, on
- * the list/detail screen of the kit. (spec 000021), (spec 000072)
+ * The page `References`: every reference in the code at the source, the ones without a spec
+ * first, on the list/detail screen of the kit (spec 000019, 000021, 000037, 000072).
  */
 @Component({
   selector: 'app-refs',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ListDetailScreenComponent],
+  imports: [ListDetailScreenComponent, CurrentVersionComponent],
   template: `
+    <app-current-version />
     <app-list-detail-screen
       [head]="{ title: t('refs') }"
       [scope]="source.scope()"
@@ -24,8 +27,8 @@ import { SourceService } from './source.component';
       [filtersLabel]="t('filter')"
       [rows]="rows()"
       [none]="{ heading: t('pickRef'), icon: 'link' }"
-      [config]="{ param: 'n', reset: true }"
-      (scopeChange)="source.change('refs', $event)"
+      [config]="{ param: 'item', reset: true }"
+      (scopeChange)="source.change('references', $event)"
       (query)="onQuery($event)"
     />
   `,
@@ -34,10 +37,6 @@ export class RefsComponent {
   readonly data = inject(DataService);
   readonly source = inject(SourceService);
   readonly t = inject(I18n).t;
-
-  /** Route parameters. */
-  readonly repo = input('');
-  readonly ref = input('');
 
   readonly q = signal('');
   readonly spec = signal('');
@@ -56,14 +55,11 @@ export class RefsComponent {
   ]);
   readonly filtered = computed(() => !!(this.q() || this.spec()));
   readonly rows = computed<LoadState<readonly ListGroup[]>>(() => {
-    const failed = this.data.error();
-    if (failed) {
-      return { state: 'error', message: this.t(errorKey(failed)), retry: () => this.data.reload() };
-    }
-    if (!this.data.index()) return { state: 'loading' };
-    const rows = filterRefs(this.data.refs(), { q: this.q(), spec: this.spec() });
+    const before = sourceState<readonly ListGroup[]>(this.data, this.t);
+    if (before) return before;
+    const rows = filterRefs(this.data.catalog()?.codeRefs ?? [], { q: this.q(), spec: this.spec() });
     const groups = [false, true]
-      .map((ok) => ({ ok, rows: rows.filter((x) => x.row.ok === ok) }))
+      .map((ok) => ({ ok, rows: rows.filter((x) => x.target.ok === ok) }))
       .filter((g) => g.rows.length);
     if (!groups.length) {
       return this.filtered()
@@ -77,29 +73,18 @@ export class RefsComponent {
         label: this.t(g.ok ? 'withSpec' : 'withoutSpec'),
         tone: g.ok ? 'accent' : 'warn',
         rows: g.rows.map((x) => ({
-          id: String(x.i),
-          title: x.row.ref,
-          meta: [`${base(x.row.path)}:${x.row.line}`],
+          id: refItem(x),
+          title: x.ref,
+          meta: [`${x.path}:${x.line}`],
           code: 'title',
-          link: { commands: ['/verweise', this.data.repo(), this.data.ref(), String(x.i)] },
+          link: { commands: this.data.link('references', x.ref, refItem(x)) },
         })),
       })),
     };
   });
 
-  constructor() {
-    effect(() => {
-      if (this.repo() && this.ref()) this.data.select(this.repo(), this.ref());
-    });
-  }
-
   onQuery(q: ListQuery): void {
     this.q.set(q.search);
     this.spec.set(queryValue(q, 'spec'));
   }
-}
-
-/** The file name of a path. */
-export function base(p: string): string {
-  return p.split('/').pop() ?? p;
 }

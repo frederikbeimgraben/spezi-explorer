@@ -6,11 +6,11 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_branch_refresh"
+  - "frontend/src/app/source/refcache.spec.ts:RefCache.branchRefresh"
 implementation:
-  - backend/app/github.py
+  - frontend/src/app/source/refcache.ts
 scope:
-  - backend
+  - frontend
 ---
 
 # A branch resolves again after 60 seconds

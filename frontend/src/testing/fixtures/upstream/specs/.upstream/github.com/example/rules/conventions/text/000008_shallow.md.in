@@ -1,0 +1,14 @@
+---
+id: "000008"
+title: A shallow rule
+kind: convention
+status: approved
+owner: someone
+updated: 2026-05-01
+scope:
+  - src
+---
+
+# A shallow rule
+
+A text must be deep.

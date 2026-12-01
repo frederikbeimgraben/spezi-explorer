@@ -1,0 +1,15 @@
+---
+id: "000018"
+title: A good rule
+kind: convention
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A good rule
+
+A file must have a good name.

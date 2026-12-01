@@ -1,0 +1,15 @@
+---
+id: "000012"
+title: A deep rule
+kind: convention
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A deep rule
+
+A file must have a good name.

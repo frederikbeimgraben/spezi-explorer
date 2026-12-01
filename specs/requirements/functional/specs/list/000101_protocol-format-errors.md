@@ -6,11 +6,11 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_protocol_format_errors"
+  - "frontend/src/app/catalog.spec.ts:catalog.protocolFormatErrors"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
 scope:
-  - backend
+  - frontend
 ---
 
 # A protocol spec shows its format errors

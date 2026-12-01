@@ -5,7 +5,8 @@
  */
 import type { GitView, NeededRefs } from '../spezi/api';
 import { universal, type Files } from '../spezi/files';
-import { parseFrontMatter } from '../spezi/project';
+import { gitNumbers } from '../spezi/check';
+import { configFile, parseFrontMatter, readConfig } from '../spezi/project';
 import { ForgeError, MAX_FILE_BYTES, repoKey, type ForgeClient, type TreeFile } from './forge';
 import { PARALLEL, mapLimit } from './pool';
 import type { RefCache } from './refcache';
@@ -108,12 +109,81 @@ export class StatusCache {
   }
 }
 
+/** The answers for the check of the base branch (spec 000013): the merge base and two trees. */
+export interface BaseView {
+  /** The `base_ref` of `spezi.toml`, as the check asks for it. */
+  readonly ref: string;
+  /** The merge base of the snapshot and the base branch, or null when it is not known. */
+  readonly fork: string | null;
+  readonly baseNumbers: ReadonlyMap<string, string> | null;
+  readonly forkNumbers: ReadonlyMap<string, string> | null;
+}
+
+const NO_BASE: BaseView = { ref: '', fork: null, baseNumbers: null, forkNumbers: null };
+
+/** The branch name of a `base_ref` on the forge: the browser has no remote, so `origin/` goes. */
+export function forgeRef(baseRef: string): string {
+  return baseRef.replace(/^refs\/remotes\/origin\//, '').replace(/^refs\/heads\//, '').replace(/^origin\//, '');
+}
+
+/** The `base_ref` of the settings, or null when the settings do not parse. */
+function baseRefOf(files: Files): string | null {
+  try {
+    const path = configFile(files);
+    return readConfig(files.isFile(path) ? files.text(path) : undefined).baseRef;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Find the merge base of the snapshot and the base branch, and the spec numbers of both trees
+ * (spec 000013). When the base branch is the snapshot or its merge base, both trees are the
+ * same, so the forge layer reads no tree.
+ */
+export async function buildBase(files: Files, commit: string, client: ForgeClient, refs: RefCache): Promise<BaseView> {
+  const ref = baseRefOf(files);
+  if (ref === null) return NO_BASE;
+  const optional = async <T>(work: () => Promise<T>): Promise<T | null> => {
+    try {
+      return await work();
+    } catch (error) {
+      if (!(error instanceof ForgeError) || error.kind !== 'not-found') throw error;
+      return null;
+    }
+  };
+  const baseCommit = await optional(() => refs.resolve(client, forgeRef(ref)));
+  if (baseCommit === null) return { ...NO_BASE, ref };
+  const fork = baseCommit === commit ? commit : await optional(() => client.mergeBase(baseCommit, commit));
+  if (fork === null) return { ...NO_BASE, ref };
+  if (fork === baseCommit) {
+    const same = new Map<string, string>();
+    return { ref, fork, baseNumbers: same, forkNumbers: same };
+  }
+  const [baseTree, forkTree] = await Promise.all([client.tree(baseCommit), client.tree(fork)]);
+  return {
+    ref,
+    fork,
+    baseNumbers: gitNumbers(baseTree.map((f) => f.path)),
+    forkNumbers: gitNumbers(forkTree.map((f) => f.path)),
+  };
+}
+
 /** A `GitView` from precomputed answers. */
 export class PrecomputedGitView implements GitView {
   constructor(
     private readonly commits: ReadonlyMap<string, string | null>,
     private readonly statuses: ReadonlyMap<string, string | null>,
+    private readonly base: BaseView = NO_BASE,
   ) {}
+
+  mergeBase(ref: string): string | null {
+    return ref === this.base.ref ? this.base.fork : null;
+  }
+
+  numbersAt(ref: string): ReadonlyMap<string, string> | null {
+    return ref === this.base.ref ? this.base.baseNumbers : ref === this.base.fork ? this.base.forkNumbers : null;
+  }
 
   commit(ref: string): string | null {
     return this.commits.get(ref) ?? null;
@@ -137,26 +207,28 @@ export class PrecomputedGitView implements GitView {
  */
 export async function buildGitView(
   files: Files,
+  commit: string,
   client: ForgeClient,
   refs: RefCache,
   statuses: StatusCache,
   neededRefs: NeededRefs,
 ): Promise<GitView> {
+  const base = await buildBase(files, commit, client, refs);
   const commits = new Map<string, string | null>();
   const pairs: { commit: string; number: string }[] = [];
   for (const ref of neededRefs(files)) {
-    let commit: string | null;
+    let at: string | null;
     try {
-      commit = await refs.resolve(client, ref);
+      at = await refs.resolve(client, ref);
     } catch (error) {
       if (!(error instanceof ForgeError) || error.kind !== 'not-found') throw error;
-      commit = null;
+      at = null;
     }
-    commits.set(ref, commit);
-    if (commit === null) continue;
-    for (const number of numbersOf(files, ref)) pairs.push({ commit, number });
+    commits.set(ref, at);
+    if (at === null) continue;
+    for (const number of numbersOf(files, ref)) pairs.push({ commit: at, number });
   }
   const found = await mapLimit(pairs, PARALLEL, (p) => statuses.status(client, p.commit, p.number));
   const byPair = new Map(pairs.map((p, i) => [`${p.commit}#${p.number}`, found[i]]));
-  return new PrecomputedGitView(commits, byPair);
+  return new PrecomputedGitView(commits, byPair, base);
 }

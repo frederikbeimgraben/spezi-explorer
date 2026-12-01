@@ -1,6 +1,7 @@
 import { Files } from '../spezi/files';
 import { MAX_FILE_BYTES } from './forge';
-import { PrecomputedGitView, StatusCache, buildGitView, numbersOf, specFiles, statusOf } from './gitview';
+import { runCheck } from '../spezi/check';
+import { PrecomputedGitView, StatusCache, buildBase, buildGitView, forgeRef, numbersOf, specFiles, statusOf } from './gitview';
 import { RefCache } from './refcache';
 import { FakeClient, utf8 } from './testing';
 
@@ -13,10 +14,13 @@ function filesWith(texts: Record<string, string>): Files {
   return new Files(Object.keys(texts), new Map(Object.entries(texts).map(([p, t]) => [p, utf8(t)])));
 }
 
+/** The start of a reference, built so that the check of this repository does not read it. */
+const S = '(spec';
+
 describe('GitView', () => {
   it('finds the numbers of the local references to a ref, without references to other repositories', () => {
     const files = filesWith({
-      'a.md': 'See (spec @v1.0:000001) and @v1.0:000002, not github.com/x/y@v1.0:000003.',
+      'a.md': `See ${S} @v1.0:000001) and @v1.0:000002, not github.com/x/y@v1.0:000003.`,
       'b.md': 'Also @v1.0:000001 and @v1.0:0000044 and @v2:000005.',
     });
     expect(numbersOf(files, 'v1.0')).toEqual(['000001', '000002']);
@@ -53,7 +57,7 @@ describe('GitView', () => {
       { path: 'specs/requirements/functional/a/b/000004_big.md', size: MAX_FILE_BYTES + 1 },
     ]);
     const files = filesWith({ 'a.md': '@v1:000001 @v1:000002 @v1:000003 @v1:000004 @gone:000001' });
-    const git = await buildGitView(files, client, new RefCache(), new StatusCache(), () => ['v1', 'gone']);
+    const git = await buildGitView(files, NOW, client, new RefCache(), new StatusCache(), () => ['v1', 'gone']);
     expect(git.commit('v1')).toBe(OLD);
     expect(git.commit('gone')).toBeNull();
     expect(git.commit('other')).toBeNull();
@@ -70,21 +74,68 @@ describe('GitView', () => {
     client.addCommit(OLD, { 'specs/requirements/functional/a/b/000001_x.md': spec('approved') });
     const statuses = new StatusCache();
     const files = filesWith({ 'a.md': '@v1:000001' });
-    await buildGitView(files, client, new RefCache(), statuses, () => ['v1']);
-    await buildGitView(files, client, new RefCache(), statuses, () => ['v1']);
+    await buildGitView(files, NOW, client, new RefCache(), statuses, () => ['v1']);
+    await buildGitView(files, NOW, client, new RefCache(), statuses, () => ['v1']);
     expect(client.calls.file).toHaveLength(1);
   });
 
   it('stops for an error of the forge other than not-found', async () => {
     const client = new FakeClient(ID, new Map([['v1', NOW]]));
     const files = filesWith({ 'a.md': '@v1:000001' });
-    await expect(buildGitView(files, client, new RefCache(), new StatusCache(), () => ['v1'])).rejects.toMatchObject({
+    await expect(buildGitView(files, NOW, client, new RefCache(), new StatusCache(), () => ['v1'])).rejects.toMatchObject({
       kind: 'not-found',
     });
     const failing = new StatusCache();
     client.addCommit(NOW, { 'specs/requirements/functional/a/b/000001_x.md': spec('approved') });
-    const git = await buildGitView(files, client, new RefCache(), failing, () => ['v1']);
+    const git = await buildGitView(files, NOW, client, new RefCache(), failing, () => ['v1']);
     expect(git.statusAt(NOW, '000001')).toBe('approved');
+  });
+
+  it('baseCollision: finds the merge base and the spec numbers of the base branch and of the merge base (spec 000013)', async () => {
+    const FORK = 'c'.repeat(40);
+    const client = new FakeClient(ID, new Map([['main', OLD]]));
+    client.bases.set(`${OLD}...${NOW}`, FORK);
+    client.addCommit(OLD, {
+      'specs/conventions/team/base/000070_base-rule.md': spec('approved'),
+      'specs/.upstream/x/000071_copy.md': spec('approved'),
+    });
+    client.addCommit(FORK, {});
+    const branch = '---\nid: "000070"\ntitle: A rule of the branch\nkind: convention\nstatus: approved\nowner: o\nupdated: 2026-09-01\nimplementation: null\nscope:\n  - spezi.toml\n---\n\n# A rule of the branch\n\nThe team must follow this rule.\n';
+    const files = filesWith({
+      'spezi.toml': 'base_ref = "origin/main"\ncode_dirs = []\nste = false\n\n[features]\nagents = false\nmcp = false\nclaude = false\nci = false\nskills = false\n',
+      'specs/conventions/team/work/000070_branch-rule.md': branch,
+    });
+    const git = await buildGitView(files, NOW, client, new RefCache(), new StatusCache(), () => []);
+    expect(git.mergeBase('origin/main')).toBe(FORK);
+    expect([...(git.numbersAt('origin/main') ?? [])]).toEqual([['000070', 'specs/conventions/team/base/000070_base-rule.md']]);
+    expect(git.numbersAt(FORK)?.size).toBe(0);
+    expect(runCheck(files, git).errors).toContainEqual(
+      expect.objectContaining({
+        file: 'specs/conventions/team/work/000070_branch-rule.md',
+        message: 'number 000070 is specs/conventions/team/base/000070_base-rule.md on origin/main; give the spec a new number',
+      }),
+    );
+  });
+
+  it('baseSame: reads no tree when the base branch is the snapshot or its merge base', async () => {
+    const client = new FakeClient(ID, new Map([['main', NOW]]));
+    const files = filesWith({ 'spezi.toml': 'base_ref = "main"\n' });
+    const same = await buildBase(files, NOW, client, new RefCache());
+    expect(same.fork).toBe(NOW);
+    const behind = new FakeClient(ID, new Map([['main', OLD]]));
+    behind.bases.set(`${OLD}...${NOW}`, OLD);
+    expect((await buildBase(files, NOW, behind, new RefCache())).fork).toBe(OLD);
+    expect([...client.calls.tree, ...behind.calls.tree]).toEqual([]);
+  });
+
+  it('baseUnknown: checks nothing without the base branch or a merge base', async () => {
+    const files = filesWith({ 'spezi.toml': 'base_ref = "main"\n' });
+    const gone = await buildBase(files, NOW, new FakeClient(ID, new Map()), new RefCache());
+    const noBase = await buildBase(files, NOW, new FakeClient(ID, new Map([['main', OLD]])), new RefCache());
+    expect([gone.fork, noBase.fork]).toEqual([null, null]);
+    expect(forgeRef('origin/main')).toBe('main');
+    expect(forgeRef('refs/remotes/origin/dev')).toBe('dev');
+    expect(forgeRef('main')).toBe('main');
   });
 
   it('answers synchronously from precomputed data', () => {

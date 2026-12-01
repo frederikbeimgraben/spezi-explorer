@@ -1,0 +1,15 @@
+---
+id: "000004"
+title: A rule that the project replaces
+kind: convention
+status: approved
+owner: someone
+updated: 2026-04-01
+implementation: null
+scope:
+  - src
+---
+
+# A rule that the project replaces
+
+A text must be plain.

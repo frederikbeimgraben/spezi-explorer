@@ -1,0 +1,15 @@
+---
+id: "000088"
+title: A rule in a folder with a space
+kind: convention
+status: approved
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A rule in a folder with a space
+
+A folder must have no space.

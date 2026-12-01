@@ -1,0 +1,29 @@
+---
+id: "000005"
+title: The service keeps its data in SQLite
+kind: decision
+status: approved
+owner: someone
+updated: 2026-01-05
+implementation: null
+scope:
+  - src
+---
+
+# The service keeps its data in SQLite
+
+## Context
+
+The service has few users.
+
+## Decision
+
+The service must keep its data in one SQLite file.
+
+## Alternatives
+
+PostgreSQL needs a server.
+
+## Consequences
+
+A backup is a copy of one file.

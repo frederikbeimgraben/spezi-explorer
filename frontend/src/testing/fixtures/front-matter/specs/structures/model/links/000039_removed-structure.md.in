@@ -1,0 +1,15 @@
+---
+id: "000039"
+title: Removed structure
+kind: structure
+status: removed
+owner: someone
+updated: 2026-02-01
+diagram: class
+scope:
+  - src
+---
+
+# Removed structure
+
+The code must follow this rule.

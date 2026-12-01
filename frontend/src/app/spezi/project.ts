@@ -241,7 +241,7 @@ export function parseFrontMatter(text: string): [Meta, string[], string] | null 
   return [new Map(found), found.map(([k]) => k), text.slice(end + 5)];
 }
 
-function kindOf(rel: string): [string, Kind, string[]] | null {
+export function kindOf(rel: string): [string, Kind, string[]] | null {
   const relParts = parts(rel);
   for (const [folder, prefix, kind] of KINDS) {
     const f = folder.split('/');

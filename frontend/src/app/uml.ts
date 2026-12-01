@@ -3,7 +3,7 @@
  * of a view, the module filter of the class view, the list of a view, and the match of an
  * element with the specs. The functions hold no state, so the unit tests call them directly.
  */
-import type { Spec } from './model';
+import type { Graph } from './structures';
 
 export interface UmlAttribute {
   name: string;
@@ -30,6 +30,8 @@ export interface UmlElement {
 export interface UmlEdge {
   from: string;
   to: string;
+  /** The label of a line of a Mermaid block. */
+  label?: string;
   count?: number;
   column?: string;
   onDelete?: string;
@@ -119,6 +121,7 @@ export function elementLines(kind: UmlKind, e: UmlElement): string[] {
 
 /** The label of an edge in the drawing and in the list. */
 export function edgeLabel(kind: UmlKind, e: UmlEdge): string {
+  if (e.label !== undefined) return e.label;
   if (kind === 'components') return String(e.count ?? '');
   if (kind === 'classes') return e.column ?? '';
   if (kind === 'state') return e.trigger ?? '';
@@ -154,39 +157,17 @@ export function umlRows(kind: UmlKind, data: UmlData): UmlRow[] {
     }));
 }
 
-/** Whether `path` is `base` or lies below the folder `base`. */
-export function pathCovers(base: string, path: string): boolean {
-  const b = base.replace(/\/+$/, '');
-  return path === b || path.startsWith(`${b}/`);
+/** The kind of drawing of a diagram kind of the kit (spec 000096). */
+export function drawingKind(diagramKind: string): UmlKind {
+  return diagramKind === 'state' ? 'state' : diagramKind === 'component' || diagramKind === 'sequence' ? 'components' : 'classes';
 }
 
-/**
- * (spec 000098): the specs whose `implementation` holds the path of the element or a
- * folder above it.
- */
-export function specsForPath(specs: readonly Spec[], path: string): Spec[] {
-  return specs.filter((s) => (s.implementation ?? []).some((p) => pathCovers(p.path, path)));
-}
-
-/** One element of a view that a spec implements. */
-export interface UmlHit {
-  view: UmlView;
-  element: UmlElement;
-}
-
-/**
- * (spec 000099): the UML elements whose path is below a path of the `implementation` of
- * the spec. A path that is a whole repository folder (`backend`, `frontend`, `specs`) holds too
- * much to say anything, so it does not count.
- */
-export function elementsForSpec(views: readonly UmlView[], spec: Spec): UmlHit[] {
-  const paths = (spec.implementation ?? [])
-    .map((p) => p.path.replace(/\/+$/, ''))
-    .filter((p) => p.includes('/'));
-  if (!paths.length) return [];
-  return views.flatMap((view) =>
-    (view.data?.elements ?? [])
-      .filter((element) => paths.some((p) => pathCovers(p, element.path)))
-      .map((element) => ({ view, element })),
-  );
+/** The data of the drawing of a Mermaid graph, with the paths of the element table. */
+export function umlData(title: string, graph: Graph, paths: ReadonlyMap<string, string>): UmlData {
+  return {
+    view: title,
+    title,
+    elements: graph.nodes.map((n) => ({ id: n.id, name: n.name, path: paths.get(n.id) ?? paths.get(n.name) ?? '-' })),
+    edges: graph.edges.map((e) => ({ from: e.from, to: e.to, label: e.label })),
+  };
 }

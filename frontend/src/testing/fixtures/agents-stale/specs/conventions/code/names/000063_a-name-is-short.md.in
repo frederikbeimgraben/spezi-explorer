@@ -1,0 +1,15 @@
+---
+id: "000063"
+title: A name is short
+kind: convention
+status: approved
+owner: someone
+updated: 2026-08-01
+implementation: null
+scope:
+  - specs
+---
+
+# A name is short
+
+The team must follow this rule.

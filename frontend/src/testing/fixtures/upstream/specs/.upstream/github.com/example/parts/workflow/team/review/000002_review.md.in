@@ -1,0 +1,15 @@
+---
+id: "000002"
+title: A review rule of parts
+kind: workflow
+status: approved
+owner: someone
+updated: 2026-05-01
+implementation: null
+scope:
+  - src
+---
+
+# A review rule of parts
+
+A change must have a review.

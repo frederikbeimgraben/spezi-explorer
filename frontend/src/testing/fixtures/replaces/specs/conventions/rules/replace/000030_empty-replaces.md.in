@@ -1,0 +1,16 @@
+---
+id: "000030"
+title: Empty replaces
+kind: convention
+status: approved
+owner: someone
+updated: 2026-06-01
+replaces: []
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# Empty replaces
+
+A rule must be clear.

@@ -6,13 +6,14 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_cache.py:test_index_cache"
-  - "backend/tests/test_github.py:test_tarball_index"
+  - "frontend/src/app/source/loader.spec.ts:loader.oneLoad"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.oneTreeRequest"
 implementation:
-  - backend/app/cache.py
-  - backend/app/github.py
+  - frontend/src/app/source/loader.ts
+  - frontend/src/app/source/cache.ts
+  - frontend/src/app/source/github.ts
 scope:
-  - backend
+  - frontend
 ---
 
 # One commit is loaded once

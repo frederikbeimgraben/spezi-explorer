@@ -1,64 +1,48 @@
-import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import {
-  ActivatedRouteSnapshot,
-  Router,
-  UrlSegment,
-  convertToParamMap,
-  provideRouter,
-  type RouterStateSnapshot,
-  type UrlTree,
-} from '@angular/router';
-import { Observable } from 'rxjs';
-import { ruleIdMatcher, routes, toDefaultBranch } from './routes';
-
-function segments(path: string): UrlSegment[] {
-  return path.split('/').map((p) => new UrlSegment(p, {}));
-}
+import { Router, UrlSerializer, provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { provideUiKit } from '@stupa-makers/ui-kit';
+import { parsePlace, placeLink } from './place';
+import { PlaceUrlSerializer, routes } from './routes';
+import { StartComponent } from './start.component';
 
 describe('routes', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideRouter(routes),
+        provideUiKit(),
+        { provide: UrlSerializer, useClass: PlaceUrlSerializer },
+      ],
     });
   });
 
-  it('urlForm: the rule ID keeps its slashes, the ref encodes them (spec 000009)', () => {
-    const match = ruleIdMatcher(segments('F/sources/refs/000009'));
-    expect(match?.posParams?.['id'].path).toBe('F/sources/refs/000009');
-    expect(ruleIdMatcher(segments('F/sources/refs/9'))).toBeNull();
+  it('urlForm: the URL holds source, page, ID and item, and encodes a slash in the ref (spec 000009)', () => {
     const router = TestBed.inject(Router);
-    const url = router.serializeUrl(
-      router.createUrlTree(['/', 'STUPA-Workflow', 'claude/x', 'F', 'sources', 'refs', '000009']),
+    const urls = [
+      '/github.com/frederikbeimgraben/spezi@v0.1.0:000017',
+      '/github.com/frederikbeimgraben/spezi-explorer@abc:github.com/frederikbeimgraben/spezi:000017',
+      '/github.com/frederikbeimgraben/spezi-explorer@abc/structures:000098/Spec.status',
+      '/github.com/frederikbeimgraben/spezi-explorer@abc/references:000005/backend/app/github.py/42',
+      '/gitlab.com/group/subgroup/repo@abc/issues',
+      '/github.com/o/r@claude%2Fx/structures:000098/a%2Fb',
+      '/github.com/o/r',
+    ];
+    for (const url of urls) expect(router.serializeUrl(router.parseUrl(url))).toBe(url);
+    const place = parsePlace('/github.com/o/r@claude%2Fx/structures:000098/a%2Fb')!;
+    expect(router.serializeUrl(router.createUrlTree(placeLink(place)))).toBe(
+      '/github.com/o/r@claude%2Fx/structures:000098/a%2Fb',
     );
-    expect(url).toBe('/STUPA-Workflow/claude%2Fx/F/sources/refs/000009');
-    const parsed = router.parseUrl(url);
-    expect(parsed.root.children['primary'].segments[1].path).toBe('claude/x');
+    expect(router.serializeUrl(router.parseUrl('/'))).toBe('/');
   });
 
-  function guard(repo: string | null): Observable<UrlTree> {
-    const route = { paramMap: convertToParamMap(repo ? { repo } : {}) } as ActivatedRouteSnapshot;
-    return TestBed.runInInjectionContext(
-      () => toDefaultBranch(route, {} as RouterStateSnapshot) as Observable<UrlTree>,
-    );
-  }
-
-  it('defaultSource: a URL without a source opens the default branch of STUPA-Workflow (spec 000008)', () => {
-    const http = TestBed.inject(HttpTestingController);
-    const router = TestBed.inject(Router);
-    let target = '';
-    guard(null).subscribe((t) => (target = router.serializeUrl(t)));
-    http.expectOne('/api/repos/STUPA-Workflow/refs').flush({
-      repo: 'STUPA-Workflow',
-      defaultBranch: 'main',
-      branches: ['main'],
-      tags: [],
-    });
-    expect(target).toBe('/STUPA-Workflow/main');
-
-    guard('ui-kit').subscribe((t) => (target = router.serializeUrl(t)));
-    http.expectOne('/api/repos/ui-kit/refs').flush('', { status: 404, statusText: 'Not Found' });
-    expect(target).toBe('/STUPA-Workflow/main');
+  it('defaultSource: a URL without a source opens the start page without a request (spec 000008)', async () => {
+    const fetch = jest.fn();
+    Object.defineProperty(window, 'fetch', { configurable: true, value: fetch });
+    const harness = await RouterTestingHarness.create();
+    const page = await harness.navigateByUrl('/', StartComponent);
+    expect(page).toBeInstanceOf(StartComponent);
+    expect(harness.routeNativeElement?.querySelector('input')).toBeTruthy();
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

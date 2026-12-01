@@ -5,7 +5,7 @@ import { fakeFetch, headersOf, reply } from './testing';
 const repo = (full_name: string, isPrivate = false) => ({ full_name, private: isPrivate });
 
 describe('repository picker', () => {
-  it('lists the repositories of the user, then of the installations, then of the organizations', async () => {
+  it('userFirst: lists the repositories of the user, then of the installations, then of the organizations', async () => {
     const { fetch, calls } = fakeFetch({
       [`${GITHUB_API}/user/repos?affiliation=owner&visibility=all&per_page=100`]: reply([
         repo('me/zeta', true),

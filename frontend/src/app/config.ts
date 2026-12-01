@@ -1,45 +1,68 @@
 import { computed, signal } from '@angular/core';
 import type { FrameworkConfig, ShellNavItem } from '@stupa-makers/ui-kit/shell';
-import { SOURCE } from './data.service';
 import { LANG, translate as t } from './i18n';
+import { PAGES, placeUrl, type Page } from './place';
+import { CURRENT, FRAME_ACTIONS, LOGIN, LOG_IN, PERSON } from './shell-state';
 
-/** The host of the platform: its accessibility statement covers the explorer too. */
-export const PLATFORM = 'https://workflow.reutlingen.university';
-/** The statement of the platform names the explorer. */
-export const STATEMENT = `${PLATFORM}/barrierefreiheit`;
+/** The repository of the explorer: the page About links to it. */
+export const HOME = 'https://github.com/frederikbeimgraben/spezi-explorer';
+
+const ICONS: Record<Page, ShellNavItem['icon']> = {
+  specs: 'document',
+  references: 'link',
+  issues: 'alert',
+  structures: 'shapes',
+};
+
+const LABELS: Record<Page, string> = {
+  specs: 'specs',
+  references: 'refs',
+  issues: 'issues',
+  structures: 'uml',
+};
+
+/** The path of a page at the current source, or the start page without a source. */
+export function pagePath(page: Page): string {
+  const p = CURRENT();
+  return p ? placeUrl({ ...p, page, id: null, item: null }) : '/';
+}
 
 /**
- * The one config of the explorer for the kit framework: brand, the three pages, the phone
- * bar, the statement of the platform and the ports. The explorer has no login, so the session
- * is always the rail frame without a person. (spec 000106)
+ * The one config of the explorer for the frame of the ui-kit: the brand, the four pages, the
+ * view settings, the login at the foot of the rail and the ports. The frame is always `rail`,
+ * also without a login (spec 000106).
  */
 export function explorerConfig(): FrameworkConfig {
-  const nav = computed<readonly ShellNavItem[]>(() => {
-    const source = [SOURCE.repo(), encodeURIComponent(SOURCE.ref())].join('/');
-    return [
-      { key: 'specs', path: `/${source}`, label: t('specs'), icon: 'document', place: 'main' },
-      { key: 'refs', path: `/verweise/${source}`, label: t('refs'), icon: 'link', place: 'main' },
-      { key: 'uml', path: `/${source}/uml`, label: t('uml'), icon: 'shapes', place: 'main' },
-    ];
-  });
+  const nav = computed<readonly ShellNavItem[]>(() =>
+    PAGES.map((page) => ({
+      key: page,
+      path: pagePath(page),
+      label: t(LABELS[page]),
+      icon: ICONS[page],
+      place: 'main' as const,
+    })),
+  );
   return {
-    brand: { name: 'Spec-Explorer', home: '/', mark: '/logos/stupa-mark.svg' },
+    brand: { name: 'Spezi Explorer', home: '/', mark: '/logos/spezi-mark.svg' },
     nav,
-    bar: signal(['specs', 'refs', 'uml']),
-    a11yStatement: STATEMENT,
-    // The statement of the platform opens the report.
-    reportBarrier: true,
+    bar: signal([...PAGES]),
+    help: {
+      items: computed(() =>
+        PERSON() === null && LOGIN() ? [{ key: LOG_IN, label: t('logIn'), icon: 'key' as const }] : [],
+      ),
+    },
+    a11yStatement: HOME,
     languages: [
       { value: 'de', label: 'Deutsch' },
       { value: 'en', label: 'English' },
     ],
     language: {
       current: LANG,
-      set: (value) => LANG.set(value === 'en' ? 'en' : 'de'),
+      set: (value) => LANG.set(value === 'de' ? 'de' : 'en'),
     },
-    theme: { storageKey: 'spec-explorer.theme' },
+    theme: { storageKey: 'spezi-explorer.theme' },
     ports: {
-      session: { frame: signal('rail'), person: signal(null), logout: () => undefined },
+      session: { frame: signal('rail'), person: PERSON, logout: () => FRAME_ACTIONS.logout() },
     },
   };
 }

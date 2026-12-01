@@ -1,0 +1,14 @@
+---
+id: "000012"
+title: A removed rule
+kind: convention
+status: removed
+owner: someone
+updated: 2026-04-01
+scope:
+  - src
+---
+
+# A removed rule
+
+A text must be gone.

@@ -1,0 +1,15 @@
+---
+id: "000010"
+title: A loose rule
+kind: convention
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A loose rule
+
+A file must have a good name.

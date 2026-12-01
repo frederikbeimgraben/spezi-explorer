@@ -1,0 +1,22 @@
+---
+id: "000037"
+title: Links
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+protocols: []
+structures:
+  - "000099"
+  - "000021"
+  - "000038"
+  - "000038"
+  - 000039
+implementation: null
+scope:
+  - src
+---
+
+# Links
+
+The code must follow this rule.

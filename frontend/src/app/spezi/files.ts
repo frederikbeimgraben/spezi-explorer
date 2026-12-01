@@ -58,13 +58,13 @@ export class Files {
   /** The bytes of a loaded file, or undefined. */
   bytes(path: string): Uint8Array | undefined {
     const content = this.contents.get(path);
-    return content instanceof Uint8Array ? content : undefined;
+    return typeof content === 'object' ? content : undefined;
   }
 
   /** The state of a file that the app did not load, or undefined for a loaded file. */
   missing(path: string): 'too-large' | 'not-loaded' | undefined {
     const content = this.contents.get(path);
-    return content instanceof Uint8Array ? undefined : (content ?? 'not-loaded');
+    return typeof content === 'object' ? undefined : (content ?? 'not-loaded');
   }
 
   /** The text of a loaded file. Bytes that are no UTF-8 become U+FFFD. */

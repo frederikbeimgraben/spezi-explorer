@@ -121,6 +121,13 @@ export class GitHubClient implements ForgeClient {
     return list.map((t) => t.name);
   }
 
+  async mergeBase(a: string, b: string): Promise<string | null> {
+    const answer = await json<{ merge_base_commit?: { sha?: string } }>(
+      await this.request(`${this.base}/compare/${a}...${b}?per_page=1`),
+    );
+    return answer.merge_base_commit?.sha ?? null;
+  }
+
   async tree(commit: string): Promise<TreeFile[]> {
     const answer = await json<{
       truncated: boolean;

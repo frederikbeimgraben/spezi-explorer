@@ -16,4 +16,4 @@ Text must have a contrast ratio of at least 4.5:1 to its background. Text of 24 
 
 Reason: WCAG 1.4.3.
 
-Test: The axe check of 000074.
+Test: The axe check of (spec 000074).

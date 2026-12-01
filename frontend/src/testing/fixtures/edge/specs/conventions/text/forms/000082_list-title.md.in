@@ -1,0 +1,16 @@
+---
+id: "000082"
+title:
+  - A list title
+kind: convention
+status: [approved]
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A list title
+
+A title must be a text.

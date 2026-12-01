@@ -1,0 +1,26 @@
+---
+id: "000070"
+title: A decision
+kind: decision
+status: approved
+owner: someone
+updated: 2026-03-01
+
+implementation: null
+scope:
+  - src
+---
+
+# A decision
+
+## Context
+
+The context.
+
+## Decision
+
+We must choose.
+
+## Consequences
+
+Some.

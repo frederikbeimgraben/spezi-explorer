@@ -1,0 +1,36 @@
+---
+id: "000067"
+title: Entity
+kind: structure
+status: approved
+owner: someone
+updated: 2026-03-01
+diagram: entity
+implementation: null
+scope:
+  - src
+---
+
+# Entity
+
+The code must agree with the diagram.
+
+## Diagram
+
+```mermaid
+erDiagram
+  ORDER {
+    int id
+  }
+  ORDER ||--o{ LINE : has
+  CUSTOMER }|..|{ ORDER : places
+```
+
+## Elements
+
+| Element | Path | Meaning |
+| --- | --- | --- |
+| ORDER | - | An order. |
+| LINE | - | A line. |
+| CUSTOMER | - | A customer. |
+

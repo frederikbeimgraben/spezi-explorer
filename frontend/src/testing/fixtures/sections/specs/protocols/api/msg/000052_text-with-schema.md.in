@@ -1,0 +1,37 @@
+---
+id: "000052"
+title: Text with schema
+kind: protocol
+status: approved
+owner: someone
+updated: 2026-03-01
+version: 1
+media_type: text/csv
+implementation: null
+scope:
+  - src
+---
+
+# Text with schema
+
+The sender must send this message.
+
+## Transport
+
+| Part | Value |
+| --- | --- |
+| Medium | HTTP |
+
+## Schema
+
+No table here.
+
+## Example
+
+```
+a,b
+```
+
+## Compatibility
+
+A receiver must ignore unknown keys.

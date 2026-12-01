@@ -20,7 +20,7 @@ const commits = (ref: string): string =>
   `${BASE}/commits?sha=${encodeURIComponent(ref)}&limit=1&stat=false&verification=false&files=false`;
 
 describe('CodebergClient', () => {
-  it('resolves a branch, a tag or a commit SHA to the full commit SHA', async () => {
+  it('refKinds: resolves a branch, a tag or a commit SHA to the full commit SHA', async () => {
     const { fetch, calls } = fakeFetch({
       [commits('main')]: reply([{ sha: SHA }]),
       [commits('v1')]: reply([{ sha: SHA }]),
@@ -70,7 +70,7 @@ describe('CodebergClient', () => {
     ]);
   });
 
-  it('gives too-large for a tree with more entries than the limit', async () => {
+  it('treeTooLarge: gives too-large for a tree with more entries than the limit', async () => {
     const entries = Array.from({ length: 1000 }, (_, i) => ({ path: `f${i}`, type: 'blob', size: 1 }));
     const { fetch, calls } = fakeFetch({ [`${BASE}/git/trees/*`]: () => reply({ truncated: true, tree: entries }) });
     expect((await failure(new CodebergClient(ID, fetch).tree(SHA))).kind).toBe('too-large');

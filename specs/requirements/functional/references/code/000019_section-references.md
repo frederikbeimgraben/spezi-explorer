@@ -6,9 +6,9 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_specindex.py:test_section_references"
+  - "frontend/src/app/catalog.spec.ts:catalog.sectionReferences"
 implementation:
-  - backend/app/specindex.py
+  - frontend/src/app/catalog.ts
 scope:
   - backend
   - frontend

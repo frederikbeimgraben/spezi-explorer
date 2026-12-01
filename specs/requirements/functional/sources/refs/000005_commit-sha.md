@@ -6,12 +6,13 @@ status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
-  - "backend/tests/test_github.py:test_commit_sha"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.refKinds"
+  - "frontend/src/app/source/github.spec.ts:GitHubClient.shortSha"
 implementation:
-  - backend/app/github.py
-  - frontend/src/app/model.ts
+  - frontend/src/app/source/forge.ts
+  - frontend/src/app/source/github.ts
 scope:
-  - backend
+  - frontend
 ---
 
 # A commit SHA has 7 to 40 hex characters

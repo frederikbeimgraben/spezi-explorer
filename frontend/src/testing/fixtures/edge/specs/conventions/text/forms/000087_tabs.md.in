@@ -1,0 +1,17 @@
+---
+id: "000087"
+title: Tabs and spaces
+kind: convention
+status: approved
+owner: someone
+updated: 2026-10-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+#  Tabs and spaces
+
+	A text must not have tabs. 
+
+## Sub heading 

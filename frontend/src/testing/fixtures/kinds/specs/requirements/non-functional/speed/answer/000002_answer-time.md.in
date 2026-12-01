@@ -1,0 +1,17 @@
+---
+id: "000002"
+title: The service answers in one second
+kind: non-functional
+status: draft
+owner: someone
+updated: 2026-01-02
+implementation: null
+scope:
+  - src
+---
+
+# The service answers in one second
+
+The service must answer each request in one second or less.
+
+Reason: A slow answer stops the work of the customer.

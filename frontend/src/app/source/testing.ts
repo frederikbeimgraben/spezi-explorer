@@ -109,6 +109,13 @@ export class FakeClient implements ForgeClient {
     return sha ? Promise.resolve(sha) : Promise.reject(new ForgeError('not-found', 404));
   }
 
+  /** The merge bases by `a...b`. A missing pair gives null. */
+  readonly bases = new Map<string, string>();
+
+  mergeBase(a: string, b: string): Promise<string | null> {
+    return Promise.resolve(this.bases.get(`${a}...${b}`) ?? null);
+  }
+
   branches(): Promise<string[]> {
     return Promise.resolve([...this.refs.keys()]);
   }

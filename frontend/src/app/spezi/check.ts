@@ -13,6 +13,7 @@ import { LOCK_NAME, lockError, readLock, treeHash, type Locked } from './lock';
 import {
   ATTRIBUTES_NAME,
   ConfigError,
+  FILE_NAME,
   IN_FORCE,
   KINDS_BY_PREFIX,
   KIT_REPO,
@@ -625,6 +626,37 @@ function ownRefs(ctx: Context): Errors {
   });
 }
 
+/**
+ * The number of each spec file of a tree below `specs/`, without the hidden folders and the
+ * schema files, as `git_numbers` of the kit gives them. A later path of a number wins.
+ */
+export function gitNumbers(paths: readonly string[]): Map<string, string> {
+  const found = new Map<string, string>();
+  for (const path of paths) {
+    const name = path.slice(path.lastIndexOf('/') + 1);
+    if (path.startsWith('specs/') && FILE_NAME.test(name) && !hidden(path.slice('specs/'.length))) {
+      found.set(name.slice(0, 6), path);
+    }
+  }
+  return found;
+}
+
+/** The numbers that the base branch gave to a different spec after the branch left it (spec 000013). */
+function baseErrors(project: Project, specs: readonly Spec[], git: GitView): Errors {
+  const baseRef = project.config.baseRef;
+  const forkRef = git.mergeBase(baseRef);
+  const base = forkRef ? git.numbersAt(baseRef) : null;
+  const fork = forkRef ? git.numbersAt(forkRef) : null;
+  if (base === null || fork === null) return [];
+  return [...specs]
+    .sort((a, b) => (a.number < b.number ? -1 : a.number > b.number ? 1 : 0))
+    .filter((s) => base.has(s.number) && !fork.has(s.number) && base.get(s.number) !== s.path)
+    .map(
+      (s) =>
+        `${where(s)}: number ${s.number} is ${base.get(s.number) ?? ''} on ${baseRef}; give the spec a new number (000123)`,
+    );
+}
+
 function numberErrors(specs: readonly Spec[]): Errors {
   const first = new Map<string, Spec>();
   for (const s of [...specs].reverse()) first.set(s.number, s);
@@ -767,6 +799,7 @@ export function runLines(files: Files, git: GitView): { specs: number; upstream:
     ...checkReplaces(ctx, specs, raw),
     ...numberErrors(specs),
     ...specs.flatMap((s) => [...checkMeta(ctx, s), ...checkBody(ctx, s)]),
+    ...baseErrors(project, specs, git),
     ...schemaErrors(project, specs),
     ...errorIf(indexNow !== text, 'specs/README.md: the index is not current; run spezi install (000007)'),
     ...errorIf(

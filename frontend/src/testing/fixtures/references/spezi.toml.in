@@ -1,0 +1,16 @@
+base_ref = "origin/main"
+code_dirs = ["src"]
+code_suffixes = [".py", ".ts"]
+ste = false
+own = ["workflow/"]
+repo = "github.com/example/refs"
+
+[features]
+mcp = false
+agents = true
+claude = false
+ci = false
+skills = false
+
+[upstream."github.com/example/rules"]
+ref = "v1"

@@ -1,0 +1,15 @@
+---
+id: "000030"
+title: Empty implementation
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: []
+scope:
+  - src
+---
+
+# Empty implementation
+
+The code must follow this rule.

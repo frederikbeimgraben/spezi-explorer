@@ -17,7 +17,7 @@ async function failure(work: Promise<unknown>): Promise<ForgeError> {
 }
 
 describe('GitHubClient', () => {
-  it('resolves a branch, a tag or a commit SHA to the full commit SHA', async () => {
+  it('refKinds: resolves a branch, a tag or a commit SHA to the full commit SHA', async () => {
     const { fetch, calls } = fakeFetch({
       [`${BASE}/commits/main`]: reply(SHA),
       [`${BASE}/commits/v1.0`]: reply(SHA),
@@ -31,7 +31,7 @@ describe('GitHubClient', () => {
     expect(headersOf(calls[0])['Accept']).toBe('application/vnd.github.sha');
   });
 
-  it('gives not-found for a short SHA that matches more than one commit', async () => {
+  it('shortSha: gives not-found for a short SHA that matches more than one commit', async () => {
     const { fetch } = fakeFetch({ [`${BASE}/commits/abcdef0`]: reply({}, 422) });
     const error = await failure(new GitHubClient(ID, fetch, () => 't').resolve('abcdef0'));
     expect(error.kind).toBe('not-found');
@@ -42,7 +42,7 @@ describe('GitHubClient', () => {
     expect(await new GitHubClient(ID, fetch).info()).toEqual({ defaultBranch: 'dev', private: true });
   });
 
-  it('sends the token to api.github.com and raw.githubusercontent.com only with a login', async () => {
+  it('tokenHosts: sends the token to api.github.com and raw.githubusercontent.com only with a login', async () => {
     const routes = {
       [`${BASE}/commits/main`]: reply(SHA),
       [`${GITHUB_RAW}/o/r/${SHA}/a.md`]: reply('x'),
@@ -100,7 +100,7 @@ describe('GitHubClient', () => {
     expect(error.message).toBe('Failed to fetch');
   });
 
-  it('loads the tree of a commit with one request and keeps only the files', async () => {
+  it('oneTreeRequest: loads the tree of a commit with one request and keeps only the files', async () => {
     const { fetch, calls } = fakeFetch({
       [`${BASE}/git/trees/${SHA}?recursive=1`]: reply({
         truncated: false,
@@ -115,7 +115,7 @@ describe('GitHubClient', () => {
     expect(calls).toHaveLength(1);
   });
 
-  it('gives too-large when GitHub cuts the tree', async () => {
+  it('treeTooLarge: gives too-large when GitHub cuts the tree', async () => {
     const { fetch } = fakeFetch({ [`${BASE}/git/trees/${SHA}?recursive=1`]: reply({ truncated: true, tree: [] }) });
     expect((await failure(new GitHubClient(ID, fetch).tree(SHA))).kind).toBe('too-large');
   });

@@ -15,12 +15,13 @@ import {
 } from '@stupa-makers/ui-kit/screens';
 import { DataService } from './data.service';
 import { I18n } from './i18n';
-import { edgeLabel, edgesOf, elementLines, kindOf, specsForPath, type UmlElement } from './uml';
+import type { Element } from './catalog';
+import { rulesForPath } from './structures';
 import { UmlComponent } from './uml.component';
 
 /**
- * The detail of one element: its lines, its path, the elements it is linked to and the specs
- * that implement its path. (spec 000098)
+ * The detail of one element: its name, its meaning, its path and the specs that implement the
+ * path (spec 000098).
  */
 @Component({
   selector: 'app-uml-element',
@@ -34,16 +35,11 @@ import { UmlComponent } from './uml.component';
       (action)="onAction($event.key)"
     >
       <ng-template screenBody>
-        @if (lines().length) {
-          <app-record-section
-            [heading]="t('uml.attributes')"
-            [level]="3"
-            [rows]="{ state: 'ready', data: lines() }"
-          />
+        <app-record-section [heading]="t('meaning')" [level]="3" [rows]="meaning()" />
+        @if (element()?.path !== '-') {
+          <app-record-section [heading]="t('file')" [level]="3" [rows]="fileRows()" />
+          <app-record-section [heading]="t('specs')" [level]="3" [rows]="specs()" />
         }
-        <app-record-section [heading]="t('uml.links')" [level]="3" [rows]="links()" />
-        <app-record-section [heading]="t('specs')" [level]="3" [rows]="specs()" />
-        <app-record-section [heading]="t('file')" [level]="3" [rows]="fileRows()" />
       </ng-template>
     </app-detail-screen>
   `,
@@ -52,69 +48,32 @@ export class UmlElementComponent {
   readonly data = inject(DataService);
   readonly t = inject(I18n).t;
   private readonly page = inject(UmlComponent);
-  /** The element ID from the URL. */
-  readonly el = input('');
+  /** The element name from the URL. */
+  readonly item = input('');
 
   readonly element = computed(
-    () => this.page.current()?.data?.elements.find((e) => e.id === this.el()) ?? null,
+    () => this.page.current()?.elements.find((e) => e.name === this.item()) ?? null,
   );
-  readonly state = computed<LoadState<UmlElement>>(() => {
+  readonly state = computed<LoadState<Element>>(() => {
     const el = this.element();
     if (el) return { state: 'ready', data: el };
-    if (!this.data.index()) return { state: 'loading' };
+    if (!this.data.catalog()) return { state: 'loading' };
     return { state: 'empty', heading: this.t('uml.missing'), icon: 'shapes' };
   });
   readonly head = computed<ScreenHead>(() => {
     const el = this.element();
-    if (!el) return { title: '' };
-    return {
-      title: el.name,
-      meta: [
-        { label: this.page.viewText() },
-        ...(el.layer ? [{ label: this.t('uml.layer', { n: el.layer }) }] : []),
-        ...(el.table ? [{ label: el.table }] : []),
-      ],
-    };
+    return el ? { title: el.name, meta: [{ label: this.page.title() }] } : { title: '' };
   });
-  readonly actions = computed<readonly Action[]>(() => [
-    { key: 'open', label: this.t('openFile'), icon: 'ext', priority: 'head' },
-  ]);
-  /** The attributes, the image or the build of the element, each a line of code. */
-  readonly lines = computed<readonly ListRow[]>(() => {
-    const view = this.page.current();
+  readonly actions = computed<readonly Action[]>(() =>
+    this.element()?.path === '-' ? [] : [{ key: 'open', label: this.t('openFile'), icon: 'ext', priority: 'head' }],
+  );
+  readonly meaning = computed<LoadState<readonly ListRow[]>>(() => {
     const el = this.element();
-    return view && el
-      ? elementLines(kindOf(view), el).map((l, i) => ({ id: String(i), title: l, code: 'title' }))
-      : [];
-  });
-  readonly links = computed<LoadState<readonly ListRow[]>>(() => {
-    const view = this.page.current();
-    const el = this.element();
-    if (!view?.data || !el) return { state: 'loading' };
-    const data = view.data;
-    const kind = kindOf(view);
-    const name = (id: string): string => data.elements.find((e) => e.id === id)?.name ?? id;
-    const rows = edgesOf(data).flatMap((e, i): ListRow[] => {
-      const out = e.from === el.id;
-      if (!out && e.to !== el.id) return [];
-      const other = out ? e.to : e.from;
-      const label = edgeLabel(kind, e);
-      return [
-        {
-          id: String(i),
-          title: `${out ? '→' : '←'} ${name(other)}`,
-          ...(label ? { meta: [label] } : {}),
-          link: { commands: this.page.elementLink(other) },
-        },
-      ];
-    });
-    return rows.length
-      ? { state: 'ready', data: rows }
-      : { state: 'empty', heading: this.t('uml.noLinks'), icon: 'circleok' };
+    return el ? { state: 'ready', data: [{ id: 'meaning', title: el.meaning }] } : { state: 'loading' };
   });
   readonly specs = computed<LoadState<readonly ListRow[]>>(() => {
     const el = this.element();
-    const found = el ? specsForPath(this.data.index()?.specs ?? [], el.path) : [];
+    const found = el ? rulesForPath(this.data.catalog()?.rules ?? [], el.path) : [];
     return found.length
       ? {
           state: 'ready',
@@ -139,7 +98,7 @@ export class UmlElementComponent {
 
   constructor() {
     // The drawing marks the element of the open detail.
-    effect(() => this.page.selected.set(this.el() || null));
+    effect(() => this.page.selected.set(this.item() || null));
     inject(DestroyRef).onDestroy(() => this.page.selected.set(null));
   }
 

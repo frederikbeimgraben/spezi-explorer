@@ -1,0 +1,14 @@
+---
+id: "000035"
+title: Empty scope
+kind: functional
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope: []
+---
+
+# Empty scope
+
+The code must follow this rule.

@@ -1,0 +1,16 @@
+---
+id: "000079"
+title: A draft in capitals
+kind: convention
+status: draft
+owner: someone
+updated: 2026-03-01
+
+implementation: null
+scope:
+  - src
+---
+
+# A draft in capitals
+
+The word Must is not lower case.

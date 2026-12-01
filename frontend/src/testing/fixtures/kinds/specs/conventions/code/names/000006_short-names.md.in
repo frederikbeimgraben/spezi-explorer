@@ -1,0 +1,15 @@
+---
+id: "000006"
+title: A name is short
+kind: convention
+status: approved
+owner: someone
+updated: 2026-01-06
+implementation: null
+scope:
+  - src
+---
+
+# A name is short
+
+A name in the code must have 30 letters or less.

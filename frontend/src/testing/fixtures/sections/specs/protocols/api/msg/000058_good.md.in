@@ -1,0 +1,41 @@
+---
+id: "000058"
+title: Good message
+kind: protocol
+status: approved
+owner: someone
+updated: 2026-03-01
+version: 1
+media_type: application/json
+implementation: null
+scope:
+  - src
+---
+
+# Good message
+
+The sender must send this message.
+
+## Transport
+
+| Part | Value |
+| --- | --- |
+| Medium | HTTP |
+
+## Schema
+
+x
+
+## Example
+
+```json
+{"a": 1}
+```
+
+```json
+{"b": 2}
+```
+
+## Compatibility
+
+A receiver must ignore unknown keys.

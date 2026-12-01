@@ -1,0 +1,14 @@
+---
+id: 000024
+title: Bad values
+kind: style
+status: done
+owner: someone
+updated: 2026-02-30
+scope:
+  - src
+---
+
+# Bad values
+
+The code must follow this rule.

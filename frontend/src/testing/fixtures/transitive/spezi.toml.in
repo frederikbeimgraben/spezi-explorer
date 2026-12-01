@@ -1,0 +1,18 @@
+code_dirs = []
+ste = false
+
+[features]
+mcp = false
+agents = true
+claude = false
+ci = false
+skills = false
+
+[upstream."github.com/example/a"]
+ref = "main"
+transitive = ["github.com/example/t", "github.com/example/u"]
+
+[upstream."github.com/example/b"]
+ref = "main"
+include = ["conventions"]
+transitive = ["github.com/example/t", "github.com/example/u"]

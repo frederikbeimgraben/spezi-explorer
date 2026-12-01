@@ -1,0 +1,15 @@
+---
+id: "000014"
+title: A rule with a capital letter
+kind: convention
+status: approved
+owner: someone
+updated: 2026-02-01
+implementation: null
+scope:
+  - spezi.toml
+---
+
+# A rule with a capital letter
+
+A file must have a good name.

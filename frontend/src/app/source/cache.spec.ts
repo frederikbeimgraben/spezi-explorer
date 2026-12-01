@@ -46,7 +46,7 @@ describe('SnapshotCache', () => {
     expect(store.entries.get(commitKey(PUBLIC, sha(1)))?.usedAt).toBe(2);
   });
 
-  it('keeps a private repository only in memory', async () => {
+  it('privateInMemory: keeps a private repository only in memory', async () => {
     const store = new MemoryStore();
     const cache = new SnapshotCache(store, () => 1);
     await cache.put(PRIVATE, sha(1), true, data('secret'));
@@ -55,7 +55,7 @@ describe('SnapshotCache', () => {
     expect(await new SnapshotCache(store).get(PRIVATE, sha(1), true)).toBeUndefined();
   });
 
-  it('keeps at most 20 commits and drops the commit with the oldest use', async () => {
+  it('cacheLimit: keeps at most 20 commits and drops the commit with the oldest use', async () => {
     const store = new MemoryStore();
     let now = 0;
     const cache = new SnapshotCache(store, () => now);

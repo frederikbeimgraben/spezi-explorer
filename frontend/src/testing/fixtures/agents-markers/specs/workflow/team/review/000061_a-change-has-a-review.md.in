@@ -1,0 +1,15 @@
+---
+id: "000061"
+title: A change has a review
+kind: workflow
+status: approved
+owner: someone
+updated: 2026-08-01
+implementation: null
+scope:
+  - specs
+---
+
+# A change has a review
+
+The team must follow this rule.
