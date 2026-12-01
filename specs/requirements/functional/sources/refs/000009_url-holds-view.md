@@ -2,7 +2,7 @@
 id: "000009"
 title: The URL holds the source, the page and the open object
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 tests:
