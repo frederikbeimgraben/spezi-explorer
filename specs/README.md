@@ -82,7 +82,7 @@ specs/
 | [000101](/specs/requirements/functional/specs/list/000101_protocol-format-errors.md) | A protocol spec shows its format errors | approved |
 | [000115](/specs/requirements/functional/specs/list/000115_upstream-rules.md) | The list shows the upstream rules with their origin | approved |
 | [000098](/specs/requirements/functional/uml/links/000098_uml-element-detail.md) | An element opens a detail with its path and its specs | approved |
-| [000099](/specs/requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its structure elements | draft |
+| [000099](/specs/requirements/functional/uml/links/000099_spec-uml-elements.md) | The detail of a spec lists its structure elements | approved |
 | [000095](/specs/requirements/functional/uml/views/000095_uml-page.md) | The page Structures shows the structure specs | draft |
 | [000096](/specs/requirements/functional/uml/views/000096_uml-drawing.md) | A structure spec is drawn from its Mermaid block | draft |
 | [000097](/specs/requirements/functional/uml/views/000097_uml-text-alternative.md) | Each structure has a list with the same content | draft |
