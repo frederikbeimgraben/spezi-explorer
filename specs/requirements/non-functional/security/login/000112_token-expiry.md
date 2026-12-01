@@ -2,7 +2,7 @@
 id: "000112"
 title: A user token expires after 8 hours
 kind: non-functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-01
 implementation: null
