@@ -2,7 +2,7 @@
 id: "000109"
 title: The login comes only when the source needs it
 kind: functional
-status: draft
+status: approved
 owner: frederikbeimgraben
 updated: 2026-12-02
 implementation: null
