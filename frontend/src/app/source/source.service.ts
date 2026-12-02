@@ -42,9 +42,10 @@ export class SourceService {
   async open(input: SourceInput): Promise<LoadResult> {
     const id = ++this.requestId;
     this.result.set(null);
+    await this.auth.completeRedirect().catch(() => null);
     const result = await loadSource(input, this.deps());
     if (id === this.requestId) this.result.set(result);
-    if (result.state === 'login' && this.auth.clientId !== null) await this.auth.login();
+    if (result.state === 'login' && id === this.requestId) await this.auth.autoLogin();
     return result;
   }
 
