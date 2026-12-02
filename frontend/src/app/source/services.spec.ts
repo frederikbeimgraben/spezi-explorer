@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { AuthService } from './auth.service';
+import { AUTO_LOGIN_KEY, AuthService } from './auth.service';
 import { TOKEN_KEY, TokenStore } from './login';
 import { SourceService } from './source.service';
 import { demoSnapshot } from '../../testing/demo';
@@ -28,6 +28,24 @@ describe('AuthService', () => {
 
   it('gives no target when the URL is no redirect of GitHub', async () => {
     expect(await TestBed.inject(AuthService).completeRedirect()).toBeNull();
+  });
+
+  it('autoLogin: a source starts the login only one time in 5 minutes, so the login cannot loop (spec 000109)', async () => {
+    const meta = document.createElement('meta');
+    meta.name = 'github-client-id';
+    meta.content = 'cid';
+    document.head.append(meta);
+    new TokenStore(sessionStorage, Date.now).set('bad', 60);
+    const auth = TestBed.inject(AuthService);
+    const login = jest.spyOn(auth, 'login').mockResolvedValue();
+    await auth.autoLogin();
+    await auth.autoLogin();
+    expect(login).toHaveBeenCalledTimes(1);
+    expect(auth.token()).toBeNull();
+    sessionStorage.setItem(AUTO_LOGIN_KEY, String(Date.now() - 6 * 60 * 1000));
+    await auth.autoLogin();
+    expect(login).toHaveBeenCalledTimes(2);
+    meta.remove();
   });
 
   it('has no user without a login', async () => {

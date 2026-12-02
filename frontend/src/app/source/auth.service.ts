@@ -16,6 +16,11 @@ import {
   type User,
 } from './login';
 
+/** The key in `sessionStorage` of the time of the last automatic login. */
+export const AUTO_LOGIN_KEY = 'spezi-explorer.auto-login';
+/** The time after an automatic login in which the app starts no second one, in milliseconds. */
+export const AUTO_LOGIN_PAUSE = 5 * 60 * 1000;
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly document = inject(DOCUMENT);
@@ -28,6 +33,9 @@ export class AuthService {
   /** The logged-in user, after `loadUser`. */
   readonly user = signal<User | null>(null);
   readonly fetchFn: Fetch = (input, init) => this.window.fetch(input, init);
+  /** The query of the URL that opened the app, before the router changes the URL. */
+  private readonly startQuery = new URLSearchParams(this.window.location.search);
+  private redirect: Promise<string | null> | null = null;
 
   private deps(): LoginDeps {
     return {
@@ -60,8 +68,28 @@ export class AuthService {
    *
    * @returns The target URL to open, or null when the URL is no redirect.
    */
-  async completeRedirect(): Promise<string | null> {
-    const query = new URLSearchParams(this.window.location.search);
+  completeRedirect(): Promise<string | null> {
+    this.redirect ??= this.finishRedirect();
+    return this.redirect;
+  }
+
+  /**
+   * Start the login because a source needs it (spec 000109). The app starts it at most one time
+   * in `AUTO_LOGIN_PAUSE` milliseconds, so that a source that still needs a login after the
+   * login shows `Login needed` and does not open the login again and again.
+   */
+  async autoLogin(): Promise<void> {
+    if (this.clientId === null) return;
+    const storage = this.window.sessionStorage;
+    const last = Number(storage.getItem(AUTO_LOGIN_KEY) ?? '0');
+    if (Date.now() - last < AUTO_LOGIN_PAUSE) return;
+    storage.setItem(AUTO_LOGIN_KEY, String(Date.now()));
+    this.logout();
+    await this.login();
+  }
+
+  private async finishRedirect(): Promise<string | null> {
+    const query = this.startQuery;
     if (!isRedirect(query)) return null;
     const target = await finishLogin(query, this.deps());
     this.token.set(this.store.get());
